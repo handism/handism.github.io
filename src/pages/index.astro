@@ -22,7 +22,7 @@ const projectTitle = (id: ProjectId) =>
 <Base title="handism — The Edit">
   <header class="site-header">
     <a class="wordmark" href="/">
-      handism<span>®</span>
+      handism
     </a>
     <nav aria-label="メインナビゲーション">
       <a href="#work">
@@ -33,16 +33,10 @@ const projectTitle = (id: ProjectId) =>
         GitHub ↗
       </a>
     </nav>
-    <span class="header-note mono">THE PORTFOLIO ISSUE / 2026</span>
   </header>
   <main id="main">
     <section class="hero">
-      <div class="hero-topline mono">
-        <span>DESIGNING THROUGH CODE</span>
-        <span>BASED IN CURIOSITY</span>
-      </div>
       <div class="hero-copy">
-        <p class="eyebrow">A PERSONAL COLLECTION BY HANDISM</p>
         <h1>
           Curiosity,
           <br />
@@ -60,29 +54,13 @@ const projectTitle = (id: ProjectId) =>
         </a>
       </div>
       <Art type="flower" hero />
-      <div class="hero-bottom mono">
-        <span>VOLUME 01 — SELECTED WORKS</span>
-        <a href="#work">SCROLL TO EXPLORE ↓</a>
-      </div>
-      <span class="editorial-stamp">
-        THINK
-        <br />
-        MAKE
-        <br />
-        REPEAT ↗
-      </span>
     </section>
     <section id="work" class="work section-wrap">
       <div class="section-heading reveal">
         <div>
-          <p class="eyebrow">
-            SELECTED WORK / 01—
-            {projectCountLabel}
-          </p>
           <h2>Selected works.</h2>
         </div>
         <p>
-          つくるたび、少しずつ世界が広がる。
           <span class="visual-note">
             ※ 作品画像は、内容をイメージしたイラストです。
           </span>
@@ -112,12 +90,11 @@ const projectTitle = (id: ProjectId) =>
         target="_blank"
         rel="noreferrer"
       >
-        <span>まだまだ、実験中。</span>すべてのリポジトリをGitHubで見る ↗
+        すべてのリポジトリをGitHubで見る ↗
       </a>
     </section>
     <section id="about" class="about section-wrap">
       <div class="about-intro reveal">
-        <p class="eyebrow">BEHIND THE WORK</p>
         <h2>
           It starts with
           <br />
@@ -138,7 +115,7 @@ const projectTitle = (id: ProjectId) =>
         </a>
       </div>
       <div class="expertise reveal">
-        <p class="eyebrow">MY TOOLBOX / 実績につながる技術</p>
+        <p class="eyebrow">使っている技術</p>
         {expertise.map((item, i) => (
           <div class="expertise-row">
             <span class="mono">{String(i + 1).padStart(2, '0')}</span>
@@ -159,14 +136,12 @@ const projectTitle = (id: ProjectId) =>
       </div>
     </section>
     <footer class="site-footer section-wrap">
-      <p class="eyebrow">THE NEXT IDEA IS ALREADY ON ITS WAY.</p>
-      <a href={githubUrl} target="_blank" rel="noreferrer">
-        Stay curious.<span>↗</span>
-      </a>
-      <div class="footer-bottom mono">
-        <span>HANDISM © 2026</span>
-        <span>MADE OF SMALL EXPERIMENTS</span>
-        <a href="#main">BACK TO TOP ↑</a>
+      <div class="footer-bottom">
+        <span>© 2026 handism</span>
+        <a href={githubUrl} target="_blank" rel="noreferrer">
+          GitHub ↗
+        </a>
+        <a href="#main">ページ上部へ ↑</a>
       </div>
     </footer>
   </main>

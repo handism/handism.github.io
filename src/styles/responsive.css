@@ -4,9 +4,6 @@
   }
 }
 @media (max-width: 1050px) {
-  .header-note {
-    display: none;
-  }
   .hero {
     min-height: 700px;
   }
@@ -56,20 +53,9 @@
     min-height: 830px;
     padding-top: 22px;
   }
-  .hero-topline {
-    font-size: 10px;
-  }
-  .hero-topline > span:last-child {
-    display: none;
-  }
   .hero-copy {
     padding-top: 55px;
     padding-bottom: 0;
-  }
-  .hero-copy .eyebrow {
-    font-size: 10px;
-    letter-spacing: 0.08em;
-    margin-bottom: 24px;
   }
   .hero h1 {
     font-size: clamp(52px, 12vw, 80px);
@@ -94,17 +80,6 @@
     opacity: 0.9;
     z-index: -1;
   }
-  .hero-bottom {
-    font-size: 10px;
-    bottom: 24px;
-  }
-  .hero-bottom > span {
-    max-width: 160px;
-  }
-  .hero-bottom > a {
-    max-width: 130px;
-    text-align: right;
-  }
   .section-wrap {
     padding: 65px 6vw;
   }
@@ -115,10 +90,6 @@
   .section-heading h2 {
     font-size: 32px;
     max-width: 300px;
-  }
-  .section-heading .eyebrow {
-    font-size: 10px;
-    margin-bottom: 15px;
   }
   .section-heading > p {
     margin-top: 18px;
@@ -218,22 +189,12 @@
     padding: 24px 0;
   }
   .site-footer {
-    padding-bottom: 125px;
-  }
-  .site-footer > a {
-    font-size: 55px;
-  }
-  .site-footer .eyebrow {
-    font-size: 10px;
+    padding-top: 32px;
+    padding-bottom: 110px;
   }
   .footer-bottom {
-    margin-top: 40px;
     flex-wrap: wrap;
-    gap: 22px;
-    font-size: 10px;
-  }
-  .footer-bottom > span:nth-child(2) {
-    display: none;
+    gap: 16px 22px;
   }
   .dialog-inner > .art {
     height: 225px;

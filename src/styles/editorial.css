@@ -19,26 +19,15 @@
 .editorial .wordmark {
   font-size: 30px;
 }
-.editorial .wordmark span {
-  font-size: 15px !important;
-  vertical-align: top;
-  color: var(--fg);
-}
 .editorial .site-header nav {
   order: 3;
   margin-left: 50px;
-}
-.editorial .header-note {
-  margin-left: auto;
 }
 .editorial .hero {
   min-height: 780px;
   max-height: 1100px;
   height: calc(100svh - 100px);
   border-bottom: 1px solid var(--line);
-}
-.editorial .hero-topline {
-  font-size: 10px;
 }
 .editorial .hero-copy {
   padding-top: 100px;
@@ -73,21 +62,6 @@
 .editorial .hero-cta:hover {
   background: transparent;
   color: var(--accent);
-}
-.editorial-stamp {
-  position: absolute;
-  right: 9%;
-  bottom: 70px;
-  transform: rotate(-9deg);
-  font: 700 12px/1.25 var(--display);
-  border: 1px solid var(--accent-ink);
-  color: var(--accent-ink);
-  border-radius: 50%;
-  width: 90px;
-  height: 90px;
-  display: grid;
-  place-content: center;
-  text-align: center;
 }
 .editorial .section-heading {
   align-items: start;
@@ -175,11 +149,6 @@
 .editorial .site-footer {
   background: #e7e5db;
 }
-.editorial .site-footer > a {
-  font-family: Georgia, serif;
-  font-style: italic;
-  font-size: clamp(50px, 10vw, 145px);
-}
 
 @media (min-width: 1600px) {
   .editorial .hero-copy {
@@ -229,19 +198,6 @@
     width: 70%;
     left: 15%;
   }
-  .editorial .hero-bottom > span {
-    max-width: none;
-  }
-  .editorial .hero-bottom > a {
-    display: none;
-  }
-  .editorial-stamp {
-    right: 8%;
-    bottom: 58px;
-    width: 70px;
-    height: 70px;
-    font-size: 10px;
-  }
   .editorial .section-heading h2 {
     font-size: 42px;
   }
@@ -281,8 +237,5 @@
   }
   .editorial .all-projects {
     margin-top: 0;
-  }
-  .editorial .site-footer > a {
-    font-size: 55px;
   }
 }

@@ -19,7 +19,7 @@ const { project } = Astro.props;
     </button>
     <Art type={project.art} />
     <div class="dialog-copy">
-      <p class="eyebrow">{project.category} / CONCEPT VISUAL</p>
+      <p class="eyebrow">{project.category}</p>
       <h2 id={`title-${project.id}`}>{project.title}</h2>
       <p class="dialog-ja">{project.ja}</p>
       <p>{project.detail}</p>

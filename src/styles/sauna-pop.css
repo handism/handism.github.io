@@ -91,7 +91,11 @@
   box-shadow: var(--shadow);
   transform: rotate(-2deg);
 }
+/* Each sentence stays whole; when both do not fit on one line, the break falls
+   between them. Flex also drops the whitespace between the sentence spans. */
 .hero-jp {
+  display: flex;
+  flex-wrap: wrap;
   margin-top: 36px;
   font-size: 19px;
   font-weight: 700;

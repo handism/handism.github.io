@@ -127,3 +127,16 @@ button svg {
   translate: 2px 2px;
   box-shadow: 0 0 0 var(--ink);
 }
+/* Line pictograms (Icon.astro) follow the surrounding text size and color. */
+.icon {
+  display: inline-block;
+  flex: none;
+  width: 1em;
+  height: 1em;
+  vertical-align: -0.14em;
+}
+.icon-external {
+  width: 1.05em;
+  height: 1.05em;
+  vertical-align: -0.18em;
+}

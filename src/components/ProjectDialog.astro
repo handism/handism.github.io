@@ -1,5 +1,6 @@
 ---
 import ProjectVisual from './ProjectVisual.astro';
+import Icon from './Icon.astro';
 import { repositoryUrl } from '../data/links';
 import type { Project } from '../data/projects';
 interface Props {
@@ -15,7 +16,7 @@ const { project } = Astro.props;
 >
   <div class="dialog-inner">
     <button type="button" class="dialog-close" aria-label="詳細を閉じる">
-      ×
+      <Icon name="close" />
     </button>
     <ProjectVisual project={project} />
     <div class="dialog-copy">
@@ -36,7 +37,7 @@ const { project } = Astro.props;
             target="_blank"
             rel="noreferrer"
           >
-            {project.action.label} ↗
+            {project.action.label} <Icon name="external" />
           </a>
         )}
         <a
@@ -45,7 +46,7 @@ const { project } = Astro.props;
           target="_blank"
           rel="noreferrer"
         >
-          GitHubでプロジェクトを見る ↗
+          GitHubでプロジェクトを見る <Icon name="external" />
         </a>
       </div>
     </div>

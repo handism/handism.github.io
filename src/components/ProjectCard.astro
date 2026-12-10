@@ -1,5 +1,6 @@
 ---
 import ProjectVisual from './ProjectVisual.astro';
+import Icon from './Icon.astro';
 import type { Project } from '../data/projects';
 interface Props {
   project: Project;
@@ -17,7 +18,7 @@ const { project } = Astro.props;
     <ProjectVisual project={project} />
     <span class="visual-index mono">No.{project.number}</span>
     <span class="visual-open" aria-hidden="true">
-      +
+      <Icon name="plus" />
     </span>
   </button>
   <div class="project-content">
@@ -46,7 +47,7 @@ const { project } = Astro.props;
         tabindex="-1"
         aria-hidden="true"
       >
-        詳しく見る <span>+</span>
+        詳しく見る <Icon name="plus" />
       </button>
       {project.action && (
         <a
@@ -55,7 +56,7 @@ const { project } = Astro.props;
           target="_blank"
           rel="noreferrer"
         >
-          {project.action.label} ↗
+          {project.action.label} <Icon name="external" />
         </a>
       )}
     </div>

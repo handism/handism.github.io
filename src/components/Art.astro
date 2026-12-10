@@ -1,5 +1,6 @@
 ---
 import type { ArtType } from '../data/art';
+import Icon from './Icon.astro';
 interface Props {
   type: ArtType;
   hero?: boolean;
@@ -65,18 +66,20 @@ const { type, hero = false } = Astro.props;
       <div class="map-river"></div>
       <div class="map-road"></div>
       <div class="map-pin pin-one">
-        <b>♨</b>
+        <Icon name="onsen" />
       </div>
       <div class="map-pin pin-two">
-        <b>♨</b>
+        <Icon name="onsen" />
       </div>
       <div class="map-pin pin-three">
-        <b>♨</b>
+        <Icon name="onsen" />
       </div>
       <div class="map-note">
         <span>MY SAUNA JOURNAL</span>
         <strong>次は、どこでととのう？</strong>
-        <i>Explore your next escape ↗</i>
+        <i>
+          Explore your next escape <Icon name="external" />
+        </i>
       </div>
     </>
   )}

@@ -67,9 +67,7 @@
   border-radius: 50%;
   background: var(--hot);
   box-shadow: var(--shadow-sm);
-  font-size: 24px;
-  font-weight: 800;
-  line-height: 1;
+  font-size: 20px;
 }
 .dialog-copy {
   padding: 34px 36px 38px;
@@ -107,6 +105,7 @@
 .dialog-action {
   display: inline-flex;
   align-items: center;
+  gap: 6px;
   min-height: 46px;
   padding: 10px 22px;
   border: var(--line);

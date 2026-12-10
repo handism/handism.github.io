@@ -18,6 +18,7 @@ handism の Astro 製ポートフォリオ（https://handism.github.io/）。外
 - `src/utils/format.ts`：ビルド時表示と絞り込みスクリプトで共有する件数表示
 - `src/components/ProjectCard.astro` / `ProjectDialog.astro`：作品一覧と詳細。画像部分は `ProjectVisual.astro`（スクリーンショットがあれば画像、なければイラスト）
 - `src/components/MotionToggle.astro`：右下に固定表示するモーション停止ボタン
+- `src/components/Icon.astro`：線のピクトグラム（温泉マーク・外部リンク・矢印・＋・×）。絵文字や記号の文字は見た目が端末で変わるので使わず、アイコンはここに SVG を追加して使う（作品イラスト内の画面のまねの記号は除く）
 - `src/styles/global.css`：CSSの読み込み口。共通 → イラスト → テーマ（sauna-pop）→ 操作部品 → アニメーション → レスポンシブ の順序を維持する
   - ページのレイアウトとそのメディアクエリは `sauna-pop.css` に置く
   - モーション低減の指定は `animations.css`、共通のレスポンシブ指定は `responsive.css`

@@ -16,6 +16,7 @@ import { formatProjectCount } from '../utils/format';
 import ProjectCard from '../components/ProjectCard.astro';
 import ProjectDialog from '../components/ProjectDialog.astro';
 import MotionToggle from '../components/MotionToggle.astro';
+import Icon from '../components/Icon.astro';
 const projectTitle = (id: ProjectId) =>
   projects.find((project) => project.id === id)?.title;
 const tickerItems = ['サウナ 90℃', '水風呂 17℃', '外気浴', 'もう1セット'];
@@ -28,7 +29,7 @@ const illustratedTitles = projects
   <header class="site-header">
     <a class="wordmark" href="/">
       <span class="wordmark-mark" aria-hidden="true">
-        ♨
+        <Icon name="onsen" />
       </span>
       handism
     </a>
@@ -38,7 +39,7 @@ const illustratedTitles = projects
       </a>
       <a href="#about">自己紹介</a>
       <a href={githubUrl} target="_blank" rel="noreferrer">
-        GitHub ↗
+        GitHub <Icon name="external" />
       </a>
     </nav>
   </header>
@@ -58,7 +59,7 @@ const illustratedTitles = projects
         </p>
         <a class="hero-cta pill" href="#work">
           作ったものを見る
-          <span aria-hidden="true">↓</span>
+          <Icon name="down" />
         </a>
       </div>
       <Art type="stove" hero />
@@ -71,7 +72,7 @@ const illustratedTitles = projects
               {tickerItems.map((item) => (
                 <span>
                   {item}
-                  <b>♨</b>
+                  <Icon name="onsen" />
                 </span>
               ))}
             </span>
@@ -118,7 +119,7 @@ const illustratedTitles = projects
         target="_blank"
         rel="noreferrer"
       >
-        すべてのリポジトリをGitHubで見る ↗
+        すべてのリポジトリをGitHubで見る <Icon name="external" />
       </a>
     </section>
     <section id="about" class="about section-wrap">
@@ -133,7 +134,7 @@ const illustratedTitles = projects
           サーバーを立てると攻撃への備えや費用が気になるので、できるだけローカルで動く形を選んでいます。近所にサウナがないので、サウナ関連のものが多めです。
         </p>
         <a class="pill" href={githubUrl} target="_blank" rel="noreferrer">
-          GitHub ↗
+          GitHub <Icon name="external" />
         </a>
       </div>
       <div class="expertise reveal">
@@ -151,7 +152,7 @@ const illustratedTitles = projects
               data-project={item.projectId}
               aria-label={`関連作品「${projectTitle(item.projectId)}」を見る`}
             >
-              <span aria-hidden="true">→</span>
+              <Icon name="right" />
             </button>
           </div>
         ))}
@@ -161,9 +162,11 @@ const illustratedTitles = projects
       <div class="footer-bottom">
         <span>© 2026 handism</span>
         <a href={githubUrl} target="_blank" rel="noreferrer">
-          GitHub ↗
+          GitHub <Icon name="external" />
         </a>
-        <a href="#main">ページ上部へ ↑</a>
+        <a href="#main">
+          ページ上部へ <Icon name="up" />
+        </a>
       </div>
     </footer>
   </main>

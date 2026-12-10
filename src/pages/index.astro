@@ -19,6 +19,8 @@ import MotionToggle from '../components/MotionToggle.astro';
 import Icon from '../components/Icon.astro';
 const projectTitle = (id: ProjectId) =>
   projects.find((project) => project.id === id)?.title;
+// Set at build time; every deploy keeps the footer year current.
+const currentYear = new Date().getFullYear();
 const tickerItems = ['サウナ 90℃', '水風呂 17℃', '外気浴', 'もう1セット'];
 const illustratedTitles = projects
   .filter((project) => !project.screenshot)
@@ -160,7 +162,7 @@ const illustratedTitles = projects
     </section>
     <footer class="site-footer section-wrap">
       <div class="footer-bottom">
-        <span>© 2026 handism</span>
+        <span>© {currentYear} handism</span>
         <a href={githubUrl} target="_blank" rel="noreferrer">
           GitHub <Icon name="external" />
         </a>

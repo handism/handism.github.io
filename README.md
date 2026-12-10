@@ -14,7 +14,7 @@ handism のポートフォリオサイトです。公開中のリポジトリを
 
 ## 開発
 
-Astro / TypeScript / Playwright。Node.js 22.12 以上が必要です。
+Astro / TypeScript / Playwright。Node.js 22.12 以上が必要です（`package.json` の `engines`。CI は Node.js 24）。
 
 ```sh
 npm ci

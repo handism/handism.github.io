@@ -8,6 +8,8 @@ handism の Astro 製ポートフォリオ（https://handism.github.io/）。外
 - デザインテーマは「サウナポップ」（2026-12-10 に全面刷新）。クリーム地にこげ茶の太い輪郭線とずらした影、ピル型ボタン・ステッカー風の部品を使う。配色はサウナ室の木・ストーブの熱（オレンジ）・水風呂（ブルー）・外気浴（ミント）で、ヒーロー（サウナ室）→ テロップ帯 → 作品 → 自己紹介（水風呂）→ フッター（外気浴）の流れに対応させている
 - 色・線・影は `base.css` の `:root` の変数（`--hot` `--water` `--line` `--shadow` など）で管理する。作品カードの色は並び順で `--tone` を切り替える
 - canonical と OGP（`public/og.png`）を設定
+- アイコンは `public/favicon.svg` と、iOS のホーム画面用の `public/apple-touch-icon.png`（180×180。iOS が角を丸めるので、外枠なしで背景を端まで塗る）
+- フッターの著作権表示の年はビルド時の年が入る
 
 ## コードの配置
 
@@ -54,6 +56,7 @@ npm run format:check
 - `npm run capture`：4321 ポートの dev/preview サーバー（`BASE_URL` で変更可）からトップページのPC・スマホの画像を撮影し、OSの一時ディレクトリの `handism-portfolio-previews/` に保存（`CAPTURE_DIR` で変更可）
 - `npm run project-shots`：公開デモ（handism.github.io 上の各リポジトリ）を 1440×1000 で撮影して `src/assets/projects/` を更新。デモの見た目が変わったら実行する。ビルド時に WebP へ変換される
 - `npm run og-image`：トップページを 1200×630 で撮影して `public/og.png` を更新
+- `npm run touch-icon`：`public/apple-touch-icon.png` を生成する。図柄は `scripts/touch-icon.mjs` に favicon.svg から写しているので、favicon を変えたら両方を直して実行する
 
 ## デプロイ
 
@@ -65,4 +68,9 @@ npm run format:check
 
 ## 既知の課題
 
-- `npm audit`（2026-10-03）で Astro の開発依存 `http-cache-semantics` に GHSA-ch52-4w7c-c8xp（依存元を含め high 2件）。静的配信のみでブラウザ用JSに含まれず、サーバー側キャッシュ機能も使わないため実害なし。自動修正が提案する Astro 2 へのダウングレードは適用しない。Astro 更新時に修正版を再確認する
+- `npm audit`（2026-12-10）で17件（high 4・moderate 12・low 1）。いずれも修正版なし。以前の `http-cache-semantics` は解消済み
+  - high：`astro` 本体と、その依存の `vite`（dev サーバーで `server.fs` の外のファイルが読める等）・`undici`（`unifont` 経由のフォント取得）・`zod`
+  - moderate/low：`@astrojs/check` の言語サーバー（`yaml-language-server` → `ajv` → `fast-uri`）、`svgo` → `css-select` → `css-what`、`vitefu`
+  - すべて開発・ビルド時の依存で、公開サイトは静的ファイルのみのため、閲覧者への実害はない
+  - vite の dev サーバーの問題は外部から接続できると影響するため、`dev` / `preview` の `--host 127.0.0.1` は外さない（LAN 公開しない）
+  - Astro・Vite の更新時（Dependabot の PR）に修正版を再確認する。自動修正がダウングレードを提案しても適用しない

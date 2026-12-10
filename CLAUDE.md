@@ -5,7 +5,7 @@ handism の Astro 製ポートフォリオ（https://handism.github.io/）。外
 ## ページ構成
 
 - `/` のみの1ページ構成（`src/pages/index.astro`）。デザインは検討時の B / The Edit 案を採用し、別案（Midnight Lab・Elsewhere）と比較ページは 2026-10-14 に削除済み
-- `<body class="editorial">` で `editorial.css` の配色・レイアウトを `base.css` の上に重ねる構造は残している
+- `<body class="editorial">` で `editorial.css` の配色（白背景・シアンのアクセント）・レイアウトを `base.css` の上に重ねる構造は残している
 - canonical と OGP（`public/og.png`）を設定
 
 ## コードの配置
@@ -28,7 +28,7 @@ handism の Astro 製ポートフォリオ（https://handism.github.io/）。外
 - 技術紹介で習熟度や業務経験は推定しない
 - キャッチコピーと自己紹介は提案用の文案
 - 作品ビジュアルはCSSのコンセプトイラスト。画像生成・外部画像は使わない
-- フォントは `src/layouts/Base.astro` の `<link>` で Google Fonts から読み込み、失敗時はシステムフォントにフォールバック
+- フォントは LINE Seed JP。`src/layouts/Base.astro` の `<link>` で Google Fonts から読み込み、失敗時はシステムフォントにフォールバック
 
 ## 開発コマンド
 

@@ -9,27 +9,29 @@ interface Expertise {
 
 export const expertise: readonly Expertise[] = [
   {
-    title: 'Interfaces & experiences',
+    title: 'Web フロントエンド',
     stack: 'React / Next.js / TypeScript',
-    description: 'サウナ体験や、地図で振り返るWebアプリ。',
+    description: 'Sauna Simulator と Sauna Itta の画面まわり。',
     projectId: 'sauna-simulator',
   },
   {
-    title: 'Intelligence, locally',
+    title: 'オンデバイス AI',
     stack: 'Kotlin / Android / RAG',
-    description: '自分のメモと会話する、オンデバイスAI。',
+    description: 'Mini Brain。推論はスマホの中だけで完結します。',
     projectId: 'mini-brain',
   },
   {
-    title: 'Tools for everyday',
+    title: '開発ツール',
     stack: 'VS Code API / GitHub Actions',
-    description: '日々の作業を少し快適にする開発ツール。',
+    description:
+      'Memo Explorer と Local FM Chat。VS Code 拡張として配布しています。',
     projectId: 'memo-explorer',
   },
   {
-    title: 'Beyond the frontend',
+    title: 'バックエンド・インフラ',
     stack: 'Rails / PostgreSQL / Terraform',
-    description: 'アプリを支えるAPI、データ、インフラ設計。',
+    description:
+      'Sauna Itta の API。本業に活かせるかと思い、後から追加しました。',
     projectId: 'sauna-itta',
   },
 ];

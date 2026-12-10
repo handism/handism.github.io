@@ -19,7 +19,7 @@ const projectTitle = (id: ProjectId) =>
   projects.find((project) => project.id === id)?.title;
 ---
 
-<Base title="handism — The Edit">
+<Base title="handism">
   <header class="site-header">
     <a class="wordmark" href="/">
       handism
@@ -38,18 +38,18 @@ const projectTitle = (id: ProjectId) =>
     <section class="hero">
       <div class="hero-copy">
         <h1>
-          Curiosity,
+          必要になったら、
           <br />
-          <em>made tangible.</em>
+          自分で作る。
         </h1>
-        <p class="hero-jp">好奇心を、かたちにする。</p>
+        <p class="hero-jp">handism です。会社では SRE をしています。</p>
         <p class="hero-description">
-          暮らしの小さな不便から、好きなことの探求まで。
-          <br />
-          考えて、試して、つくってきたものの記録。
+          仕事の外では、自分で使うものだけを作っています。
+          <br class="desktop-only" />
+          なるべく手元のマシンで完結するものが好きです。
         </p>
         <a class="hero-cta" href="#work">
-          つくったものを見る
+          作ったものを見る
           <span>↘</span>
         </a>
       </div>
@@ -58,7 +58,7 @@ const projectTitle = (id: ProjectId) =>
     <section id="work" class="work section-wrap">
       <div class="section-heading reveal">
         <div>
-          <h2>Selected works.</h2>
+          <h2>作ったもの</h2>
         </div>
         <p>
           <span class="visual-note">
@@ -95,23 +95,17 @@ const projectTitle = (id: ProjectId) =>
     </section>
     <section id="about" class="about section-wrap">
       <div class="about-intro reveal">
-        <h2>
-          It starts with
-          <br />
-          <em>“what if?”</em>
-        </h2>
-        <p class="about-lead">
-          好きなことを、深く。
-          <br />
-          気になることを、まずつくる。
+        <h2>handism について</h2>
+        <p class="about-lead">作るのは、自分が使うものだけです。</p>
+        <p>
+          Obsidian
+          のメモを自然言語で探したい、行ったサウナを地図で眺めたい、といった自分の不便が出発点です。
         </p>
         <p>
-          サウナで過ごす時間も、メモを書く習慣も、
-          <br class="desktop-only" />
-          新しい技術への興味も。ものづくりの入口は、日常の中に。
+          サーバーを立てると攻撃への備えや費用が気になるので、できるだけローカルで動く形を選んでいます。近所にサウナがないので、サウナ関連のものが多めです。
         </p>
         <a href={githubUrl} target="_blank" rel="noreferrer">
-          Meet me on GitHub ↗
+          GitHub ↗
         </a>
       </div>
       <div class="expertise reveal">

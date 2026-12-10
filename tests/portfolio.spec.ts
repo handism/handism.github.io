@@ -6,7 +6,7 @@ test('homepage loads with the motion toggle', async ({ page }) => {
   const response = await page.goto('/');
   expect(response?.status()).toBe(200);
   await expect(page.locator('body')).toHaveClass(/editorial/);
-  await expect(page.locator('h1')).toContainText('Curiosity,');
+  await expect(page.locator('h1')).toContainText('自分で作る');
   await page.getByRole('button', { name: '動きを停止', exact: true }).click();
   await expect(page.locator('body')).toHaveClass(/motion-paused/);
   await expect(page.locator('.motion-toggle .icon-play')).toBeVisible();

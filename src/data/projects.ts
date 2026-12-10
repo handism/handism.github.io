@@ -28,14 +28,14 @@ const projectData = [
     },
     number: '01',
     title: 'Sauna Simulator',
-    ja: 'ブラウザに、ひと息つける場所を。',
+    ja: '家でサウナに行った気分を味わう Web アプリ',
     category: 'Experience',
     filter: 'Web',
     art: 'sauna',
     description:
-      'サウナ、水風呂、外気浴。音とアニメーションで、ブラウザの中に小さなリラックス体験をつくる。',
+      '近所にサウナがないので、家でも手軽に「行った感」を味わいたくて作りました。サウナから水風呂、外気浴までの流れを、環境音とアニメーションで再現します。',
     detail:
-      'ステージごとの環境音やクロスフェード、呼吸ガイドを組み合わせた体験設計。Web Audio APIを使った音づくりにも取り組んでいます。',
+      'ステージごとの環境音は Web Audio API でクロスフェードさせ、呼吸ガイドも付けています。Blender で作った 3D モデルを組み込んだところ、読み込みが遅く MacBook Air も悲鳴をあげるようになったので、いまは軽くする方法を調整中です。',
     stack: ['React', 'TypeScript', 'Vite', 'Web Audio API'],
   },
   {
@@ -47,14 +47,14 @@ const projectData = [
     },
     number: '02',
     title: 'Sauna Itta',
-    ja: 'ととのった記憶を、地図に。',
+    ja: '行ったサウナを日本地図で振り返る記録アプリ',
     category: 'Web application',
     filter: 'Web',
     art: 'map',
     description:
-      '訪れたサウナと、次に行きたい場所。地図と記録で、自分だけのサウナの旅を振り返る。',
+      '行ったサウナの記録は前からつけていたのですが、日本地図の上に並べて眺めたくなって作りました。行きたい場所も登録できます。',
     detail:
-      'Next.jsとRailsを使った構成。オフライン対応のGitHub Pagesデモと、APIを利用するクラウド版を同じフロントエンドから生成します。',
+      '最初はブラウザのローカルストレージに保存するだけのつもりでしたが、本業に活かせるかと思い、Rails と PostgreSQL のバックエンドを後から追加しました。GitHub Pages のデモはオフラインで動き、API を使うクラウド版と同じフロントエンドから生成しています。',
     stack: ['Next.js', 'TypeScript', 'Rails', 'PostgreSQL', 'Leaflet'],
   },
   {
@@ -66,14 +66,14 @@ const projectData = [
     },
     number: '03',
     title: 'Mini Brain',
-    ja: '自分の知識と、会話する。',
+    ja: 'Obsidian のメモに自然言語で質問できる Android アプリ',
     category: 'On-device AI',
     filter: 'AI',
     art: 'brain',
     description:
-      '手元のMarkdownを、相談できる知識へ。デバイス内で推論する、個人用のRAGアプリ。',
+      '普段のメモは Obsidian に書いています。その中身を自然言語で探したかったのと、API にお金をかけたくなかったので、端末内のローカル LLM で動くスマホアプリにしました。',
     detail:
-      'キーワード検索とベクトル検索を組み合わせ、必要に応じてエージェントが追加探索する設計。自分のメモを根拠に回答するAndroidアプリです。',
+      'キーワード検索とベクトル検索を組み合わせ、足りないときはエージェントが追加で探す設計です。ただ、RAG で回答の精度を出すのが想像以上に難しく、まだ思うような精度には届いていません。',
     stack: ['Kotlin', 'Android', 'RAG', 'On-device AI'],
   },
   {
@@ -85,14 +85,14 @@ const projectData = [
     },
     number: '04',
     title: 'Memo Explorer',
-    ja: '思いつきを、作業のすぐ隣に。',
+    ja: 'VS Code で Markdown のメモを取るための拡張機能',
     category: 'Developer tool',
     filter: 'Tools',
     art: 'memo',
     description:
-      'エディタを離れず、メモを探して、書いて、整理する。VS Code / Cursorのための小さな道具。',
+      'エディタを離れずに Markdown でメモを取りたくて、拡張機能を自作しました。VS Code と Cursor で使えます。',
     detail:
-      'Markdownの全文検索、デイリーノート、ブックマーク、ドラッグ＆ドロップに対応。日々の作業になじむ操作と、複数OSでの検証を大切にしています。',
+      '全文検索、デイリーノート、ブックマーク、ドラッグ＆ドロップでの整理に対応しています。GitHub Actions で複数の OS での動作を確認しています。',
     stack: ['TypeScript', 'VS Code API', 'GitHub Actions'],
   },
   {
@@ -104,14 +104,14 @@ const projectData = [
     },
     number: '05',
     title: 'Local FM Chat',
-    ja: 'Macの中で、そっと相談する。',
+    ja: 'Mac 内蔵のローカル LLM と VS Code で会話する拡張機能',
     category: 'On-device AI',
     filter: 'AI',
     art: 'chat',
     description:
-      'MacのApple Foundation Modelsと、VS Codeのサイドバーで会話する。APIキーも外部通信もいらない、手元だけのチャット。',
+      'macOS に Apple 公式のオンデバイスモデル（Foundation Models）が入ったので、チャット形式で使いたくて作りました。API キーも外部への通信も要りません。',
     detail:
-      '選択した文章の要約・言い換え・英訳を差分で確認してから適用できる設計。Swiftのヘルパーでオンデバイスモデルを呼び出し、会話はメモリ内だけに保持します。',
+      '選択した文章の要約・言い換え・英訳は、差分を確認してから適用できます。モデルの呼び出しは Swift のヘルパーで行い、会話はメモリ内にだけ保持します。',
     stack: ['TypeScript', 'Swift', 'VS Code API', 'Foundation Models'],
   },
 ] as const satisfies readonly ProjectData[];

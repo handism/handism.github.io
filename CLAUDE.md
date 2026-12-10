@@ -26,7 +26,8 @@ handism の Astro 製ポートフォリオ（https://handism.github.io/）。外
 - 作品情報は公開リポジトリのREADMEをもとに `src/data/projects.ts` で手動管理（GitHubの自動同期・活動履歴の取得は未実装）。最終確認は 2026-10-11
 - 詳細ダイアログのリンク：Sauna Simulator・Sauna Itta は公開デモ、Memo Explorer・Local FM Chat（VSIX）・Mini Brain（APK）は GitHub の最新リリースページ（`/releases/latest`）。バージョン更新時にこちらの修正は不要
 - 技術紹介で習熟度や業務経験は推定しない
-- キャッチコピーと自己紹介は提案用の文案
+- キャッチコピー・自己紹介・作品説明は本人へのインタビュー（2026-12-10）をもとにした文章。です・ます調で、抽象的なスローガンや「〜を、〜に。」型の体言止めは使わず、作った理由・苦労・現状を具体的に書く
+- 本人の情報：企業所属の SRE。名乗りは handism、顔写真は載せない。自分が使うものだけを必要になったら作り、サーバー費用や攻撃対策を避けてローカルで動くものを好む。サウナ好き
 - 作品ビジュアルはCSSのコンセプトイラスト。画像生成・外部画像は使わない
 - フォントは LINE Seed JP。`src/layouts/Base.astro` の `<link>` で Google Fonts から読み込み、失敗時はシステムフォントにフォールバック
 

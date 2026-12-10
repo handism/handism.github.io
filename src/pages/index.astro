@@ -17,6 +17,9 @@ import ProjectDialog from '../components/ProjectDialog.astro';
 import MotionToggle from '../components/MotionToggle.astro';
 const projectTitle = (id: ProjectId) =>
   projects.find((project) => project.id === id)?.title;
+const illustratedTitles = projects
+  .filter((project) => !project.screenshot)
+  .map((project) => project.title);
 ---
 
 <Base title="handism">
@@ -62,7 +65,8 @@ const projectTitle = (id: ProjectId) =>
         </div>
         <p>
           <span class="visual-note">
-            ※ 作品画像は、内容をイメージしたイラストです。
+            ※ {illustratedTitles.join('・')}
+            の画像は、内容をイメージしたイラストです。
           </span>
         </p>
       </div>

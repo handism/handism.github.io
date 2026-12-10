@@ -12,6 +12,7 @@
     "format": "prettier --write src tests scripts playwright.config.ts astro.config.mjs",
     "format:check": "prettier --check src tests scripts playwright.config.ts astro.config.mjs",
     "capture": "node scripts/capture.mjs",
+    "project-shots": "node scripts/project-shots.mjs",
     "og-image": "node scripts/og-image.mjs"
   },
   "devDependencies": {

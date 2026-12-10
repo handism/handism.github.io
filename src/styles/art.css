@@ -531,3 +531,10 @@
   width: auto;
   height: auto;
 }
+
+/* Real screenshots share the .art box so hover and dialog sizing still apply. */
+.art-shot {
+  display: block;
+  object-fit: cover;
+  object-position: center top;
+}

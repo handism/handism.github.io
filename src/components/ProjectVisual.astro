@@ -1,0 +1,21 @@
+---
+import { Image } from 'astro:assets';
+import Art from './Art.astro';
+import type { Project } from '../data/projects';
+interface Props {
+  project: Project;
+}
+const { project } = Astro.props;
+---
+
+{project.screenshot ? (
+  <Image
+    class="art art-shot"
+    src={project.screenshot}
+    alt=""
+    widths={[720, 1080, 1440]}
+    sizes="(max-width: 700px) 90vw, 50vw"
+  />
+) : (
+  <Art type={project.art} />
+)}

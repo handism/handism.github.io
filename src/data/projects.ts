@@ -1,4 +1,7 @@
+import type { ImageMetadata } from 'astro';
 import type { ArtType } from './art';
+import saunaSimulatorShot from '../assets/projects/sauna-simulator.png';
+import saunaIttaShot from '../assets/projects/sauna-itta.png';
 
 interface ProjectData {
   id: string;
@@ -13,6 +16,8 @@ interface ProjectData {
   category: string;
   filter: 'Web' | 'AI' | 'Tools';
   art: ArtType;
+  /** Screenshot of the public demo. Without one, the concept illustration is shown. */
+  screenshot?: ImageMetadata;
   description: string;
   detail: string;
   stack: readonly string[];
@@ -32,6 +37,7 @@ const projectData = [
     category: 'Experience',
     filter: 'Web',
     art: 'sauna',
+    screenshot: saunaSimulatorShot,
     description:
       '近所にサウナがないので、家でも手軽に「行った感」を味わいたくて作りました。サウナから水風呂、外気浴までの流れを、環境音とアニメーションで再現します。',
     detail:
@@ -51,6 +57,7 @@ const projectData = [
     category: 'Web application',
     filter: 'Web',
     art: 'map',
+    screenshot: saunaIttaShot,
     description:
       '行ったサウナの記録は前からつけていたのですが、日本地図の上に並べて眺めたくなって作りました。行きたい場所も登録できます。',
     detail:

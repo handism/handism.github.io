@@ -15,7 +15,7 @@ handism の Astro 製ポートフォリオ（https://handism.github.io/）。外
 - `src/data/art.ts`：コンセプトイラストの種類（`Art.astro` の `type` の型）
 - `src/data/links.ts`：GitHubのURL
 - `src/utils/format.ts`：ビルド時表示と絞り込みスクリプトで共有する件数表示
-- `src/components/ProjectCard.astro` / `ProjectDialog.astro`：作品一覧と詳細
+- `src/components/ProjectCard.astro` / `ProjectDialog.astro`：作品一覧と詳細。画像部分は `ProjectVisual.astro`（スクリーンショットがあれば画像、なければイラスト）
 - `src/components/MotionToggle.astro`：右下に固定表示するモーション停止ボタン
 - `src/styles/global.css`：CSSの読み込み口。共通 → イラスト → テーマ（editorial）→ 操作部品 → アニメーション → レスポンシブ の順序を維持する
   - テーマ固有のメディアクエリは `editorial.css` に置く
@@ -28,7 +28,7 @@ handism の Astro 製ポートフォリオ（https://handism.github.io/）。外
 - 技術紹介で習熟度や業務経験は推定しない
 - キャッチコピー・自己紹介・作品説明は本人へのインタビュー（2026-12-10）をもとにした文章。です・ます調で、抽象的なスローガンや「〜を、〜に。」型の体言止めは使わず、作った理由・苦労・現状を具体的に書く
 - 本人の情報：企業所属の SRE。名乗りは handism、顔写真は載せない。自分が使うものだけを必要になったら作り、サーバー費用や攻撃対策を避けてローカルで動くものを好む。サウナ好き
-- 作品ビジュアルはCSSのコンセプトイラスト。画像生成・外部画像は使わない
+- 作品ビジュアルは、公開デモがある作品（Sauna Simulator・Sauna Itta）は実際の画面のスクリーンショット（`src/assets/projects/<id>.png`、`projects.ts` の `screenshot`）、それ以外はCSSのコンセプトイラスト。画像生成・他者の画像は使わない。イラストの作品名は Work 見出し横の注記に自動で列挙される
 - フォントは LINE Seed JP。`src/layouts/Base.astro` の `<link>` で Google Fonts から読み込み、失敗時はシステムフォントにフォールバック
 
 ## 開発コマンド
@@ -49,6 +49,7 @@ npm run format:check
 - 公開サイトに対して実行：`PLAYWRIGHT_BASE_URL=https://handism.github.io npm run test:browser`
 - テスト範囲：トップページのフィルター・ダイアログ（URLハッシュでの開閉を含む）・キーボード・モーション設定（停止/再開とモーション低減設定への追従）・375px幅での横はみ出し、削除した旧デザイン案のURLが404になること。実機スマートフォンや Safari は対象外
 - `npm run capture`：4321 ポートの dev/preview サーバー（`BASE_URL` で変更可）からトップページのPC・スマホの画像を撮影し、OSの一時ディレクトリの `handism-portfolio-previews/` に保存（`CAPTURE_DIR` で変更可）
+- `npm run project-shots`：公開デモ（handism.github.io 上の各リポジトリ）を 1440×1000 で撮影して `src/assets/projects/` を更新。デモの見た目が変わったら実行する。ビルド時に WebP へ変換される
 - `npm run og-image`：トップページを 1200×630 で撮影して `public/og.png` を更新
 
 ## デプロイ

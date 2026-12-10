@@ -1,5 +1,5 @@
 ---
-import Art from './Art.astro';
+import ProjectVisual from './ProjectVisual.astro';
 import { repositoryUrl } from '../data/links';
 import type { Project } from '../data/projects';
 interface Props {
@@ -17,7 +17,7 @@ const { project } = Astro.props;
     <button type="button" class="dialog-close" aria-label="詳細を閉じる">
       ×
     </button>
-    <Art type={project.art} />
+    <ProjectVisual project={project} />
     <div class="dialog-copy">
       <p class="eyebrow">{project.category}</p>
       <h2 id={`title-${project.id}`}>{project.title}</h2>

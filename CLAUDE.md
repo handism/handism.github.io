@@ -68,9 +68,9 @@ npm run format:check
 
 ## 既知の課題
 
-- `npm audit`（2026-12-10）で17件（high 4・moderate 12・low 1）。いずれも修正版なし。以前の `http-cache-semantics` は解消済み
-  - high：`astro` 本体と、その依存の `vite`（dev サーバーで `server.fs` の外のファイルが読める等）・`undici`（`unifont` 経由のフォント取得）・`zod`
-  - moderate/low：`@astrojs/check` の言語サーバー（`yaml-language-server` → `ajv` → `fast-uri`）、`svgo` → `css-select` → `css-what`、`vitefu`
-  - すべて開発・ビルド時の依存で、公開サイトは静的ファイルのみのため、閲覧者への実害はない
-  - vite の dev サーバーの問題は外部から接続できると影響するため、`dev` / `preview` の `--host 127.0.0.1` は外さない（LAN 公開しない）
-  - Astro・Vite の更新時（Dependabot の PR）に修正版を再確認する。自動修正がダウングレードを提案しても適用しない
+- `npm audit`（2026-12-10、Astro 7.4.7 / Vite 8.4.2 に更新後）で moderate 4件。修正版なし。high（vite・undici・zod など）は Dependabot のセキュリティ更新（PR #3）で解消済み
+  - 内容は `css-what` の3件（セレクターの区切り文字をそのまま通す／深い入れ子でスタックあふれ）。`astro` → `svgo` → `css-select` → `css-what` の経路で、依存元の4パッケージが件数に数えられている
+  - `svgo` は Astro が SVG ファイルを import したときの最適化で使う。このサイトは SVG を `Icon.astro` に直接書いていて import していない。また、扱うのは自分で書いた CSS だけで外部からの入力はないため、実害はない
+  - 公開サイトは静的ファイルのみで、これらの依存は閲覧者に届かない
+  - vite の dev サーバーには外部から接続されると問題になる脆弱性が続いて見つかっているので、`dev` / `preview` の `--host 127.0.0.1` は外さない（LAN 公開しない）
+  - Astro の更新時（Dependabot の PR）に修正版を再確認する。自動修正がダウングレードを提案しても適用しない

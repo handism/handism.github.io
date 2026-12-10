@@ -63,18 +63,20 @@ const illustratedTitles = projects
       </div>
       <Art type="stove" hero />
     </section>
-    <div class="ticker" aria-hidden="true">
-      <div class="ticker-track">
-        {[0, 1].map(() => (
-          <span class="ticker-set">
-            {tickerItems.map((item) => (
-              <span>
-                {item}
-                <b>♨</b>
-              </span>
-            ))}
-          </span>
-        ))}
+    <div class="ticker-wrap" aria-hidden="true">
+      <div class="ticker">
+        <div class="ticker-track">
+          {[0, 1].map(() => (
+            <span class="ticker-set">
+              {tickerItems.map((item) => (
+                <span>
+                  {item}
+                  <b>♨</b>
+                </span>
+              ))}
+            </span>
+          ))}
+        </div>
       </div>
     </div>
     <section id="work" class="work section-wrap">

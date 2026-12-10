@@ -34,10 +34,6 @@ body {
   font-size: 15px;
   line-height: 1.8;
 }
-/* Clips the tilted ticker band so it never causes horizontal scrolling. */
-main {
-  overflow-x: clip;
-}
 button,
 a {
   -webkit-tap-highlight-color: transparent;

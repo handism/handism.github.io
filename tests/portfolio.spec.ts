@@ -79,15 +79,23 @@ test('filters, details and keyboard focus', async ({ page }) => {
   expect(errors).toEqual([]);
 });
 
+test('no horizontal scrolling at common phone widths', async ({ page }) => {
+  await page.goto('/');
+  for (const width of [320, 360, 375, 390, 414, 430]) {
+    await page.setViewportSize({ width, height: 812 });
+    expect(
+      await page.evaluate(
+        () => document.documentElement.scrollWidth <= innerWidth,
+      ),
+      `${width}px wide`,
+    ).toBe(true);
+  }
+});
+
 test('narrow viewport and reduced motion', async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 812 });
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/');
-  expect(
-    await page.evaluate(
-      () => document.documentElement.scrollWidth <= innerWidth,
-    ),
-  ).toBe(true);
   await expect(page.locator('.motion-toggle')).toBeDisabled();
   await expect(page.locator('body')).toHaveClass(/motion-paused/);
   await expect(page.locator('.hero .clock-hand')).toHaveCSS(

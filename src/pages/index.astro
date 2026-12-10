@@ -22,6 +22,13 @@ const projectTitle = (id: ProjectId) =>
 // Set at build time; every deploy keeps the footer year current.
 const currentYear = new Date().getFullYear();
 const tickerItems = ['サウナ 90℃', '水風呂 17℃', '外気浴', 'もう1セット'];
+// The ticker loops by sliding one set out of two. A set must be wider than the
+// screen, or a blank gap shows at the end: 5 rounds make about 3,850px on PC.
+const tickerRepeat = 5;
+const tickerSet = Array.from(
+  { length: tickerRepeat },
+  () => tickerItems,
+).flat();
 const illustratedTitles = projects
   .filter((project) => !project.screenshot)
   .map((project) => project.title);
@@ -68,10 +75,10 @@ const illustratedTitles = projects
     </section>
     <div class="ticker-wrap" aria-hidden="true">
       <div class="ticker">
-        <div class="ticker-track">
+        <div class="ticker-track" style={`--ticker-repeat: ${tickerRepeat}`}>
           {[0, 1].map(() => (
             <span class="ticker-set">
-              {tickerItems.map((item) => (
+              {tickerSet.map((item) => (
                 <span>
                   {item}
                   <Icon name="onsen" />

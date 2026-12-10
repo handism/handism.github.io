@@ -34,7 +34,7 @@ const projectData = [
     number: '01',
     title: 'Sauna Simulator',
     ja: '家でサウナに行った気分を味わう Web アプリ',
-    category: 'Experience',
+    category: 'Web アプリ',
     filter: 'Web',
     art: 'sauna',
     screenshot: saunaSimulatorShot,
@@ -54,7 +54,7 @@ const projectData = [
     number: '02',
     title: 'Sauna Itta',
     ja: '行ったサウナを日本地図で振り返る記録アプリ',
-    category: 'Web application',
+    category: 'Web アプリ',
     filter: 'Web',
     art: 'map',
     screenshot: saunaIttaShot,
@@ -74,7 +74,7 @@ const projectData = [
     number: '03',
     title: 'Mini Brain',
     ja: 'Obsidian のメモに自然言語で質問できる Android アプリ',
-    category: 'On-device AI',
+    category: 'Android アプリ',
     filter: 'AI',
     art: 'brain',
     description:
@@ -93,7 +93,7 @@ const projectData = [
     number: '04',
     title: 'Memo Explorer',
     ja: 'VS Code で Markdown のメモを取るための拡張機能',
-    category: 'Developer tool',
+    category: 'VS Code 拡張',
     filter: 'Tools',
     art: 'memo',
     description:
@@ -112,7 +112,7 @@ const projectData = [
     number: '05',
     title: 'Local FM Chat',
     ja: 'Mac 内蔵のローカル LLM と VS Code で会話する拡張機能',
-    category: 'On-device AI',
+    category: 'VS Code 拡張',
     filter: 'AI',
     art: 'chat',
     description:
@@ -132,6 +132,13 @@ export const projectFilters = [
   'All',
   ...new Set(projects.map((project) => project.filter)),
 ];
+/** Japanese labels for the filter buttons; the keys stay as data-filter values. */
+export const filterLabels: Record<(typeof projectFilters)[number], string> = {
+  All: 'すべて',
+  Web: 'Web',
+  AI: 'AI',
+  Tools: '開発ツール',
+};
 export const filterCountLabel = (filter: (typeof projectFilters)[number]) =>
   String(
     filter === 'All'

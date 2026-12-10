@@ -14,7 +14,7 @@ test('homepage loads with the motion toggle', async ({ page }) => {
   await expect(
     page.getByRole('button', { name: 'Web', exact: true }),
   ).toContainText('02');
-  await page.getByRole('button', { name: 'Tools', exact: true }).click();
+  await page.getByRole('button', { name: '開発ツール', exact: true }).click();
   await expect(page.locator('.project:visible')).toHaveCount(1);
   await page.getByRole('button', { name: 'Memo Explorerの詳細を見る' }).click();
   await expect(page.getByRole('dialog')).toBeVisible();
@@ -55,7 +55,7 @@ test('filters, details and keyboard focus', async ({ page }) => {
   await page.goto('/');
   await page.getByRole('button', { name: 'AI', exact: true }).click();
   await expect(page.locator('.project:visible')).toHaveCount(2);
-  await expect(page.locator('.result-count')).toHaveText('2 PROJECTS');
+  await expect(page.locator('.result-count')).toHaveText('2件');
   const open = page.getByRole('button', { name: 'Mini Brainの詳細を見る' });
   await open.click();
   await expect(page.getByRole('dialog')).toBeVisible();
@@ -71,7 +71,7 @@ test('filters, details and keyboard focus', async ({ page }) => {
   await page.keyboard.press('Escape');
   await expect(page.getByRole('dialog')).toHaveCount(0);
   await expect(open).toBeFocused();
-  await page.getByRole('button', { name: /^All/ }).click();
+  await page.getByRole('button', { name: /^すべて/ }).click();
   await expect(page.locator('.project:visible')).toHaveCount(5);
   await page.getByRole('button', { name: '動きを停止', exact: true }).click();
   await expect(page.locator('body')).toHaveClass(/motion-paused/);

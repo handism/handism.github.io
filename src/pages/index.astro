@@ -7,6 +7,7 @@ import {
   projectCountLabel,
   projectFilters,
   filterCountLabel,
+  filterLabels,
   type ProjectId,
 } from '../data/projects';
 import { expertise } from '../data/expertise';
@@ -29,9 +30,9 @@ const illustratedTitles = projects
     </a>
     <nav aria-label="メインナビゲーション">
       <a href="#work">
-        Work <sup>{projectCountLabel}</sup>
+        作ったもの <sup>{projectCountLabel}</sup>
       </a>
-      <a href="#about">About</a>
+      <a href="#about">自己紹介</a>
       <a href={githubUrl} target="_blank" rel="noreferrer">
         GitHub ↗
       </a>
@@ -74,7 +75,7 @@ const illustratedTitles = projects
         <div class="filters" role="group" aria-label="作品のカテゴリー">
           {projectFilters.map((filter, i) => (
             <button type="button" data-filter={filter} aria-pressed={i === 0}>
-              {filter}
+              {filterLabels[filter]}
               <sup aria-hidden="true">{filterCountLabel(filter)}</sup>
             </button>
           ))}

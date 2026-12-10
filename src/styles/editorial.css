@@ -237,3 +237,8 @@
     margin-top: 0;
   }
 }
+@media (max-width: 380px) {
+  .editorial .wordmark {
+    font-size: 21px;
+  }
+}

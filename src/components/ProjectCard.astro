@@ -30,7 +30,7 @@ const { project } = Astro.props;
       <span class="project-category mono">{project.category}</span>
       {project.action && (
         <span class="project-badge mono">
-          {project.action.kind === 'demo' ? 'LIVE DEMO' : 'DOWNLOAD'}
+          {project.action.kind === 'demo' ? 'デモあり' : '配布中'}
         </span>
       )}
     </div>
@@ -49,7 +49,7 @@ const { project } = Astro.props;
         tabindex="-1"
         aria-hidden="true"
       >
-        Explore project <span>+</span>
+        詳しく見る <span>+</span>
       </button>
       {project.action && (
         <a

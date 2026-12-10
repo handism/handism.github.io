@@ -58,6 +58,7 @@ npm run format:check
 - `npm run project-shots`：公開デモ（handism.github.io 上の各リポジトリ）を 1440×1000 で撮影して `src/assets/projects/` を更新。デモの見た目が変わったら実行する。ビルド時に WebP へ変換される
 - `npm run og-image`：トップページを 1200×630 で撮影して `public/og.png` を更新
 - `npm run touch-icon`：`public/apple-touch-icon.png` を生成する。図柄は `scripts/touch-icon.mjs` に favicon.svg から写しているので、favicon を変えたら両方を直して実行する
+- 撮影スクリプトのブラウザ起動（ローカルは Chrome、CI は同梱 Chromium）と保存先パスの解決は `scripts/browser.mjs` に共通化している
 
 ## デプロイ
 

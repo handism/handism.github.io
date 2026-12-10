@@ -1,5 +1,6 @@
 import type { ImageMetadata } from 'astro';
 import type { ArtType } from './art';
+import { formatIndex } from '../utils/format';
 import saunaSimulatorShot from '../assets/projects/sauna-simulator.png';
 import saunaIttaShot from '../assets/projects/sauna-itta.png';
 
@@ -10,7 +11,6 @@ interface ProjectData {
     label: string;
     href: string;
   } | null;
-  number: string;
   title: string;
   ja: string;
   category: string;
@@ -31,7 +31,6 @@ const projectData = [
       label: 'ブラウザで試す',
       href: 'https://handism.github.io/sauna-simulator/',
     },
-    number: '01',
     title: 'Sauna Simulator',
     ja: '家でサウナに行った気分を味わうWebアプリ',
     category: 'Webアプリ',
@@ -51,7 +50,6 @@ const projectData = [
       label: 'デモを試す',
       href: 'https://handism.github.io/sauna-itta/',
     },
-    number: '02',
     title: 'Sauna Itta',
     ja: '行ったサウナを日本地図で振り返る記録アプリ',
     category: 'Webアプリ',
@@ -71,7 +69,6 @@ const projectData = [
       label: '最新版を入手（APK）',
       href: 'https://github.com/handism/mini-brain/releases/latest',
     },
-    number: '03',
     title: 'Mini Brain',
     ja: 'Obsidianのメモに自然言語で質問できるAndroidアプリ',
     category: 'Androidアプリ',
@@ -90,7 +87,6 @@ const projectData = [
       label: '最新版を入手（VSIX）',
       href: 'https://github.com/handism/memo-explorer/releases/latest',
     },
-    number: '04',
     title: 'Memo Explorer',
     ja: 'VS CodeでMarkdownのメモを取るための拡張機能',
     category: 'VS Code拡張',
@@ -109,7 +105,6 @@ const projectData = [
       label: '最新版を入手（VSIX）',
       href: 'https://github.com/handism/apple-fm-chatui/releases/latest',
     },
-    number: '05',
     title: 'Local FM Chat',
     ja: 'Mac内蔵のローカルLLMとVS Codeで会話する拡張機能',
     category: 'VS Code拡張',
@@ -124,24 +119,32 @@ const projectData = [
 ] as const satisfies readonly ProjectData[];
 
 export type ProjectId = (typeof projectData)[number]['id'];
-export type Project = ProjectData & { id: ProjectId };
-export const projects: readonly Project[] = projectData;
+export type Project = ProjectData & {
+  id: ProjectId;
+  /** Display number ("01"), taken from the order in the list. */
+  number: string;
+};
+export const projects: readonly Project[] = projectData.map((project, i) => ({
+  ...project,
+  number: formatIndex(i + 1),
+}));
 export const projectCount = projects.length;
-export const projectCountLabel = String(projectCount).padStart(2, '0');
-export const projectFilters = [
+export const projectCountLabel = formatIndex(projectCount);
+export type ProjectFilter = 'All' | ProjectData['filter'];
+export const projectFilters: readonly ProjectFilter[] = [
   'All',
   ...new Set(projects.map((project) => project.filter)),
 ];
 /** Japanese labels for the filter buttons; the keys stay as data-filter values. */
-export const filterLabels: Record<(typeof projectFilters)[number], string> = {
+export const filterLabels: Record<ProjectFilter, string> = {
   All: 'すべて',
   Web: 'Web',
   AI: 'AI',
   Tools: '開発ツール',
 };
-export const filterCountLabel = (filter: (typeof projectFilters)[number]) =>
-  String(
+export const filterCountLabel = (filter: ProjectFilter) =>
+  formatIndex(
     filter === 'All'
       ? projectCount
       : projects.filter((project) => project.filter === filter).length,
-  ).padStart(2, '0');
+  );

@@ -117,3 +117,17 @@ test('removed design studies are not published', async ({ page }) => {
     expect(response?.status()).toBe(404);
   }
 });
+
+test('the 404 page leads back to the top page', async ({ page }) => {
+  await page.goto('/no-such-page/');
+  await expect(
+    page.getByRole('heading', { level: 1, name: /見つかりません/ }),
+  ).toBeVisible();
+  await expect(page.locator('meta[name="robots"]')).toHaveAttribute(
+    'content',
+    'noindex',
+  );
+  await page.getByRole('link', { name: 'トップページへ戻る' }).click();
+  await expect(page).toHaveURL(/\/$/);
+  await expect(page.locator('#work')).toBeVisible();
+});

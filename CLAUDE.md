@@ -4,7 +4,7 @@ handism の Astro 製ポートフォリオ（https://handism.github.io/）。外
 
 ## ページ構成
 
-- `/` のみの1ページ構成（`src/pages/index.astro`）。旧デザイン案（The Edit・Midnight Lab・Elsewhere）と比較ページは削除済み
+- `/` のみの1ページ構成（`src/pages/index.astro`）と、サウナポップの見た目の 404 ページ（`src/pages/404.astro`、`noindex`）。旧デザイン案（The Edit・Midnight Lab・Elsewhere）と比較ページは削除済み
 - デザインテーマは「サウナポップ」（2026-12-10 に全面刷新）。クリーム地にこげ茶の太い輪郭線とずらした影、ピル型ボタン・ステッカー風の部品を使う。配色はサウナ室の木・ストーブの熱（オレンジ）・水風呂（ブルー）・外気浴（ミント）で、ヒーロー（サウナ室）→ テロップ帯 → 作品 → 自己紹介（水風呂）→ フッター（外気浴）の流れに対応させている
 - 色・線・影は `base.css` の `:root` の変数（`--hot` `--water` `--line` `--shadow` など）で管理する。作品カードの色は並び順で `--tone` を切り替える
 - canonical と OGP（`public/og.png`）を設定
@@ -32,7 +32,7 @@ handism の Astro 製ポートフォリオ（https://handism.github.io/）。外
 - 本人の情報：企業所属の SRE。名乗りは handism、顔写真は載せない。自分が使うものだけを必要になったら作り、サーバー費用や攻撃対策を避けてローカルで動くものを好む。サウナ好き
 - ヒーローのイラストはサウナストーブ（`Art.astro` の `stove`）。12分計の針・蒸気・ステッカーが動く
 - 作品ビジュアルは、公開デモがある作品（Sauna Simulator・Sauna Itta）は実際の画面のスクリーンショット（`src/assets/projects/<id>.png`、`projects.ts` の `screenshot`）、それ以外はCSSのコンセプトイラスト。画像生成・他者の画像は使わない。イラストの作品名は Work 見出し横の注記に自動で列挙される
-- フォントは LINE Seed JP。`src/layouts/Base.astro` の `<link>` で Google Fonts から読み込み、失敗時はシステムフォントにフォールバック
+- フォントは LINE Seed JP。`src/layouts/Base.astro` の `<link>` で Google Fonts から読み込む。描画を止めないよう `media="print"` → `onload` で後から適用し（JS無効時は `<noscript>`）、届くまで・失敗時はシステムフォントで表示
 
 ## 開発コマンド
 
@@ -58,6 +58,10 @@ npm run format:check
 ## デプロイ
 
 `.github/workflows/deploy.yml`：`main` への push で Node.js 24 を使い、依存インストール → 整形チェック → 型チェック → ビルド → Playwright テストを実行し、成功した成果物を GitHub Pages へデプロイ。PRでは検証のみ。Actions画面から手動再デプロイ可。Settings → Pages → Source は GitHub Actions。
+
+## 依存の更新
+
+`.github/dependabot.yml`：npm と GitHub Actions の更新 PR を毎週まとめて作成する。PR では deploy.yml の検証が走る。
 
 ## 既知の課題
 

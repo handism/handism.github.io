@@ -1,0 +1,36 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+---
+
+<Base title="ページが見つかりません | handism" noindex>
+  <header class="site-header">
+    <a class="wordmark" href="/">
+      <span class="wordmark-mark" aria-hidden="true">
+        <Icon name="onsen" />
+      </span>
+      handism
+    </a>
+  </header>
+  <main id="main">
+    <section class="hero not-found">
+      <div class="hero-copy">
+        <p class="not-found-code mono">404</p>
+        <h1>
+          このページは
+          <br />
+          <span class="hl">見つかりません。</span>
+        </h1>
+        <p class="hero-description">
+          URL が間違っているか、ページを削除した可能性があります。
+          <br class="desktop-only" />
+          作ったものの一覧はトップページにまとめています。
+        </p>
+        <a class="hero-cta pill" href="/">
+          トップページへ戻る
+          <Icon name="right" />
+        </a>
+      </div>
+    </section>
+  </main>
+</Base>

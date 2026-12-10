@@ -3,10 +3,13 @@ import '../styles/global.css';
 interface Props {
   title: string;
   description?: string;
+  /** For pages that should stay out of search results, such as the 404 page. */
+  noindex?: boolean;
 }
 const {
   title,
   description = 'SRE の handism が、自分で使うために作ったアプリや開発ツールをまとめています。',
+  noindex = false,
 } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const ogImage = new URL('/og.png', Astro.site);
@@ -22,7 +25,11 @@ const fonts =
     <meta name="description" content={description} />
     <meta name="theme-color" content="#fff5e6" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="canonical" href={canonical} />
+    {noindex ? (
+      <meta name="robots" content="noindex" />
+    ) : (
+      <link rel="canonical" href={canonical} />
+    )}
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="handism" />
     <meta property="og:locale" content="ja_JP" />
@@ -35,7 +42,16 @@ const fonts =
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href={fonts} />
+    <!-- Load the web font without blocking the first paint; system fonts show until it arrives. -->
+    <link
+      rel="stylesheet"
+      href={fonts}
+      media="print"
+      onload="this.media='all'"
+    />
+    <noscript>
+      <link rel="stylesheet" href={fonts} />
+    </noscript>
     <title>{title}</title>
   </head>
   <body>

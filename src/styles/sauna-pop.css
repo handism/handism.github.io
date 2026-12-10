@@ -117,6 +117,29 @@
   justify-self: center;
 }
 
+/* 404: the hero panel without the stove */
+.not-found {
+  grid-template-columns: 1fr;
+  margin-bottom: 80px;
+}
+.not-found-code {
+  display: inline-block;
+  margin-bottom: 18px;
+  padding: 2px 14px;
+  border: var(--line);
+  border-radius: 999px;
+  background: var(--yellow);
+  box-shadow: var(--shadow-sm);
+  font-size: 15px;
+  font-weight: 700;
+}
+.hero.not-found h1 {
+  font-size: clamp(28px, 7.4vw, 72px);
+}
+.not-found .hero-description {
+  margin-top: 32px;
+}
+
 /* Ticker band: the wrapper clips the tilted band so it never widens the page. */
 .ticker-wrap {
   margin-top: 30px;

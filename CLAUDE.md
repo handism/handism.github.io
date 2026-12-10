@@ -64,7 +64,7 @@ npm run format:check
 
 ## 依存の更新
 
-`.github/dependabot.yml`：npm と GitHub Actions の更新 PR を毎週まとめて作成する。PR では deploy.yml の検証が走る。
+`.github/dependabot.yml`：npm と GitHub Actions の更新 PR を毎週まとめて作成する。PR では deploy.yml の検証が走る。TypeScript のメジャー更新は `ignore` で止めている（`@astrojs/check` 0.9.x が peer で TypeScript 5・6 しか受け付けず `npm ci` が失敗するため。2026-12-10）。`@astrojs/check` が 7 に対応したら外す
 
 ## 既知の課題
 

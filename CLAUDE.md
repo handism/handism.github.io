@@ -4,8 +4,9 @@ handism の Astro 製ポートフォリオ（https://handism.github.io/）。外
 
 ## ページ構成
 
-- `/` のみの1ページ構成（`src/pages/index.astro`）。デザインは検討時の B / The Edit 案を採用し、別案（Midnight Lab・Elsewhere）と比較ページは 2026-10-14 に削除済み
-- `<body class="editorial">` で `editorial.css` の配色（白背景・シアンのアクセント）・レイアウトを `base.css` の上に重ねる構造は残している
+- `/` のみの1ページ構成（`src/pages/index.astro`）。旧デザイン案（The Edit・Midnight Lab・Elsewhere）と比較ページは削除済み
+- デザインテーマは「サウナポップ」（2026-12-10 に全面刷新）。クリーム地にこげ茶の太い輪郭線とずらした影、ピル型ボタン・ステッカー風の部品を使う。配色はサウナ室の木・ストーブの熱（オレンジ）・水風呂（ブルー）・外気浴（ミント）で、ヒーロー（サウナ室）→ テロップ帯 → 作品 → 自己紹介（水風呂）→ フッター（外気浴）の流れに対応させている
+- 色・線・影は `base.css` の `:root` の変数（`--hot` `--water` `--line` `--shadow` など）で管理する。作品カードの色は並び順で `--tone` を切り替える
 - canonical と OGP（`public/og.png`）を設定
 
 ## コードの配置
@@ -17,8 +18,8 @@ handism の Astro 製ポートフォリオ（https://handism.github.io/）。外
 - `src/utils/format.ts`：ビルド時表示と絞り込みスクリプトで共有する件数表示
 - `src/components/ProjectCard.astro` / `ProjectDialog.astro`：作品一覧と詳細。画像部分は `ProjectVisual.astro`（スクリーンショットがあれば画像、なければイラスト）
 - `src/components/MotionToggle.astro`：右下に固定表示するモーション停止ボタン
-- `src/styles/global.css`：CSSの読み込み口。共通 → イラスト → テーマ（editorial）→ 操作部品 → アニメーション → レスポンシブ の順序を維持する
-  - テーマ固有のメディアクエリは `editorial.css` に置く
+- `src/styles/global.css`：CSSの読み込み口。共通 → イラスト → テーマ（sauna-pop）→ 操作部品 → アニメーション → レスポンシブ の順序を維持する
+  - ページのレイアウトとそのメディアクエリは `sauna-pop.css` に置く
   - モーション低減の指定は `animations.css`、共通のレスポンシブ指定は `responsive.css`
 
 ## コンテンツの方針
@@ -28,6 +29,7 @@ handism の Astro 製ポートフォリオ（https://handism.github.io/）。外
 - 技術紹介で習熟度や業務経験は推定しない
 - キャッチコピー・自己紹介・作品説明は本人へのインタビュー（2026-12-10）をもとにした文章。です・ます調で、抽象的なスローガンや「〜を、〜に。」型の体言止めは使わず、作った理由・苦労・現状を具体的に書く
 - 本人の情報：企業所属の SRE。名乗りは handism、顔写真は載せない。自分が使うものだけを必要になったら作り、サーバー費用や攻撃対策を避けてローカルで動くものを好む。サウナ好き
+- ヒーローのイラストはサウナストーブ（`Art.astro` の `stove`）。12分計の針・蒸気・ステッカーが動く
 - 作品ビジュアルは、公開デモがある作品（Sauna Simulator・Sauna Itta）は実際の画面のスクリーンショット（`src/assets/projects/<id>.png`、`projects.ts` の `screenshot`）、それ以外はCSSのコンセプトイラスト。画像生成・他者の画像は使わない。イラストの作品名は Work 見出し横の注記に自動で列挙される
 - フォントは LINE Seed JP。`src/layouts/Base.astro` の `<link>` で Google Fonts から読み込み、失敗時はシステムフォントにフォールバック
 

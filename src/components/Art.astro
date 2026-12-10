@@ -11,13 +11,35 @@ const { type, hero = false } = Astro.props;
   class:list={['art', `art-${type}`, { 'art-hero': hero }]}
   aria-hidden="true"
 >
-  {type === 'flower' && (
-    <div class="flower">
-      {Array.from({ length: 12 }, (_, i) => (
-        <i style={`--i:${i}`}></i>
-      ))}
-      <b></b>
-    </div>
+  {type === 'stove' && (
+    <>
+      <div class="stove-sun"></div>
+      <div class="stove-steam">
+        <i></i>
+        <i></i>
+        <i></i>
+      </div>
+      <div class="stove">
+        <div class="stove-stones">
+          {Array.from({ length: 7 }, (_, i) => (
+            <i style={`--i:${i}`}></i>
+          ))}
+        </div>
+        <div class="stove-body">
+          <span class="stove-window"></span>
+        </div>
+      </div>
+      <div class="sauna-clock">
+        <span class="clock-hand"></span>
+      </div>
+      <span class="sticker sticker-temp">
+        90<small>℃</small>
+      </span>
+      <span class="sticker sticker-water">
+        水風呂 <b>17℃</b>
+      </span>
+      <span class="sticker sticker-drop"></span>
+    </>
   )}
   {type === 'sauna' && (
     <>
@@ -34,7 +56,7 @@ const { type, hero = false } = Astro.props;
         <i></i>
         <i></i>
       </div>
-      <span class="art-caption">90°C &nbsp; / &nbsp; BREATHE OUT</span>
+      <span class="art-caption">90℃ &nbsp; / &nbsp; BREATHE OUT</span>
     </>
   )}
   {type === 'map' && (

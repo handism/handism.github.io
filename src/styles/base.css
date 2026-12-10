@@ -1,26 +1,42 @@
+/* Sauna Pop: wood, stove heat, cold plunge and fresh air on a cream page. */
 :root {
-  font-family: 'DM Sans', 'Noto Sans JP', sans-serif;
-  color-scheme: dark;
-  --bg: #111411;
-  --fg: #f1f2e9;
-  --muted: #a0a79a;
-  --line: #343a31;
-  --accent: #d4fc71;
-  --display: 'Space Grotesk', 'Noto Sans JP', sans-serif;
+  color-scheme: light;
+  --cream: #fff5e6;
+  --paper: #fffdf8;
+  --ink: #2e1b12;
+  --muted: #6b4f41;
+  --wood: #f6b56b;
+  --wood-deep: #e0904a;
+  --hot: #ff6a3d;
+  --hot-deep: #c8361a;
+  --yellow: #ffd24a;
+  --water: #6fd0f5;
+  --water-deep: #2a8ec4;
+  --mint: #a5e8c4;
+  --pink: #ff9fb8;
+  --line: 3px solid var(--ink);
+  --shadow: 6px 6px 0 var(--ink);
+  --shadow-sm: 3px 3px 0 var(--ink);
+  --display: 'LINE Seed JP', sans-serif;
+  font-family: 'LINE Seed JP', sans-serif;
 }
 * {
   box-sizing: border-box;
 }
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 32px;
+  scroll-padding-top: 24px;
 }
 body {
   margin: 0;
-  background: var(--bg);
-  color: var(--fg);
-  font-size: 14px;
-  line-height: 1.7;
+  background: var(--cream);
+  color: var(--ink);
+  font-size: 15px;
+  line-height: 1.8;
+}
+/* Clips the tilted ticker band so it never causes horizontal scrolling. */
+main {
+  overflow-x: clip;
 }
 button,
 a {
@@ -34,17 +50,15 @@ button {
   font: inherit;
   color: inherit;
   cursor: pointer;
+  border: 0;
 }
 button:disabled {
   cursor: default;
 }
 button:focus-visible,
 a:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 6px;
-}
-button {
-  border: 0;
+  outline: 3px solid var(--water-deep);
+  outline-offset: 4px;
 }
 h1,
 h2,
@@ -57,416 +71,63 @@ h1,
 h2,
 h3 {
   font-family: var(--display);
-  line-height: 1.08;
-  font-weight: 500;
-}
-em {
-  font-style: normal;
+  font-weight: 800;
+  line-height: 1.25;
 }
 button svg {
   pointer-events: none;
 }
 ::selection {
-  background: var(--accent);
-  color: var(--bg);
+  background: var(--yellow);
+  color: var(--ink);
 }
 [hidden] {
   display: none !important;
 }
 .mono,
 .eyebrow {
-  font: 10px/1.5 var(--display);
-  letter-spacing: 0.12em;
-}
-.eyebrow {
-  margin-bottom: 22px;
-  font-weight: 500;
+  font: 700 11px/1.5 var(--display);
+  letter-spacing: 0.1em;
 }
 .skip-link {
   position: fixed;
   top: -100px;
   left: 20px;
-  background: var(--accent);
-  color: var(--bg);
   z-index: 100;
-  padding: 12px;
+  padding: 10px 16px;
+  border: var(--line);
+  border-radius: 999px;
+  background: var(--yellow);
+  color: var(--ink);
+  font-weight: 700;
 }
 .skip-link:focus {
   top: 12px;
 }
-.wordmark {
-  font: 700 28px/1 var(--display);
-  letter-spacing: -1.5px;
-}
 .section-wrap {
-  padding: 100px max(6vw, 24px);
+  padding: 110px max(6vw, 24px);
 }
-.site-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 32px 6vw;
-  border-bottom: 1px solid var(--line);
-  position: relative;
-  z-index: 3;
-}
-.site-header nav {
-  display: flex;
-  gap: 32px;
-  margin-left: auto;
-}
-.site-header nav a {
-  font-size: 12px;
-  white-space: nowrap;
-}
-.site-header sup {
-  font-size: 10px;
-  color: var(--muted);
-  margin-left: 3px;
-}
-.hero {
-  position: relative;
-  min-height: 710px;
-  height: calc(100svh - 95px);
-  max-height: 1000px;
-  padding: 28px 6vw 30px;
-  isolation: isolate;
-  overflow: hidden;
-}
-.hero-copy {
-  position: relative;
-  z-index: 2;
-  padding: 105px 0 100px;
-}
-.hero h1 {
-  font-size: clamp(64px, 7.8vw, 125px);
-  letter-spacing: -0.065em;
-  line-height: 1.02;
-}
-.hero-jp {
-  font-size: 22px;
-  letter-spacing: 0.09em;
-  margin-top: 26px;
-}
-.hero-description {
-  font-size: 14px;
-  color: var(--muted);
-  line-height: 2.1;
-  margin-top: 14px;
-}
-.hero-cta {
+/* Shared pill used for buttons, chips and stickers. */
+.pill {
   display: inline-flex;
   align-items: center;
-  gap: 44px;
-  margin-top: 30px;
-  padding: 12px 20px;
-  border: 1px solid var(--line);
-  border-radius: 3px;
-  font-size: 12px;
+  gap: 10px;
+  padding: 10px 20px;
+  border: var(--line);
+  border-radius: 999px;
+  background: var(--paper);
+  box-shadow: var(--shadow-sm);
+  font-weight: 700;
   transition:
-    background 0.25s,
-    color 0.25s;
+    translate 0.15s,
+    box-shadow 0.15s,
+    background 0.15s;
 }
-.hero-cta span {
-  font-size: 22px;
-  line-height: 1;
+.pill:hover {
+  translate: -2px -2px;
+  box-shadow: 5px 5px 0 var(--ink);
 }
-.hero-cta:hover {
-  background: var(--accent);
-  color: var(--bg);
-}
-.art-hero {
-  position: absolute !important;
-  inset: 0 0 0 43%;
-  z-index: 0;
-}
-.section-heading {
-  display: flex;
-  justify-content: space-between;
-  align-items: end;
-  margin-bottom: 42px;
-  gap: 24px;
-}
-.section-heading h2 {
-  font-size: clamp(30px, 3.7vw, 54px);
-  letter-spacing: -0.045em;
-}
-.section-heading > p {
-  font-size: 14px;
-  color: var(--muted);
-  padding-bottom: 6px;
-}
-.visual-note {
-  display: block;
-  margin-top: 6px;
-  font-size: 12px;
-}
-.filter-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  border-bottom: 1px solid var(--line);
-  padding-bottom: 20px;
-  margin-bottom: 32px;
-}
-.filters {
-  display: flex;
-  gap: 8px;
-}
-.filters button {
-  white-space: nowrap;
-  background: transparent;
-  border-radius: 30px;
-  padding: 7px 17px;
-  font-size: 12px;
-  color: var(--muted);
-  transition:
-    background 0.2s,
-    color 0.2s;
-}
-.filters button[aria-pressed='true'] {
-  background: var(--accent);
-  color: #171c12;
-}
-.filters sup {
-  font-size: 10px;
-  margin-left: 5px;
-}
-.result-count {
-  white-space: nowrap;
-  color: var(--muted);
-}
-.project-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 60px 32px;
-}
-.project-visual {
-  padding: 0;
-  display: block;
-  position: relative;
-  width: 100%;
-  aspect-ratio: 1.48;
-  overflow: hidden;
-  background: #242b22;
-  text-align: left;
-}
-.project-visual .art {
-  height: 100%;
-  transition: transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
-}
-.project-visual:hover .art,
-.project-visual:focus-visible .art {
-  transform: scale(1.045);
-}
-.visual-index {
-  position: absolute;
-  top: 22px;
-  left: 22px;
-  color: #fff;
-  font-size: 10px;
-  z-index: 2;
-}
-.visual-open {
-  position: absolute;
-  right: 20px;
-  bottom: 20px;
-  background: #f0f1e9;
-  color: #171b16;
-  border-radius: 50%;
-  width: 40px;
-  height: 40px;
-  display: grid;
-  place-items: center;
-  font-size: 22px;
-  transition: transform 0.3s;
-}
-.project-visual:hover .visual-open {
-  transform: rotate(90deg);
-}
-.project-content {
-  padding-top: 25px;
-}
-.project-title {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-.project-number {
-  color: var(--muted);
-  font-size: 10px;
-}
-.project h3 {
-  font-size: 27px;
-  letter-spacing: -0.035em;
-}
-.project h3 {
-  line-height: 1.2;
-  cursor: pointer;
-}
-.project-category {
-  font-size: 10px;
-  color: var(--muted);
-  margin-left: auto;
-}
-.project-badge {
-  font-size: 10px;
-  padding: 2px 8px;
-  border: 1px solid currentColor;
-  border-radius: 30px;
-  color: var(--accent-ink, var(--accent));
-  white-space: nowrap;
-}
-.project-ja {
-  font-size: 14px;
-  margin-top: 15px;
-}
-.project-description {
-  font-size: 14px;
-  line-height: 1.9;
-  color: var(--muted);
-  margin-top: 10px;
-  max-width: 440px;
-}
-.project-stack {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 20px;
-}
-.project-stack span {
-  font-size: 11px;
-  border: 1px solid var(--line);
-  padding: 4px 10px;
-  border-radius: 3px;
-  color: var(--muted);
-}
-.project-links {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px 28px;
-  margin-top: 20px;
-}
-.project-more {
-  display: none;
-  background: transparent;
-  padding: 15px 0;
-  font-size: 12px;
-  border-bottom: 1px solid var(--line);
-}
-.project-more span {
-  margin-left: 50px;
-}
-.project-action {
-  display: inline-block;
-  padding: 15px 0;
-  font-size: 12px;
-  border-bottom: 1px solid currentColor;
-  color: var(--accent-ink, var(--accent));
-}
-.all-projects {
-  margin: 65px auto 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 30px;
-  border-top: 1px solid var(--line);
-  padding-top: 28px;
-  font-size: 12px;
-}
-.all-projects > span {
-  color: var(--muted);
-  font-size: 11px;
-}
-.about {
-  border-top: 1px solid var(--line);
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 8vw;
-}
-.about h2 {
-  font-size: clamp(42px, 5vw, 74px);
-  letter-spacing: -0.055em;
-}
-.about-lead {
-  margin-top: 35px;
-  font-size: 19px;
-  line-height: 1.8;
-}
-.about-intro > p:not(.eyebrow):not(.about-lead) {
-  margin-top: 20px;
-  font-size: 14px;
-  color: var(--muted);
-  line-height: 2;
-}
-.about-intro > a {
-  display: inline-block;
-  margin-top: 30px;
-  font-size: 12px;
-  border-bottom: 1px solid var(--line);
-  padding-bottom: 8px;
-}
-.expertise-row {
-  position: relative;
-  display: flex;
-  gap: 20px;
-  align-items: start;
-  border-top: 1px solid var(--line);
-  padding: 28px 0;
-  transition: padding 0.25s;
-}
-.expertise-row:hover,
-.expertise-row:has(button:focus-visible) {
-  padding-left: 8px;
-}
-/* The arrow button stretches over the whole row so any part of it is clickable. */
-.expertise-row > button {
-  margin-left: auto;
-  padding: 0;
-  background: transparent;
-  font-size: 16px;
-  line-height: 1.4;
-  transition: transform 0.25s;
-}
-.expertise-row > button::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-}
-.expertise-row:hover > button {
-  transform: translateX(4px);
-}
-.expertise-row > .mono {
-  color: var(--accent);
-  font-size: 10px;
-  padding-top: 4px;
-}
-.expertise-row h3 {
-  font-size: 20px;
-  margin-bottom: 12px;
-}
-.expertise-row p {
-  font-size: 13px;
-  color: var(--muted);
-}
-.expertise-row small {
-  display: block;
-  font-size: 13px;
-  color: var(--muted);
-  margin-top: 8px;
-}
-.site-footer {
-  border-top: 1px solid var(--line);
-  padding-top: 40px;
-  padding-bottom: 96px;
-}
-.footer-bottom {
-  display: flex;
-  gap: 32px;
-  font-size: 12px;
-  color: var(--muted);
-}
-.footer-bottom > :last-child {
-  margin-left: auto;
+.pill:active {
+  translate: 2px 2px;
+  box-shadow: 0 0 0 var(--ink);
 }

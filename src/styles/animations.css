@@ -1,6 +1,32 @@
+.js-motion .reveal {
+  opacity: 0;
+  transform: translateY(26px);
+  transition:
+    opacity 0.6s ease,
+    transform 0.6s cubic-bezier(0.3, 1.4, 0.5, 1),
+    translate 0.2s,
+    box-shadow 0.2s;
+}
+.js-motion .reveal.visible {
+  opacity: 1;
+  transform: none;
+}
+.motion-paused *,
+.motion-paused *:before,
+.motion-paused *:after {
+  animation-play-state: paused !important;
+  transition: none !important;
+}
+.motion-paused .reveal {
+  opacity: 1 !important;
+  transform: none !important;
+}
+html:has(.motion-paused) {
+  scroll-behavior: auto;
+}
 .project-dialog[open],
 .project-dialog[open]::backdrop {
-  animation: dialog-in 0.25s ease-out;
+  animation: dialog-in 0.3s cubic-bezier(0.3, 1.4, 0.5, 1);
 }
 /* A paused animation would freeze the dialog at its invisible first frame. */
 .motion-paused .project-dialog[open],
@@ -10,16 +36,45 @@
 @keyframes dialog-in {
   from {
     opacity: 0;
+    transform: scale(0.92);
+  }
+}
+@keyframes ticker {
+  to {
+    transform: translateX(-50%);
+  }
+}
+@keyframes bob {
+  50% {
+    transform: translateY(-10px) rotate(var(--tilt, 0deg));
+  }
+}
+@keyframes puff {
+  0% {
+    transform: translateY(20%) scale(0.6);
+    opacity: 0;
+  }
+  25% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-70%) scale(1.15);
+    opacity: 0;
+  }
+}
+@keyframes clock-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes glow {
+  50% {
+    filter: brightness(1.25);
   }
 }
 @keyframes breathe {
   50% {
     transform: translateY(-9px) scale(1.025);
-  }
-}
-@keyframes flower-spin {
-  to {
-    transform: translateY(-50%) rotate(360deg);
   }
 }
 @keyframes steam {

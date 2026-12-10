@@ -1,233 +1,40 @@
-@media (min-width: 1600px) {
-  .hero-copy {
-    padding-top: 145px;
-  }
-}
-@media (max-width: 1050px) {
-  .hero {
-    min-height: 700px;
-  }
-  .hero h1 {
-    font-size: 78px;
-  }
-  .hero-copy {
-    padding-top: 100px;
-  }
-  .art-hero {
-    left: 40%;
-    opacity: 0.8;
-  }
-  .project-category {
-    display: none;
-  }
-  .section-heading > p {
-    max-width: 200px;
-  }
-  .expertise-row h3 {
-    font-size: 17px;
-  }
-}
+/* Shared responsive rules; theme layout breakpoints live in sauna-pop.css. */
 @media (max-width: 700px) {
-  .site-header {
-    padding: 25px 6vw;
-  }
-  .wordmark {
-    font-size: 25px;
-  }
-  .site-header nav {
-    gap: 16px;
-  }
-  .site-header nav a {
-    position: relative;
-    font-size: 12px;
-  }
   /* Enlarge tap targets without changing the compact look. */
   .site-header nav a::after,
   .filters button::after {
     content: '';
     position: absolute;
-    inset: -12px -8px;
+    inset: -10px -4px;
   }
-  .hero {
-    height: auto;
-    min-height: 830px;
-    padding-top: 22px;
+  .dialog-inner > .art {
+    height: 220px;
   }
-  .hero-copy {
-    padding-top: 55px;
-    padding-bottom: 0;
+  .dialog-copy {
+    padding: 26px 22px;
   }
-  .hero h1 {
-    font-size: clamp(52px, 12vw, 80px);
-    letter-spacing: -0.065em;
+  .dialog-copy h2 {
+    font-size: 28px;
   }
-  .hero-jp {
-    font-size: 18px;
-    margin-top: 23px;
-  }
-  .hero-description {
-    font-size: 13px;
-    line-height: 2;
-  }
-  .hero-cta {
-    font-size: 11px;
-    gap: 35px;
-    margin-top: 22px;
-  }
-  .hero .art-hero {
-    inset: 390px -5% 20px 12%;
-    width: 93%;
-    opacity: 0.9;
-    z-index: -1;
-  }
-  .section-wrap {
-    padding: 65px 6vw;
-  }
-  .section-heading {
-    display: block;
-    margin-bottom: 30px;
-  }
-  .section-heading h2 {
-    font-size: 32px;
-    max-width: 300px;
-  }
-  .section-heading > p {
-    margin-top: 18px;
-    max-width: none;
-    font-size: 13px;
-  }
-  .filter-row {
-    margin-bottom: 25px;
-  }
-  .filters {
-    gap: 2px;
-  }
-  .filters button {
-    position: relative;
-    font-size: 12px;
-    padding: 6px 10px;
-  }
-  .result-count {
-    font-size: 10px;
-  }
-  .project-grid {
-    grid-template-columns: 1fr;
-    gap: 42px;
-  }
-  .project-visual {
-    aspect-ratio: 1.35;
-  }
-  .project h3 {
-    font-size: 25px;
-  }
-  .project-content {
-    padding-top: 20px;
-  }
-  .project-ja {
-    font-size: 14px;
-  }
-  .project-description {
-    font-size: 14px;
-  }
-  .project-stack {
-    margin-top: 16px;
-  }
-  .project-stack span {
-    font-size: 11px;
+  .dialog-ja {
+    font-size: 15px;
   }
   .brain-chat {
-    top: 32%;
-    padding: 16px;
+    top: 34%;
+    padding: 14px;
   }
   .brain-chat p {
     font-size: 14px;
-    margin-top: 6px;
+    margin-top: 4px;
   }
-  .brain-label {
+  .brain-label,
+  .chat-diff {
     display: none;
   }
   .chat-panel {
     inset: 12% 8% 12% 30%;
   }
-  .chat-diff {
-    display: none;
-  }
-  .visual-index {
-    top: 17px;
-    left: 18px;
-    font-size: 10px;
-  }
-  .visual-open {
-    width: 34px;
-    height: 34px;
-    font-size: 19px;
-  }
-  .all-projects {
-    flex-direction: column;
-    gap: 9px;
-    margin-top: 40px;
-    font-size: 11px;
-  }
-  .about {
-    grid-template-columns: 1fr;
-    gap: 50px;
-  }
-  .about h2 {
-    font-size: 30px;
-  }
-  .about-lead {
-    font-size: 18px;
-    margin-top: 28px;
-  }
-  .expertise-row h3 {
-    font-size: 19px;
-  }
-  .expertise .eyebrow {
-    font-size: 10px;
-  }
-  .expertise-row {
-    padding: 24px 0;
-  }
-  .site-footer {
-    padding-top: 32px;
-    padding-bottom: 110px;
-  }
-  .footer-bottom {
-    flex-wrap: wrap;
-    gap: 16px 22px;
-  }
-  .dialog-inner > .art {
-    height: 225px;
-  }
-  .dialog-copy {
-    padding: 25px;
-  }
-  .dialog-copy h2 {
-    font-size: 29px;
-  }
-  .dialog-ja {
-    font-size: 15px;
-  }
-  .dialog-copy > p:not(.eyebrow):not(.dialog-ja) {
-    font-size: 14px;
-  }
   .desktop-only {
     display: none;
-  }
-}
-/* Japanese labels are wider: keep the header and filters on one line on small phones. */
-@media (max-width: 380px) {
-  .site-header nav {
-    gap: 12px;
-  }
-  .site-header sup {
-    display: none;
-  }
-  .filter-row {
-    flex-wrap: wrap;
-    row-gap: 10px;
-  }
-  .result-count {
-    width: 100%;
   }
 }

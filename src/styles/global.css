@@ -1,7 +1,7 @@
-/* Import order preserves the shared styles, theme overrides, and responsive cascade. */
+/* Import order preserves the shared styles, theme layout, and responsive cascade. */
 @import './base.css';
 @import './art.css';
-@import './editorial.css';
+@import './sauna-pop.css';
 @import './controls.css';
 @import './animations.css';
 @import './responsive.css';

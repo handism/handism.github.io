@@ -5,7 +5,6 @@ test('homepage loads with the motion toggle', async ({ page }) => {
   page.on('pageerror', (error) => errors.push(error.message));
   const response = await page.goto('/');
   expect(response?.status()).toBe(200);
-  await expect(page.locator('body')).toHaveClass(/editorial/);
   await expect(page.locator('h1')).toContainText('自分で作る');
   await page.getByRole('button', { name: '動きを停止', exact: true }).click();
   await expect(page.locator('body')).toHaveClass(/motion-paused/);
@@ -91,7 +90,7 @@ test('narrow viewport and reduced motion', async ({ page }) => {
   ).toBe(true);
   await expect(page.locator('.motion-toggle')).toBeDisabled();
   await expect(page.locator('body')).toHaveClass(/motion-paused/);
-  await expect(page.locator('.hero .flower')).toHaveCSS(
+  await expect(page.locator('.hero .clock-hand')).toHaveCSS(
     'animation-name',
     'none',
   );

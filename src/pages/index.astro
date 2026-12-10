@@ -18,6 +18,7 @@ import ProjectDialog from '../components/ProjectDialog.astro';
 import MotionToggle from '../components/MotionToggle.astro';
 const projectTitle = (id: ProjectId) =>
   projects.find((project) => project.id === id)?.title;
+const tickerItems = ['サウナ 90℃', '水風呂 17℃', '外気浴', 'もう1セット'];
 const illustratedTitles = projects
   .filter((project) => !project.screenshot)
   .map((project) => project.title);
@@ -26,6 +27,9 @@ const illustratedTitles = projects
 <Base title="handism">
   <header class="site-header">
     <a class="wordmark" href="/">
+      <span class="wordmark-mark" aria-hidden="true">
+        ♨
+      </span>
       handism
     </a>
     <nav aria-label="メインナビゲーション">
@@ -44,7 +48,7 @@ const illustratedTitles = projects
         <h1>
           必要になったら、
           <br />
-          自分で作る。
+          <span class="hl">自分で作る。</span>
         </h1>
         <p class="hero-jp">handism です。会社では SRE をしています。</p>
         <p class="hero-description">
@@ -52,17 +56,34 @@ const illustratedTitles = projects
           <br class="desktop-only" />
           なるべく手元のマシンで完結するものが好きです。
         </p>
-        <a class="hero-cta" href="#work">
+        <a class="hero-cta pill" href="#work">
           作ったものを見る
-          <span>↘</span>
+          <span aria-hidden="true">↓</span>
         </a>
       </div>
-      <Art type="flower" hero />
+      <Art type="stove" hero />
     </section>
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker-track">
+        {[0, 1].map(() => (
+          <span class="ticker-set">
+            {tickerItems.map((item) => (
+              <span>
+                {item}
+                <b>♨</b>
+              </span>
+            ))}
+          </span>
+        ))}
+      </div>
+    </div>
     <section id="work" class="work section-wrap">
       <div class="section-heading reveal">
         <div>
-          <h2>作ったもの</h2>
+          <h2>
+            作ったもの
+            <span class="count-sticker">{projectCountLabel}</span>
+          </h2>
         </div>
         <p>
           <span class="visual-note">
@@ -109,7 +130,7 @@ const illustratedTitles = projects
         <p>
           サーバーを立てると攻撃への備えや費用が気になるので、できるだけローカルで動く形を選んでいます。近所にサウナがないので、サウナ関連のものが多めです。
         </p>
-        <a href={githubUrl} target="_blank" rel="noreferrer">
+        <a class="pill" href={githubUrl} target="_blank" rel="noreferrer">
           GitHub ↗
         </a>
       </div>

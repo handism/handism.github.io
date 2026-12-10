@@ -1,4 +1,4 @@
-/* A quiet piece of geometry: all artwork is rendered locally in CSS. */
+/* All artwork is drawn locally in CSS: thick ink outlines and flat sauna colors. */
 .art {
   position: relative;
   overflow: hidden;
@@ -7,34 +7,204 @@
   height: 100%;
   min-height: 0;
 }
-.flower {
-  position: absolute;
-  width: 65%;
-  aspect-ratio: 1;
-  left: 17.5%;
-  top: 50%;
-  transform: translateY(-50%);
-  animation: flower-spin 90s linear infinite;
+
+/* Hero: sauna stove with stones, steam, a 12-minute clock and stickers */
+.art-stove {
+  container-type: inline-size;
+  overflow: visible;
 }
-.flower i {
+.stove-sun {
   position: absolute;
-  left: 38%;
-  top: 0;
-  width: 24%;
-  height: 55%;
-  border: 1px solid #0096b5;
-  border-radius: 60% 60% 45% 45%;
-  background: linear-gradient(90deg, #22c3e02e, #12b3d47d);
-  transform-origin: 50% 91%;
-  transform: rotate(calc(var(--i) * 30deg));
-  mix-blend-mode: multiply;
-}
-.flower b {
-  position: absolute;
-  inset: 40%;
+  inset: 8% 10% 12%;
+  border: var(--line);
   border-radius: 50%;
-  background: #00a9cc;
-  box-shadow: 0 0 50px #0096b540;
+  background: repeating-conic-gradient(
+    #ffe48a 0 10deg,
+    var(--yellow) 10deg 20deg
+  );
+}
+.stove {
+  position: absolute;
+  left: 25%;
+  bottom: 10%;
+  width: 50%;
+  height: 50%;
+}
+.stove-stones {
+  position: relative;
+  height: 34%;
+  margin: 0 4%;
+}
+.stove-stones i {
+  position: absolute;
+  bottom: 0;
+  width: 30%;
+  height: 58%;
+  border: var(--line);
+  border-radius: 50% 50% 42% 42%;
+  background: #a69a92;
+  box-shadow: inset -4px -5px 0 #7d716a;
+}
+.stove-stones i:nth-child(2) {
+  left: 23%;
+  background: #8f847d;
+}
+.stove-stones i:nth-child(3) {
+  left: 46%;
+}
+.stove-stones i:nth-child(4) {
+  left: 70%;
+  background: #8f847d;
+}
+.stove-stones i:nth-child(-n + 4) {
+  z-index: 1;
+}
+.stove-stones i:nth-child(n + 5) {
+  bottom: 40%;
+  left: 11%;
+  background: #b9aea6;
+}
+.stove-stones i:nth-child(6) {
+  left: 35%;
+}
+.stove-stones i:nth-child(7) {
+  left: 58%;
+}
+.stove-body {
+  position: relative;
+  height: 66%;
+  border: var(--line);
+  border-radius: 16px 16px 10px 10px;
+  background:
+    repeating-linear-gradient(90deg, transparent 0 14px, #ffffff14 14px 18px),
+    #4b3125;
+  box-shadow: 6px 6px 0 var(--ink);
+}
+.stove-window {
+  position: absolute;
+  inset: 22% 26% 20%;
+  border: var(--line);
+  border-radius: 999px 999px 10px 10px;
+  background: radial-gradient(
+    ellipse at 50% 100%,
+    #fff3b0 0 18%,
+    var(--yellow) 30%,
+    var(--hot) 60%,
+    var(--hot-deep)
+  );
+  animation: glow 2.4s ease-in-out infinite;
+}
+.stove-steam {
+  position: absolute;
+  left: 24%;
+  top: 6%;
+  width: 52%;
+  height: 40%;
+}
+.stove-steam i {
+  position: absolute;
+  bottom: 0;
+  width: 42%;
+  aspect-ratio: 1.3;
+  border: var(--line);
+  border-radius: 50%;
+  background: var(--paper);
+  animation: puff 5s ease-in-out infinite;
+}
+.stove-steam i:nth-child(1) {
+  left: 0;
+}
+.stove-steam i:nth-child(2) {
+  left: 30%;
+  width: 46%;
+  animation-delay: -1.7s;
+}
+.stove-steam i:nth-child(3) {
+  left: 58%;
+  animation-delay: -3.4s;
+}
+.sauna-clock {
+  position: absolute;
+  top: 2%;
+  right: 0;
+  width: 25%;
+  aspect-ratio: 1;
+  border: var(--line);
+  border-radius: 50%;
+  background:
+    radial-gradient(circle, var(--paper) 0 62%, transparent 63%),
+    repeating-conic-gradient(var(--ink) 0 3deg, var(--paper) 3deg 30deg);
+  box-shadow: var(--shadow-sm);
+  transform: rotate(8deg);
+}
+.sauna-clock::after {
+  content: '';
+  position: absolute;
+  inset: 44%;
+  border-radius: 50%;
+  background: var(--ink);
+}
+.clock-hand {
+  position: absolute;
+  left: calc(50% - 2px);
+  top: 14%;
+  width: 4px;
+  height: 36%;
+  border-radius: 4px;
+  background: var(--hot-deep);
+  transform-origin: 50% 100%;
+  animation: clock-spin 12s linear infinite;
+}
+.sticker {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: var(--line);
+  box-shadow: var(--shadow-sm);
+  font-weight: 800;
+  line-height: 1;
+  white-space: nowrap;
+  animation: bob 4s ease-in-out infinite;
+}
+.sticker-temp {
+  --tilt: -12deg;
+  top: 46%;
+  left: 0;
+  width: 24%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--hot);
+  font-size: 7.4cqw;
+  transform: rotate(var(--tilt));
+}
+.sticker-temp small {
+  font-size: 0.55em;
+}
+.sticker-water {
+  --tilt: 6deg;
+  right: 0;
+  bottom: 4%;
+  padding: 2.4cqw 3.6cqw;
+  border-radius: 999px;
+  background: var(--water);
+  font-size: 4.4cqw;
+  transform: rotate(var(--tilt));
+  animation-delay: -2s;
+}
+.sticker-water b {
+  margin-left: 0.3em;
+}
+.sticker-drop {
+  --tilt: 45deg;
+  top: 16%;
+  left: 8%;
+  width: 9%;
+  aspect-ratio: 1;
+  border-radius: 0 50% 50% 50%;
+  background: var(--water);
+  transform: rotate(var(--tilt));
+  animation-delay: -1s;
 }
 .art-sauna {
   background: linear-gradient(#1b4243, #667c67 60%, #94ac8b);
@@ -245,131 +415,127 @@
   display: block;
   margin-top: 8px;
 }
-.art-map + .visual-index {
-  color: #2a4234;
-}
 .art-brain {
-  background: radial-gradient(
-    ellipse at 65% 35%,
-    #667397,
-    #242d52 60%,
-    #1d2444
-  );
+  background:
+    radial-gradient(circle at 12px 12px, #ffffff59 3px, transparent 4px) 0 0 /
+      36px 36px,
+    var(--water);
 }
 .brain-orb {
   position: absolute;
-  right: 19%;
-  top: 18%;
-  width: 35%;
+  right: 16%;
+  top: 14%;
+  width: 34%;
   aspect-ratio: 1;
+  border: var(--line);
   border-radius: 50%;
   background: radial-gradient(
-    circle at 30% 20%,
-    #f3def9,
-    #ada6d2 25%,
-    #6573a4 50%,
-    #303e61 70%
+    circle at 32% 28%,
+    #fff 0 8%,
+    var(--pink) 9% 55%,
+    #f27a9a 56%
   );
-  box-shadow:
-    inset -6px -9px 20px #0f234199,
-    0 0 60px #cac0f922;
+  box-shadow: var(--shadow);
   animation: breathe 8s ease-in-out infinite;
 }
 .brain-orbit {
   position: absolute;
   width: 60%;
   height: 44%;
-  right: 7%;
-  top: 20%;
-  border: 1px solid #c0c0e666;
+  right: 3%;
+  top: 18%;
+  border: 2px dashed var(--ink);
   border-radius: 50%;
-  transform: rotate(-35deg);
+  transform: rotate(-30deg);
 }
 .brain-orbit.second {
-  transform: rotate(40deg);
+  transform: rotate(35deg);
   width: 52%;
-  right: 11%;
+  right: 7%;
 }
 .brain-chat {
   position: absolute;
-  top: 41%;
-  left: 12%;
-  width: 58%;
-  background: #ffffffdd;
-  padding: 22px;
-  color: #34354b;
-  border-radius: 12px;
-  box-shadow: 0 15px 50px #0d112344;
-  backdrop-filter: blur(12px);
+  top: 42%;
+  left: 10%;
+  width: 56%;
+  padding: 20px 22px;
+  border: var(--line);
+  border-radius: 18px;
+  background: var(--paper);
+  box-shadow: var(--shadow);
+  color: var(--ink);
   transform: rotate(-4deg);
 }
 .brain-chat small {
-  font: 7px var(--display);
+  font: 700 8px var(--display);
   letter-spacing: 0.15em;
-  color: #777192;
 }
 .brain-chat p {
-  font-size: 16px;
-  margin-top: 10px;
+  margin-top: 8px;
+  font-size: 17px;
+  font-weight: 800;
 }
 .brain-chat span {
   font-size: 10px;
-  color: #73768b;
+  color: var(--muted);
 }
 .chat-dots {
-  font-size: 8px;
-  letter-spacing: 2px;
-  color: #8d7bbb;
-  margin-top: 12px;
+  margin-top: 10px;
+  color: var(--hot);
+  font-size: 9px;
+  letter-spacing: 3px;
 }
 .brain-label {
   position: absolute;
-  bottom: 9%;
+  bottom: 8%;
   left: 8%;
-  font: 7px var(--display);
-  color: #c8c3e0;
-  letter-spacing: 0.1em;
+  font: 800 8px var(--display);
+  letter-spacing: 0.12em;
 }
 .art-memo {
-  background: #c5b9a3;
+  background:
+    repeating-linear-gradient(90deg, transparent 0 34px, #b8641f26 34px 37px),
+    var(--wood);
 }
 .memo-window {
   position: absolute;
-  inset: 19% 10% 15%;
-  background: #202c29;
-  border: 1px solid #5b6860;
-  border-radius: 7px;
-  transform: rotate(-5deg);
-  box-shadow: 10px 20px 25px #39362740;
-  color: #b1c3ad;
+  inset: 18% 10% 16%;
+  border: var(--line);
+  border-radius: 14px;
+  background: #2b2f3d;
+  box-shadow: var(--shadow);
+  color: #c9cde0;
+  transform: rotate(-4deg);
   overflow: hidden;
 }
 .memo-title {
-  height: 30px;
-  background: #283630;
-  border-bottom: 1px solid #405046;
   display: flex;
   align-items: center;
-  gap: 4px;
-  padding: 0 10px;
+  gap: 5px;
+  height: 30px;
+  padding: 0 12px;
+  border-bottom: var(--line);
+  background: var(--paper);
+  color: var(--ink);
 }
 .memo-title i {
-  width: 5px;
-  height: 5px;
+  width: 8px;
+  height: 8px;
+  border: 1.5px solid var(--ink);
   border-radius: 50%;
-  background: #bc8067;
+  background: var(--hot);
 }
 .memo-title i:nth-child(2) {
-  background: #c3b774;
+  background: var(--yellow);
 }
 .memo-title i:nth-child(3) {
-  background: #85a483;
+  background: var(--mint);
 }
 .memo-title span {
-  font: 7px monospace;
-  text-align: center;
   flex: 1;
-  margin-right: 20px;
+  margin-right: 24px;
+  font: 700 8px monospace;
+  text-align: center;
 }
 .memo-body {
   display: grid;
@@ -378,84 +544,83 @@
   font: 8px/1.7 monospace;
 }
 .memo-body aside {
-  background: #25332d;
+  padding: 14px 10px;
+  border-right: 2px solid var(--ink);
+  background: #232633;
   white-space: nowrap;
-  padding: 15px 10px;
-  border-right: 1px solid #3d4a40;
 }
 .memo-body aside span {
-  color: #d9eaa5;
+  color: var(--yellow);
 }
 .memo-body > div {
-  padding: 15px;
+  padding: 14px;
 }
 .memo-body small {
   font-size: 7px;
-  color: #859a89;
+  color: #8e93ab;
 }
 .memo-body h4 {
-  font: 14px var(--display);
-  color: #dce7c8;
-  margin: 16px 0 10px;
+  margin: 14px 0 8px;
+  color: var(--wood);
+  font: 800 14px var(--display);
 }
 .memo-body p {
+  color: #c9cde0;
   font-size: 9px;
-  color: #94ad99;
   line-height: 1.8;
 }
 .code-line {
   display: block;
-  height: 3px;
-  background: #59735c;
   width: 75%;
+  height: 4px;
   margin-top: 12px;
+  border-radius: 4px;
+  background: var(--water);
 }
 .code-line.short {
   width: 50%;
   margin-top: 6px;
+  background: var(--pink);
 }
 .caret {
-  color: #d2eb8c;
+  color: var(--yellow);
   font-size: 10px;
   font-weight: 400;
 }
-.art-memo + .visual-index {
-  color: #454638;
-}
 .art-chat {
-  background: linear-gradient(160deg, #e4e2ec, #c4c8d9 55%, #a9b0c8);
+  background:
+    radial-gradient(circle at 12px 12px, #ffffff66 3px, transparent 4px) 0 0 /
+      36px 36px,
+    var(--pink);
 }
 .chat-glow {
   position: absolute;
-  left: 8%;
+  left: 6%;
   top: 14%;
-  width: 42%;
+  width: 36%;
   aspect-ratio: 1;
+  border: var(--line);
   border-radius: 50%;
-  background: radial-gradient(
-    circle at 40% 35%,
-    #fbe3ef,
-    #d7c2ef 35%,
-    #a8c4ee 60%,
-    #a8c4ee00 72%
+  background: repeating-conic-gradient(
+    #ffe48a 0 12deg,
+    var(--yellow) 12deg 24deg
   );
-  filter: blur(4px);
   animation: breathe 8s ease-in-out infinite;
 }
 .chat-panel {
   position: absolute;
-  inset: 16% 12% 14% 34%;
-  background: #1f2230;
-  border: 1px solid #4a4f66;
-  border-radius: 8px;
-  box-shadow: 12px 20px 30px #3b405a40;
-  color: #c9cce0;
-  padding: 0 12px 12px;
-  transform: rotate(3deg);
-  overflow: hidden;
+  inset: 15% 10% 13% 34%;
   display: flex;
   flex-direction: column;
   gap: 8px;
+  padding: 0 12px 12px;
+  border: var(--line);
+  border-radius: 14px;
+  background: var(--paper);
+  box-shadow: var(--shadow);
+  color: var(--ink);
+  transform: rotate(3deg);
+  overflow: hidden;
 }
 .chat-head {
   display: flex;
@@ -464,72 +629,65 @@
   height: 28px;
   margin: 0 -12px;
   padding: 0 12px;
-  border-bottom: 1px solid #383c50;
-  font: 7px var(--display);
+  border-bottom: var(--line);
+  background: var(--water);
+  font: 800 7px var(--display);
   letter-spacing: 0.12em;
 }
 .chat-head i {
-  font: 7px monospace;
-  color: #9fd7b3;
+  font: 700 7px monospace;
 }
 .chat-bubble {
-  font-size: 9px;
-  line-height: 1.6;
-  padding: 7px 10px;
-  border-radius: 9px;
   max-width: 82%;
+  padding: 7px 10px;
+  border: 2px solid var(--ink);
+  border-radius: 12px;
+  font-size: 9px;
+  font-weight: 700;
+  line-height: 1.6;
 }
 .chat-bubble.you {
   align-self: flex-end;
-  background: #6c78c4;
-  color: #f3f4ff;
+  background: var(--hot);
 }
 .chat-bubble.model {
-  background: #2d3144;
+  background: var(--cream);
 }
 .chat-diff {
   display: grid;
   gap: 4px;
   padding: 8px;
-  border-radius: 6px;
-  background: #262a3a;
+  border: 2px solid var(--ink);
+  border-radius: 8px;
 }
 .chat-diff span {
-  height: 3px;
   width: 80%;
+  height: 4px;
+  border-radius: 4px;
 }
 .chat-diff .del {
-  background: #b0727e;
+  background: var(--pink);
 }
 .chat-diff .add {
-  background: #74a88a;
+  background: var(--mint);
 }
 .chat-diff .add.short {
   width: 55%;
 }
 .chat-input {
   margin-top: auto;
-  font-size: 8px;
-  color: #7d8199;
   padding: 6px 9px;
-  border: 1px solid #3c4157;
-  border-radius: 6px;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  color: var(--muted);
+  font-size: 8px;
 }
 .chat-label {
   position: absolute;
   bottom: 7%;
-  left: 8%;
-  font: 7px var(--display);
-  color: #4c5372;
-  letter-spacing: 0.1em;
-}
-.art-chat + .visual-index {
-  color: #3b4160;
-}
-
-.art-hero {
-  width: auto;
-  height: auto;
+  left: 7%;
+  font: 800 8px var(--display);
+  letter-spacing: 0.12em;
 }
 
 /* Real screenshots share the .art box so hover and dialog sizing still apply. */

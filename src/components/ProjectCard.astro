@@ -15,16 +15,13 @@ const { project } = Astro.props;
     aria-label={`${project.title}の詳細を見る`}
   >
     <ProjectVisual project={project} />
-    <span class="visual-index mono">
-      {project.number} / {project.category.toUpperCase()}
-    </span>
+    <span class="visual-index mono">No.{project.number}</span>
     <span class="visual-open" aria-hidden="true">
       +
     </span>
   </button>
   <div class="project-content">
     <div class="project-title">
-      <span class="project-number mono">/{project.number}</span>
       <!-- Mouse shortcut only; the visual button above is the keyboard entry point. -->
       <h3 data-project={project.id}>{project.title}</h3>
       <span class="project-category mono">{project.category}</span>

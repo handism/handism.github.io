@@ -1,25 +1,28 @@
 /* Motion toggle & project details */
 .motion-toggle {
   position: fixed;
-  bottom: 22px;
-  right: 22px;
+  right: 20px;
+  bottom: 20px;
   z-index: 20;
-  width: 40px;
-  height: 40px;
+  width: 46px;
+  height: 46px;
   padding: 0;
-  border: 1px solid var(--line);
+  border: var(--line);
   border-radius: 50%;
-  background: var(--bg);
-  color: var(--fg);
-  box-shadow: 0 3px 16px #0001;
+  background: var(--yellow);
+  color: var(--ink);
+  box-shadow: var(--shadow-sm);
+}
+.motion-toggle:hover:not(:disabled) {
+  background: var(--hot);
 }
 .motion-toggle[aria-pressed='true'] {
-  color: #37663c;
+  background: var(--water);
 }
 .motion-toggle svg {
   display: block;
-  width: 12px;
-  height: 12px;
+  width: 14px;
+  height: 14px;
   margin: auto;
   fill: currentColor;
 }
@@ -31,60 +34,68 @@
   display: block;
 }
 .project-dialog {
-  border: 1px solid var(--line);
-  background: var(--bg);
-  color: var(--fg);
-  width: min(740px, calc(100% - 32px));
-  max-height: 85svh;
+  width: min(720px, calc(100% - 32px));
+  max-height: 86svh;
   padding: 0;
-  border-radius: 8px;
+  border: var(--line);
+  border-radius: 28px;
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 10px 10px 0 var(--ink);
   overflow: auto;
   overscroll-behavior: contain;
 }
 .project-dialog::backdrop {
-  background: #090b0dcc;
-  backdrop-filter: blur(8px);
+  background: #2e1b12b3;
+  backdrop-filter: blur(6px);
 }
 .dialog-inner {
   position: relative;
 }
 .dialog-inner > .art {
-  height: 270px;
+  height: 280px;
+  border-bottom: var(--line);
 }
 .dialog-close {
   position: absolute;
   top: 14px;
   right: 14px;
   z-index: 4;
+  width: 42px;
+  height: 42px;
+  border: var(--line);
   border-radius: 50%;
-  width: 36px;
-  height: 36px;
-  background: #f5f4ed;
-  color: #222;
-  font-size: 26px;
+  background: var(--hot);
+  box-shadow: var(--shadow-sm);
+  font-size: 24px;
+  font-weight: 800;
   line-height: 1;
 }
 .dialog-copy {
-  padding: 35px;
+  padding: 34px 36px 38px;
+}
+.dialog-copy .eyebrow {
+  display: inline-block;
+  margin-bottom: 14px;
+  padding: 3px 12px;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  background: var(--yellow);
+  font-size: 11px;
 }
 .dialog-copy h2 {
   font-size: 34px;
-  letter-spacing: -0.04em;
-}
-.dialog-copy .eyebrow {
-  font-size: 10px;
-  color: var(--muted);
-  margin-bottom: 14px;
 }
 .dialog-ja {
+  margin-top: 14px;
   font-size: 17px;
-  margin-top: 20px;
+  font-weight: 700;
 }
 .dialog-copy > p:not(.eyebrow):not(.dialog-ja) {
-  font-size: 14px;
+  margin-top: 16px;
   color: var(--muted);
+  font-size: 14px;
   line-height: 2;
-  margin-top: 18px;
 }
 .dialog-actions {
   display: flex;
@@ -96,50 +107,32 @@
 .dialog-action {
   display: inline-flex;
   align-items: center;
-  justify-content: center;
-  min-height: 44px;
-  padding: 12px 18px;
-  border: 1px solid var(--fg);
-  border-radius: 4px;
-  background: var(--fg);
-  color: var(--bg);
-  font-size: 13px;
-  line-height: 1.6;
+  min-height: 46px;
+  padding: 10px 22px;
+  border: var(--line);
+  border-radius: 999px;
+  background: var(--hot);
+  box-shadow: var(--shadow-sm);
+  font-size: 14px;
+  font-weight: 700;
+  transition:
+    translate 0.15s,
+    box-shadow 0.15s;
 }
 .dialog-action:hover {
-  background: var(--bg);
-  color: var(--fg);
+  translate: -2px -2px;
+  box-shadow: 5px 5px 0 var(--ink);
 }
 .dialog-link {
-  display: inline-block;
-  padding-bottom: 6px;
-  border-bottom: 1px solid var(--line);
-  font-size: 12px;
+  padding-bottom: 4px;
+  border-bottom: 2px solid var(--ink);
+  font-size: 13px;
+  font-weight: 700;
 }
 body:has(dialog[open]) {
   overflow: hidden;
 }
-.js-motion .reveal {
-  opacity: 0;
-  transform: translateY(22px);
-  transition:
-    opacity 0.7s ease,
-    transform 0.7s cubic-bezier(0.2, 0.65, 0.3, 1);
-}
-.js-motion .reveal.visible {
-  opacity: 1;
-  transform: none;
-}
-.motion-paused *,
-.motion-paused *:before,
-.motion-paused *:after {
-  animation-play-state: paused !important;
-  transition: none !important;
-}
-.motion-paused .reveal {
-  opacity: 1 !important;
-  transform: none !important;
-}
-html:has(.motion-paused) {
-  scroll-behavior: auto;
+/* The dialog artwork is shorter than the card, so drop the corner label. */
+.dialog-inner .brain-label {
+  display: none;
 }

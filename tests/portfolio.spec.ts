@@ -111,6 +111,20 @@ test('narrow viewport and reduced motion', async ({ page }) => {
   await expect(page.locator('.motion-toggle')).toBeInViewport();
 });
 
+test('the footer link returns to the very top with the header', async ({
+  page,
+}) => {
+  await page.goto('/');
+  const footerLink = page.getByRole('link', { name: 'ページ上部へ' });
+  await footerLink.scrollIntoViewIfNeeded();
+  await footerLink.click();
+  await expect.poll(() => page.evaluate(() => scrollY)).toBe(0);
+  await expect(page.locator('.site-header')).toBeInViewport();
+  // The next Tab starts from the header, so the wordmark comes first.
+  await page.keyboard.press('Tab');
+  await expect(page.locator('.wordmark')).toBeFocused();
+});
+
 test('removed design studies are not published', async ({ page }) => {
   for (const path of ['/concepts/', '/lab/', '/editorial/', '/gallery/']) {
     const response = await page.goto(path);

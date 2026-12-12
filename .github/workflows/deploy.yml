@@ -25,6 +25,13 @@ jobs:
       - run: npm ci
       - run: npm run format:check
       - run: npm run check
+      # Astro downloads 363 font files from Google at build time; reuse them
+      # so a single failed download does not fail the build.
+      - uses: actions/cache@v6
+        with:
+          path: node_modules/.astro/fonts
+          key: astro-fonts-${{ hashFiles('astro.config.mjs', 'package-lock.json') }}
+          restore-keys: astro-fonts-
       - run: npm run build
       - run: npx playwright install --with-deps chromium
       - run: npm run test:browser

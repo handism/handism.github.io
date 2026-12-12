@@ -20,6 +20,7 @@ handism の Astro 製ポートフォリオ（https://handism.github.io/）。外
 - `src/data/links.ts`：GitHubのURL
 - `src/utils/format.ts`：ビルド時表示と絞り込みスクリプトで共有する件数表示
 - `src/components/ProjectCard.astro` / `ProjectDialog.astro`：作品一覧と詳細。画像部分は `ProjectVisual.astro`（スクリーンショットがあれば画像、なければイラスト）
+  - 詳細ダイアログは開くとURLに `#<作品id>` が付く。ページ内から開くと履歴を1つ追加するので、ブラウザ・スマホの「戻る」で閉じられる。閉じるボタンや Esc で閉じたときは `history.back()` でその履歴を戻す。共有リンク（`/#<作品id>`）から開いた場合は履歴を追加しないので、「戻る」でサイトを離れる（`src/scripts/site.ts`）
 - `src/components/MotionToggle.astro`：右下に固定表示するモーション停止ボタン
 - `src/components/Icon.astro`：線のピクトグラム（温泉マーク・外部リンク・矢印・＋・×）。絵文字や記号の文字は見た目が端末で変わるので使わず、アイコンはここに SVG を追加して使う（作品イラスト内の画面のまねの記号は除く）
 - `src/styles/global.css`：CSSの読み込み口。共通 → イラスト → テーマ（sauna-pop）→ 操作部品 → アニメーション → レスポンシブ の順序を維持する
@@ -53,9 +54,9 @@ npm run format:check
 
 ## テスト・検証
 
-- `npm run test:browser`：Playwright が 4322 ポートで本番ビルドのプレビューを起動してテストする。ローカルではインストール済み Google Chrome、CI（`CI` 環境変数あり）では同梱 Chromium を使う
+- `npm run test:browser`：Playwright が 4322 ポートで本番ビルドのプレビューを起動してテストする。ビルドはしないので、変更後は先に `npm run build` を実行する。ローカルではインストール済み Google Chrome、CI（`CI` 環境変数あり）では同梱 Chromium を使う
 - 公開サイトに対して実行：`PLAYWRIGHT_BASE_URL=https://handism.github.io npm run test:browser`
-- テスト範囲：トップページのフィルター・ダイアログ（URLハッシュでの開閉を含む）・キーボード・モーション設定（停止/再開とモーション低減設定への追従）・スマホ幅（320〜430px）での横はみ出し、フッターの「ページ上部へ」でヘッダーまで戻ること、削除した旧デザイン案のURLが404になること、フォントを含め外部へのリクエストがないこととフッターのランドマーク。実機スマートフォンや Safari は対象外
+- テスト範囲：トップページのフィルター・ダイアログ（URLハッシュでの開閉と「戻る」「進む」での開閉を含む）・キーボード・モーション設定（停止/再開とモーション低減設定への追従）・スマホ幅（320〜430px）での横はみ出し、フッターの「ページ上部へ」でヘッダーまで戻ること、削除した旧デザイン案のURLが404になること、フォントを含め外部へのリクエストがないこととフッターのランドマーク。実機スマートフォンや Safari は対象外
 - `npm run capture`：4321 ポートの dev/preview サーバー（`BASE_URL` で変更可）からトップページのPC・スマホの画像を撮影し、OSの一時ディレクトリの `handism-portfolio-previews/` に保存（`CAPTURE_DIR` で変更可）
 - `npm run project-shots`：公開デモ（handism.github.io 上の各リポジトリ）を 1440×1000 で撮影して `src/assets/projects/` を更新。デモの見た目が変わったら実行する。ビルド時に WebP へ変換される
 - `npm run og-image`：トップページを 1200×630 で撮影して `public/og.png` を更新

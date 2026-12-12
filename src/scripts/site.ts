@@ -73,16 +73,30 @@ const dialogFor = (id: string | undefined) => {
   const dialog = id && document.getElementById(`detail-${id}`);
   return dialog instanceof HTMLDialogElement ? dialog : null;
 };
+const hashId = () => decodeURIComponent(location.hash.slice(1));
 // Each open project gets its own URL hash (e.g. #sauna-simulator) for sharing.
-const openProject = (id: string | undefined, from: HTMLElement | null) => {
+// Opening from the page adds a history entry, so the browser's back button
+// closes the dialog; closing it in the page steps back over that entry.
+// A dialog opened from a shared link replaces the entry instead, so back
+// still leaves the page.
+const ownsHistoryEntry = (id: string) => history.state?.dialog === id;
+const openProject = (
+  id: string | undefined,
+  from: HTMLElement | null,
+  addHistory: boolean,
+) => {
   const dialog = dialogFor(id);
-  if (!dialog || dialog.open) return;
+  if (!id || !dialog || dialog.open) return;
   document
     .querySelectorAll<HTMLDialogElement>('.project-dialog[open]')
     .forEach((other) => other.close());
   opener = from;
   dialog.showModal();
-  history.replaceState(null, '', `#${id}`);
+  if (addHistory) {
+    history.pushState({ dialog: id }, '', `#${id}`);
+  } else if (hashId() !== id) {
+    history.replaceState(null, '', `#${id}`);
+  }
 };
 document.querySelectorAll<HTMLElement>('[data-project]').forEach((trigger) => {
   trigger.addEventListener('click', () => {
@@ -93,12 +107,13 @@ document.querySelectorAll<HTMLElement>('[data-project]').forEach((trigger) => {
         : trigger
             .closest('.project')
             ?.querySelector<HTMLElement>('.project-visual');
-    openProject(trigger.dataset.project, focusTarget ?? null);
+    openProject(trigger.dataset.project, focusTarget ?? null, true);
   });
 });
 document
   .querySelectorAll<HTMLDialogElement>('.project-dialog')
   .forEach((dialog) => {
+    const id = dialog.id.replace(/^detail-/, '');
     dialog
       .querySelector('.dialog-close')
       ?.addEventListener('click', () => dialog.close());
@@ -106,13 +121,29 @@ document
       if (event.target === dialog) dialog.close();
     });
     dialog.addEventListener('close', () => {
-      if (location.hash === `#${dialog.id.replace(/^detail-/, '')}`) {
-        history.replaceState(null, '', location.pathname + location.search);
+      // Closed in the page while its hash is still showing: undo the hash.
+      // When the back button closed it, the hash has already gone.
+      if (hashId() === id) {
+        if (ownsHistoryEntry(id)) {
+          history.back();
+        } else {
+          history.replaceState(null, '', location.pathname + location.search);
+        }
       }
       opener?.focus({ preventScroll: true });
       opener = null;
     });
   });
-const openFromHash = () => openProject(location.hash.slice(1), null);
-window.addEventListener('hashchange', openFromHash);
-openFromHash();
+// Back, forward and links to another hash: show the dialog the URL names.
+const syncWithHash = () => {
+  const id = hashId();
+  document
+    .querySelectorAll<HTMLDialogElement>('.project-dialog[open]')
+    .forEach((dialog) => {
+      if (dialog.id !== `detail-${id}`) dialog.close();
+    });
+  openProject(id, null, false);
+};
+window.addEventListener('hashchange', syncWithHash);
+window.addEventListener('popstate', syncWithHash);
+syncWithHash();

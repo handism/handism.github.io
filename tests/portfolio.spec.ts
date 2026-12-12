@@ -72,6 +72,32 @@ test('project dialogs open from and clear the URL hash', async ({ page }) => {
   );
 });
 
+test('the back button closes a dialog opened from the page', async ({
+  page,
+}) => {
+  await page.goto('/');
+  const dialog = page.getByRole('dialog');
+  await page.getByRole('button', { name: 'Sauna Ittaの詳細を見る' }).click();
+  await expect(dialog).toContainText('Sauna Itta');
+  await expect(page).toHaveURL(/\/#sauna-itta$/);
+  await page.goBack();
+  await expect(dialog).toHaveCount(0);
+  await expect(page).toHaveURL(/\/$/);
+  await page.goForward();
+  await expect(dialog).toContainText('Sauna Itta');
+  // Closing in the page steps back over the entry, so back leaves no dialog behind.
+  await page.getByRole('button', { name: '詳細を閉じる' }).click();
+  await expect(dialog).toHaveCount(0);
+  await expect(page).toHaveURL(/\/$/);
+  await page.getByRole('button', { name: 'Mini Brainの詳細を見る' }).click();
+  await page.keyboard.press('Escape');
+  await expect(page).toHaveURL(/\/$/);
+  await expect(
+    page.getByRole('button', { name: 'Mini Brainの詳細を見る' }),
+  ).toBeFocused();
+  expect(await page.evaluate(() => history.state)).toBeNull();
+});
+
 test('filters, details and keyboard focus', async ({ page }) => {
   const errors: string[] = [];
   page.on('pageerror', (error) => errors.push(error.message));

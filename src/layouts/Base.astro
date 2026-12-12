@@ -1,4 +1,5 @@
 ---
+import { Font } from 'astro:assets';
 import '../styles/global.css';
 interface Props {
   title: string;
@@ -13,8 +14,8 @@ const {
 } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const ogImage = new URL('/og.png', Astro.site);
-const fonts =
-  'https://fonts.googleapis.com/css2?family=LINE+Seed+JP:wght@400;700;800&display=swap';
+const ogImageAlt =
+  'サウナストーブのイラストと「必要になったら、自分で作る。」の文字が入ったhandismのトップページ';
 ---
 
 <!doctype html>
@@ -40,20 +41,11 @@ const fonts =
     <meta property="og:image" content={ogImage} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={ogImageAlt} />
     <meta name="twitter:card" content="summary_large_image" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <!-- Load the web font without blocking the first paint; system fonts show until it arrives. -->
-    <link
-      rel="stylesheet"
-      href={fonts}
-      media="print"
-      onload="this.media='all'"
-    />
-    <noscript>
-      <link rel="stylesheet" href={fonts} />
-    </noscript>
+    <Font cssVariable="--font-line-seed" />
     <title>{title}</title>
+    <slot name="head" />
   </head>
   <body>
     <a class="skip-link" href="#main">

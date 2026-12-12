@@ -40,8 +40,8 @@ const projectData = [
     description:
       '近所にサウナがないので、家でも手軽に「行った感」を味わいたくて作りました。サウナから水風呂、外気浴までの流れを、環境音とアニメーションで再現します。',
     detail:
-      'ステージごとの環境音はWeb Audio APIでクロスフェードさせ、呼吸ガイドも付けています。Blenderで作った3Dモデルを組み込んだところ、読み込みが遅くMacBook Airも悲鳴をあげるようになったので、いまは軽くする方法を調整中です。',
-    stack: ['React', 'TypeScript', 'Vite', 'Web Audio API'],
+      'ステージごとの環境音はWeb Audio APIでクロスフェードさせ、呼吸ガイドも付けています。Blenderで作った3Dモデルを組み込んだところ、読み込みが遅くMacBook Airも悲鳴をあげるようになりました。いまは軽い2Dを標準にして、3Dは設定から切り替えられる試験版として調整を続けています。',
+    stack: ['React', 'TypeScript', 'Vite', 'Web Audio API', 'Three.js'],
   },
   {
     id: 'sauna-itta',
@@ -93,9 +93,9 @@ const projectData = [
     filter: 'Tools',
     art: 'memo',
     description:
-      'エディタを離れずにMarkdownでメモを取りたくて、拡張機能を自作しました。VS CodeとCursorで使えます。',
+      'エディタを離れずにMarkdownでメモを取りたくて、拡張機能を自作しました。VS CodeとCursorで使え、ObsidianのVaultも保存先にできます。',
     detail:
-      '全文検索、デイリーノート、ブックマーク、ドラッグ＆ドロップでの整理に対応しています。GitHub Actionsで複数のOSでの動作を確認しています。',
+      '全文検索、デイリーノート、ブックマーク、ドラッグ＆ドロップでの整理に対応しています。macOSでは、端末内のApple Foundation Modelsで本文からタグと要約を付けられます。GitHub Actionsで複数のOSでの動作を確認しています。',
     stack: ['TypeScript', 'VS Code API', 'GitHub Actions'],
   },
   {
@@ -113,7 +113,7 @@ const projectData = [
     description:
       'macOSにApple公式のオンデバイスモデル（Foundation Models）が入ったので、チャット形式で使いたくて作りました。APIキーも外部への通信も要りません。',
     detail:
-      '選択した文章の要約・言い換え・英訳は、差分を確認してから適用できます。モデルの呼び出しはSwiftのヘルパーで行い、会話はメモリ内にだけ保持します。',
+      '選択した文章の要約・言い換え・英訳は、差分を確認してから適用できます。差分からのコミットメッセージ生成や、手元のOllamaの回答と並べて比べる比較モードもあります。モデルの呼び出しはSwiftのヘルパーで行い、会話はメモリ内にだけ保持します。',
     stack: ['TypeScript', 'Swift', 'VS Code API', 'Foundation Models'],
   },
 ] as const satisfies readonly ProjectData[];

@@ -29,12 +29,26 @@ const tickerSet = Array.from(
   { length: tickerRepeat },
   () => tickerItems,
 ).flat();
+// Structured data so search engines can tie the page to its author and GitHub.
+const personJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: 'handism',
+  jobTitle: 'SRE',
+  url: Astro.site?.href,
+  sameAs: [githubUrl],
+};
 const illustratedTitles = projects
   .filter((project) => !project.screenshot)
   .map((project) => project.title);
 ---
 
-<Base title="handism">
+<Base title="handism｜SREが自分用に作ったアプリとツール">
+  <script
+    slot="head"
+    type="application/ld+json"
+    set:html={JSON.stringify(personJsonLd)}
+  />
   <header id="top" class="site-header">
     <a class="wordmark" href="/">
       <span class="wordmark-mark" aria-hidden="true">
@@ -169,18 +183,18 @@ const illustratedTitles = projects
         ))}
       </div>
     </section>
-    <footer class="site-footer section-wrap">
-      <div class="footer-bottom">
-        <span>© {currentYear} handism</span>
-        <a href={githubUrl} target="_blank" rel="noreferrer">
-          GitHub <Icon name="external" />
-        </a>
-        <a href="#top">
-          ページ上部へ <Icon name="up" />
-        </a>
-      </div>
-    </footer>
   </main>
+  <footer class="site-footer section-wrap">
+    <div class="footer-bottom">
+      <span>© {currentYear} handism</span>
+      <a href={githubUrl} target="_blank" rel="noreferrer">
+        GitHub <Icon name="external" />
+      </a>
+      <a href="#top">
+        ページ上部へ <Icon name="up" />
+      </a>
+    </div>
+  </footer>
   <MotionToggle />
   {projects.map((project) => (
     <ProjectDialog project={project} />

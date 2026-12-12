@@ -17,8 +17,8 @@
   --line: 3px solid var(--ink);
   --shadow: 6px 6px 0 var(--ink);
   --shadow-sm: 3px 3px 0 var(--ink);
-  --display: 'LINE Seed JP', sans-serif;
-  font-family: 'LINE Seed JP', sans-serif;
+  --display: var(--font-line-seed);
+  font-family: var(--font-line-seed);
 }
 * {
   box-sizing: border-box;

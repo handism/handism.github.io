@@ -27,6 +27,30 @@ test('homepage loads with the motion toggle', async ({ page }) => {
   expect(errors).toEqual([]);
 });
 
+test('fonts come from this site and the footer is a landmark', async ({
+  page,
+  baseURL,
+}) => {
+  const siteHost = new URL(baseURL ?? '').host;
+  const externalHosts = new Set<string>();
+  page.on('request', (request) => {
+    const { host } = new URL(request.url());
+    if (host !== siteHost) externalHosts.add(host);
+  });
+  await page.goto('/');
+  await page.evaluate(() => document.fonts.ready);
+  expect(
+    await page.evaluate(() =>
+      [...document.fonts].some(
+        (font) =>
+          font.family.includes('LINE Seed JP') && font.status === 'loaded',
+      ),
+    ),
+  ).toBe(true);
+  expect([...externalHosts]).toEqual([]);
+  await expect(page.getByRole('contentinfo')).toContainText('handism');
+});
+
 test('project dialogs open from and clear the URL hash', async ({ page }) => {
   await page.goto('/#memo-explorer');
   await expect(page.getByRole('dialog')).toContainText('Memo Explorer');

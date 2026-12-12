@@ -7,7 +7,8 @@ handism の Astro 製ポートフォリオ（https://handism.github.io/）。外
 - `/` のみの1ページ構成（`src/pages/index.astro`）と、サウナポップの見た目の 404 ページ（`src/pages/404.astro`、`noindex`）。旧デザイン案（The Edit・Midnight Lab・Elsewhere）と比較ページは削除済み
 - デザインテーマは「サウナポップ」（2026-12-10 に全面刷新）。クリーム地にこげ茶の太い輪郭線とずらした影、ピル型ボタン・ステッカー風の部品を使う。配色はサウナ室の木・ストーブの熱（オレンジ）・水風呂（ブルー）・外気浴（ミント）で、ヒーロー（サウナ室）→ テロップ帯 → 作品 → 自己紹介（水風呂）→ フッター（外気浴）の流れに対応させている
 - 色・線・影は `base.css` の `:root` の変数（`--hot` `--water` `--line` `--shadow` など）で管理する。作品カードの色は並び順で `--tone` を切り替える
-- canonical と OGP（`public/og.png`）を設定
+- canonical と OGP（`public/og.png`）、人物の構造化データ（JSON-LD の `Person`。`index.astro` から `Base.astro` の `head` スロットに入れる）を設定
+- フッターは `<main>` の外に置く（`<main>` の中だとスクリーンリーダーがフッターのランドマークとして扱わない）
 - アイコンは `public/favicon.svg` と、iOS のホーム画面用の `public/apple-touch-icon.png`（180×180。iOS が角を丸めるので、外枠なしで背景を端まで塗る）
 - フッターの著作権表示の年はビルド時の年が入る
 
@@ -27,7 +28,7 @@ handism の Astro 製ポートフォリオ（https://handism.github.io/）。外
 
 ## コンテンツの方針
 
-- 作品情報は公開リポジトリのREADMEをもとに `src/data/projects.ts` で手動管理（GitHubの自動同期・活動履歴の取得は未実装）。最終確認は 2026-10-11
+- 作品情報は公開リポジトリのREADMEをもとに `src/data/projects.ts` で手動管理（GitHubの自動同期・活動履歴の取得は未実装）。最終確認は 2026-12-12
 - 詳細ダイアログのリンク：Sauna Simulator・Sauna Itta は公開デモ、Memo Explorer・Local FM Chat（VSIX）・Mini Brain（APK）は GitHub の最新リリースページ（`/releases/latest`）。バージョン更新時にこちらの修正は不要
 - 技術紹介で習熟度や業務経験は推定しない
 - 英単語と日本語の間に半角スペースを入れない（例：「SREをしています」「VS Code拡張」）。スペースがあるとスマホで「す。」だけが次の行に送られるなど、不自然な改行になるため。英単語どうしの間（`VS Code` など）と、テロップの「サウナ 90℃」のような数字の前は対象外。整形で JSX のテキストが英単語の後ろで折り返されると、改行がスペースになるので注意
@@ -35,7 +36,8 @@ handism の Astro 製ポートフォリオ（https://handism.github.io/）。外
 - 本人の情報：企業所属の SRE。名乗りは handism、顔写真は載せない。自分が使うものだけを必要になったら作り、サーバー費用や攻撃対策を避けてローカルで動くものを好む。サウナ好き
 - ヒーローのイラストはサウナストーブ（`Art.astro` の `stove`）。12分計の針・蒸気・ステッカーが動く
 - 作品ビジュアルは、公開デモがある作品（Sauna Simulator・Sauna Itta）は実際の画面のスクリーンショット（`src/assets/projects/<id>.png`、`projects.ts` の `screenshot`）、それ以外はCSSのコンセプトイラスト。画像生成・他者の画像は使わない。イラストの作品名は Work 見出し横の注記に自動で列挙される
-- フォントは LINE Seed JP。`src/layouts/Base.astro` の `<link>` で Google Fonts から読み込む。描画を止めないよう `media="print"` → `onload` で後から適用し（JS無効時は `<noscript>`）、届くまで・失敗時はシステムフォントで表示
+- フォントは LINE Seed JP。Astro のフォント機能（`astro.config.mjs` の `fonts`）でビルド時に Google Fonts から取得し、このサイトから配信する（閲覧時に外部へ通信しない）。CSS では `var(--font-line-seed)` で使い、`Base.astro` の `<Font>` が `@font-face` を出力する。Google と同じく文字範囲ごとに分割したファイル（`unicode-range`）なので、ページで使う文字の分だけ読み込まれる。`@font-face` の定義がページ内に入るため HTML は大きい（gzip 後で約100KB）
+  - ビルドはフォント取得のために一時的にローカルの HTTP サーバーを開く。ポートの待ち受けを禁じたサンドボックスでは失敗する
 
 ## 開発コマンド
 
@@ -53,7 +55,7 @@ npm run format:check
 
 - `npm run test:browser`：Playwright が 4322 ポートで本番ビルドのプレビューを起動してテストする。ローカルではインストール済み Google Chrome、CI（`CI` 環境変数あり）では同梱 Chromium を使う
 - 公開サイトに対して実行：`PLAYWRIGHT_BASE_URL=https://handism.github.io npm run test:browser`
-- テスト範囲：トップページのフィルター・ダイアログ（URLハッシュでの開閉を含む）・キーボード・モーション設定（停止/再開とモーション低減設定への追従）・スマホ幅（320〜430px）での横はみ出し、フッターの「ページ上部へ」でヘッダーまで戻ること、削除した旧デザイン案のURLが404になること。実機スマートフォンや Safari は対象外
+- テスト範囲：トップページのフィルター・ダイアログ（URLハッシュでの開閉を含む）・キーボード・モーション設定（停止/再開とモーション低減設定への追従）・スマホ幅（320〜430px）での横はみ出し、フッターの「ページ上部へ」でヘッダーまで戻ること、削除した旧デザイン案のURLが404になること、フォントを含め外部へのリクエストがないこととフッターのランドマーク。実機スマートフォンや Safari は対象外
 - `npm run capture`：4321 ポートの dev/preview サーバー（`BASE_URL` で変更可）からトップページのPC・スマホの画像を撮影し、OSの一時ディレクトリの `handism-portfolio-previews/` に保存（`CAPTURE_DIR` で変更可）
 - `npm run project-shots`：公開デモ（handism.github.io 上の各リポジトリ）を 1440×1000 で撮影して `src/assets/projects/` を更新。デモの見た目が変わったら実行する。ビルド時に WebP へ変換される
 - `npm run og-image`：トップページを 1200×630 で撮影して `public/og.png` を更新

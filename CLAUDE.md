@@ -64,7 +64,7 @@ npm run format:check
 
 ## デプロイ
 
-`.github/workflows/deploy.yml`：`main` への push で Node.js 24 を使い、依存インストール → 整形チェック → 型チェック → ビルド → Playwright テストを実行し（ビルド時に取得するフォントは `node_modules/.astro/fonts` を actions/cache で再利用し、取得の一時的な失敗でビルドが落ちるのを減らす）、成功した成果物を GitHub Pages へデプロイ。PRでは検証のみ。Actions画面から手動再デプロイ可。Settings → Pages → Source は GitHub Actions。
+`.github/workflows/deploy.yml`：`main` への push で Node.js 24 を使い、依存インストール → 整形チェック → 型チェック → ビルド → Playwright テストを実行し（ビルド時に Google から取得するフォント363ファイルは1件の取得失敗でビルドが落ちるので、ビルドを最大3回再試行し、`node_modules/.astro/fonts` を actions/cache で次回以降に再利用する）、成功した成果物を GitHub Pages へデプロイ。PRでは検証のみ。Actions画面から手動再デプロイ可。Settings → Pages → Source は GitHub Actions。
 
 ## 依存の更新
 

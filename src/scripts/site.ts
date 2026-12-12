@@ -80,6 +80,14 @@ const hashId = () => decodeURIComponent(location.hash.slice(1));
 // A dialog opened from a shared link replaces the entry instead, so back
 // still leaves the page.
 const ownsHistoryEntry = (id: string) => history.state?.dialog === id;
+// The close event arrives a moment after close(). A dialog closed because the
+// URL changed must not touch history then: after a quick back and forward,
+// the hash would match again and history.back() would close the new dialog.
+const closedByUrl = new WeakSet<HTMLDialogElement>();
+const closeForUrl = (dialog: HTMLDialogElement) => {
+  closedByUrl.add(dialog);
+  dialog.close();
+};
 const openProject = (
   id: string | undefined,
   from: HTMLElement | null,
@@ -89,7 +97,7 @@ const openProject = (
   if (!id || !dialog || dialog.open) return;
   document
     .querySelectorAll<HTMLDialogElement>('.project-dialog[open]')
-    .forEach((other) => other.close());
+    .forEach(closeForUrl);
   opener = from;
   dialog.showModal();
   if (addHistory) {
@@ -122,8 +130,9 @@ document
     });
     dialog.addEventListener('close', () => {
       // Closed in the page while its hash is still showing: undo the hash.
-      // When the back button closed it, the hash has already gone.
-      if (hashId() === id) {
+      if (closedByUrl.has(dialog)) {
+        closedByUrl.delete(dialog);
+      } else if (hashId() === id) {
         if (ownsHistoryEntry(id)) {
           history.back();
         } else {
@@ -140,7 +149,7 @@ const syncWithHash = () => {
   document
     .querySelectorAll<HTMLDialogElement>('.project-dialog[open]')
     .forEach((dialog) => {
-      if (dialog.id !== `detail-${id}`) dialog.close();
+      if (dialog.id !== `detail-${id}`) closeForUrl(dialog);
     });
   openProject(id, null, false);
 };

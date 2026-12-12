@@ -9,7 +9,7 @@ handism の Astro 製ポートフォリオ（https://handism.github.io/）。外
 - 色・線・影は `base.css` の `:root` の変数（`--hot` `--water` `--line` `--shadow` など）で管理する。作品カードの色は並び順で `--tone` を切り替える
 - canonical と OGP（`public/og.png`）、人物の構造化データ（JSON-LD の `Person`。`index.astro` から `Base.astro` の `head` スロットに入れる）を設定
 - フッターは `<main>` の外に置く（`<main>` の中だとスクリーンリーダーがフッターのランドマークとして扱わない）
-- アイコンは `public/favicon.svg` と、iOS のホーム画面用の `public/apple-touch-icon.png`（180×180。iOS が角を丸めるので、外枠なしで背景を端まで塗る）
+- アイコンは `public/favicon.svg`（オレンジのステッカーに湯気の立つ小文字の「h」。輪郭線とずらした影はサイトの部品と同じ）と、iOS のホーム画面用の `public/apple-touch-icon.png`（180×180。iOS が角を丸めるので、外枠なしで背景を端まで塗る）
 - フッターの著作権表示の年はビルド時の年が入る
 
 ## コードの配置

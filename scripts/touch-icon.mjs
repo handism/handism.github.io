@@ -1,8 +1,9 @@
 import { fromRoot, withBrowser } from './browser.mjs';
 
-// Same mark as public/favicon.svg, but full-bleed and without the outer
-// rounded frame: iOS rounds the corners itself and fills transparency with black.
-const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="180" height="180"><rect width="64" height="64" fill="#ff6a3d"/><path d="M19 15v34h8V35h10v14h8V15h-8v13H27V15z" fill="#fff5e6" stroke="#2e1b12" stroke-width="2.5" stroke-linejoin="round"/></svg>`;
+// Same steaming "h" mark as public/favicon.svg, but full-bleed and without the
+// outer frame and shadow: iOS rounds the corners itself and fills transparency
+// with black. The viewBox is widened and shifted to center the mark with margin.
+const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-4.5 -7 72 72" width="180" height="180"><rect x="-4.5" y="-7" width="72" height="72" fill="#ff6a3d"/><g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M18 14v32M18 46V35a9 9 0 0 1 18 0v11" stroke="#2e1b12" stroke-width="13"/><path d="M18 14v32M18 46V35a9 9 0 0 1 18 0v11" stroke="#fff5e6" stroke-width="7.5"/><path d="M40 23c-2.4-2.1-2.4-4.2 0-6.3s2.4-4.2 0-6.3M48 26c-2.4-2.1-2.4-4.2 0-6.3s2.4-4.2 0-6.3" stroke="#2e1b12" stroke-width="7"/><path d="M40 23c-2.4-2.1-2.4-4.2 0-6.3s2.4-4.2 0-6.3M48 26c-2.4-2.1-2.4-4.2 0-6.3s2.4-4.2 0-6.3" stroke="#fff5e6" stroke-width="3"/></g></svg>`;
 const output = fromRoot('public/apple-touch-icon.png');
 await withBrowser(async (browser) => {
   const page = await browser.newPage({

@@ -21,14 +21,6 @@ const projectTitle = (id: ProjectId) =>
   projects.find((project) => project.id === id)?.title;
 // Set at build time; every deploy keeps the footer year current.
 const currentYear = new Date().getFullYear();
-const tickerItems = ['サウナ 90℃', '水風呂 17℃', '外気浴', 'もう1セット'];
-// The ticker loops by sliding one set out of two. A set must be wider than the
-// screen, or a blank gap shows at the end: 5 rounds make about 3,850px on PC.
-const tickerRepeat = 5;
-const tickerSet = Array.from(
-  { length: tickerRepeat },
-  () => tickerItems,
-).flat();
 // Structured data so search engines can tie the page to its author and GitHub.
 const personJsonLd = {
   '@context': 'https://schema.org',
@@ -90,29 +82,10 @@ const illustratedTitles = projects
       </div>
       <Art type="stove" hero />
     </section>
-    <div class="ticker-wrap" aria-hidden="true">
-      <div class="ticker">
-        <div class="ticker-track" style={`--ticker-repeat: ${tickerRepeat}`}>
-          {[0, 1].map(() => (
-            <span class="ticker-set">
-              {tickerSet.map((item) => (
-                <span>
-                  {item}
-                  <Icon name="onsen" />
-                </span>
-              ))}
-            </span>
-          ))}
-        </div>
-      </div>
-    </div>
     <section id="work" class="work section-wrap">
       <div class="section-heading reveal">
         <div>
-          <h2>
-            作ったもの
-            <span class="count-sticker">{projectCountLabel}</span>
-          </h2>
+          <h2>作ったもの</h2>
         </div>
         <p>
           <span class="visual-note">

@@ -313,14 +313,6 @@
 .steam i:nth-child(3) {
   animation-delay: -4s;
 }
-.art-caption {
-  position: absolute;
-  bottom: 13%;
-  left: 10%;
-  font: 8px var(--display);
-  letter-spacing: 0.2em;
-  color: #d1e0d4;
-}
 .art-map {
   background: #d9ded0;
 }
@@ -394,21 +386,10 @@
   box-shadow: 0 8px 25px #345c501a;
   transform: rotate(-4deg);
 }
-.map-note span {
-  font: 7px var(--display);
-  letter-spacing: 0.15em;
-  display: block;
-}
 .map-note strong {
   display: block;
   font-size: 14px;
   font-weight: 500;
-  margin-top: 6px;
-}
-.map-note i {
-  font: 8px var(--display);
-  display: block;
-  margin-top: 8px;
 }
 .art-brain {
   background:
@@ -479,13 +460,6 @@
   color: var(--hot);
   font-size: 9px;
   letter-spacing: 3px;
-}
-.brain-label {
-  position: absolute;
-  bottom: 8%;
-  left: 8%;
-  font: 800 8px var(--display);
-  letter-spacing: 0.12em;
 }
 .art-memo {
   background:
@@ -677,14 +651,6 @@
   color: var(--muted);
   font-size: 8px;
 }
-.chat-label {
-  position: absolute;
-  bottom: 7%;
-  left: 7%;
-  font: 800 8px var(--display);
-  letter-spacing: 0.12em;
-}
-
 /* Real screenshots share the .art box so hover and dialog sizing still apply. */
 .art-shot {
   display: block;

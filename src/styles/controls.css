@@ -131,7 +131,3 @@
 body:has(dialog[open]) {
   overflow: hidden;
 }
-/* The dialog artwork is shorter than the card, so drop the corner label. */
-.dialog-inner .brain-label {
-  display: none;
-}

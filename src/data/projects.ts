@@ -15,6 +15,8 @@ interface ProjectData {
   ja: string;
   category: string;
   filter: 'Web' | 'AI' | 'Tools';
+  /** Card accent, chosen per project rather than by position in the list. */
+  tone: 'hot' | 'water' | 'pink' | 'yellow' | 'mint';
   art: ArtType;
   /** Screenshot of the public demo. Without one, the concept illustration is shown. */
   screenshot?: ImageMetadata;
@@ -35,6 +37,7 @@ const projectData = [
     ja: '家でサウナに行った気分を味わうWebアプリ',
     category: 'Webアプリ',
     filter: 'Web',
+    tone: 'hot',
     art: 'sauna',
     screenshot: saunaSimulatorShot,
     description:
@@ -54,6 +57,7 @@ const projectData = [
     ja: '行ったサウナを日本地図で振り返る記録アプリ',
     category: 'Webアプリ',
     filter: 'Web',
+    tone: 'water',
     art: 'map',
     screenshot: saunaIttaShot,
     description:
@@ -73,6 +77,7 @@ const projectData = [
     ja: 'Obsidianのメモに自然言語で質問できるAndroidアプリ',
     category: 'Androidアプリ',
     filter: 'AI',
+    tone: 'pink',
     art: 'brain',
     description:
       '普段のメモはObsidianに書いています。その中身を自然言語で探したかったのと、APIにお金をかけたくなかったので、端末内のローカルLLMで動くスマホアプリにしました。',
@@ -91,6 +96,7 @@ const projectData = [
     ja: 'VS CodeでMarkdownのメモを取るための拡張機能',
     category: 'VS Code拡張',
     filter: 'Tools',
+    tone: 'yellow',
     art: 'memo',
     description:
       'エディタを離れずにMarkdownでメモを取りたくて、拡張機能を自作しました。VS CodeとCursorで使え、ObsidianのVaultも保存先にできます。',
@@ -109,6 +115,7 @@ const projectData = [
     ja: 'Mac内蔵のローカルLLMとVS Codeで会話する拡張機能',
     category: 'VS Code拡張',
     filter: 'AI',
+    tone: 'mint',
     art: 'chat',
     description:
       'macOSにApple公式のオンデバイスモデル（Foundation Models）が入ったので、チャット形式で使いたくて作りました。APIキーも外部への通信も要りません。',

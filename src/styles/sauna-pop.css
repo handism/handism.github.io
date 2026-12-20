@@ -144,44 +144,6 @@
   margin-top: 32px;
 }
 
-/* Ticker band: the wrapper clips the tilted band so it never widens the page. */
-.ticker-wrap {
-  margin-top: 30px;
-  padding-block: calc(1.5vw + 6px);
-  overflow: hidden;
-}
-.ticker {
-  margin: 0 -24px;
-  padding: 14px 0;
-  border-block: var(--line);
-  background: var(--ink);
-  color: var(--cream);
-  transform: rotate(-1.6deg);
-  overflow: hidden;
-}
-.ticker-track {
-  display: flex;
-  width: max-content;
-  /* 32s per round of items, so the speed stays the same however many rounds a set has. */
-  animation: ticker calc(32s * var(--ticker-repeat, 1)) linear infinite;
-}
-.ticker-set {
-  display: flex;
-}
-.ticker-set > span {
-  display: inline-flex;
-  align-items: center;
-  gap: 28px;
-  padding-right: 28px;
-  font-size: 22px;
-  font-weight: 800;
-  white-space: nowrap;
-}
-.ticker-set .icon {
-  color: var(--hot);
-  font-size: 1.2em;
-}
-
 /* Section headings */
 .section-heading {
   display: flex;
@@ -196,21 +158,6 @@
   align-items: center;
   gap: 16px;
   font-size: clamp(32px, 4vw, 52px);
-}
-.count-sticker {
-  display: inline-grid;
-  place-items: center;
-  width: 2.3em;
-  height: 2.3em;
-  border: var(--line);
-  border-radius: 50%;
-  background: var(--yellow);
-  box-shadow: var(--shadow-sm);
-  font-size: max(12px, 0.36em);
-  font-variant-numeric: tabular-nums;
-  letter-spacing: 0;
-  line-height: 1;
-  transform: rotate(10deg);
 }
 .section-heading > p {
   max-width: 340px;
@@ -283,17 +230,20 @@
     translate 0.2s,
     box-shadow 0.2s;
 }
-.project:nth-child(5n + 2) {
+.project[data-tone='hot'] {
+  --tone: var(--hot);
+}
+.project[data-tone='water'] {
   --tone: var(--water);
 }
-.project:nth-child(5n + 3) {
-  --tone: var(--mint);
+.project[data-tone='pink'] {
+  --tone: var(--pink);
 }
-.project:nth-child(5n + 4) {
+.project[data-tone='yellow'] {
   --tone: var(--yellow);
 }
-.project:nth-child(5n) {
-  --tone: var(--pink);
+.project[data-tone='mint'] {
+  --tone: var(--mint);
 }
 .project:hover {
   translate: -3px -3px;
@@ -375,19 +325,8 @@
 .project h3:hover {
   color: var(--hot-deep);
 }
-.project-category,
-.project-badge {
-  padding: 3px 12px;
-  border: 2px solid var(--ink);
-  border-radius: 999px;
-  font-size: 11px;
-  white-space: nowrap;
-}
 .project-category {
   background: var(--tone);
-}
-.project-badge {
-  background: var(--paper);
 }
 .project-ja {
   margin-top: 12px;
@@ -682,17 +621,6 @@
   }
   .hero-description {
     font-size: 14px;
-  }
-  .ticker-wrap {
-    margin-top: 24px;
-  }
-  .ticker {
-    padding: 10px 0;
-  }
-  .ticker-set > span {
-    gap: 20px;
-    padding-right: 20px;
-    font-size: 17px;
   }
   .section-wrap {
     padding: 72px 20px;

@@ -8,7 +8,11 @@ interface Props {
 const { project } = Astro.props;
 ---
 
-<article class="project reveal" data-category={project.filter}>
+<article
+  class="project reveal"
+  data-category={project.filter}
+  data-tone={project.tone}
+>
   <button
     class="project-visual"
     type="button"
@@ -26,11 +30,6 @@ const { project } = Astro.props;
       <!-- Mouse shortcut only; the visual button above is the keyboard entry point. -->
       <h3 data-project={project.id}>{project.title}</h3>
       <span class="project-category mono">{project.category}</span>
-      {project.action && (
-        <span class="project-badge mono">
-          {project.action.kind === 'demo' ? 'デモあり' : '配布中'}
-        </span>
-      )}
     </div>
     <p class="project-ja">{project.ja}</p>
     <p class="project-description">{project.description}</p>

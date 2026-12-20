@@ -39,11 +39,6 @@ html:has(.motion-paused) {
     transform: scale(0.92);
   }
 }
-@keyframes ticker {
-  to {
-    transform: translateX(-50%);
-  }
-}
 @keyframes bob {
   50% {
     transform: translateY(-10px) rotate(var(--tilt, 0deg));

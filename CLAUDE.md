@@ -73,7 +73,7 @@ npm run format:check
 
 ## 既知の課題
 
-- `npm audit`（2026-12-10、Astro 7.4.7 / Vite 8.4.2 に更新後）で moderate 4件。修正版なし。high（vite・undici・zod など）は Dependabot のセキュリティ更新（PR #3）で解消済み
+- `npm audit`（2026-12-22、Astro 7.5.1 / Vite 8.4.3）で moderate 4件。修正版なし。high（vite・undici・zod など）は Dependabot のセキュリティ更新（PR #3）で解消済み。`semver` の ReDoS（2026-12-22 に `npm update semver` で 7.8.6 へ更新済み）も解消済み
   - 内容は `css-what` の3件（セレクターの区切り文字をそのまま通す／深い入れ子でスタックあふれ）。`astro` → `svgo` → `css-select` → `css-what` の経路で、依存元の4パッケージが件数に数えられている
   - `svgo` は Astro が SVG ファイルを import したときの最適化で使う。このサイトは SVG を `Icon.astro` に直接書いていて import していない。また、扱うのは自分で書いた CSS だけで外部からの入力はないため、実害はない
   - 公開サイトは静的ファイルのみで、これらの依存は閲覧者に届かない

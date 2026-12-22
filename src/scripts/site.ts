@@ -73,7 +73,14 @@ const dialogFor = (id: string | undefined) => {
   const dialog = id && document.getElementById(`detail-${id}`);
   return dialog instanceof HTMLDialogElement ? dialog : null;
 };
-const hashId = () => decodeURIComponent(location.hash.slice(1));
+const hashId = () => {
+  try {
+    return decodeURIComponent(location.hash.slice(1));
+  } catch {
+    // A malformed hash (e.g. /#%) must not break dialog handling.
+    return '';
+  }
+};
 // Each open project gets its own URL hash (e.g. #sauna-simulator) for sharing.
 // Opening from the page adds a history entry, so the browser's back button
 // closes the dialog; closing it in the page steps back over that entry.

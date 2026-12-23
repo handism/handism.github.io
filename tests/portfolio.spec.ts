@@ -122,10 +122,15 @@ test('filters, details and keyboard focus', async ({ page }) => {
   await expect(open).toBeFocused();
   await page.getByRole('button', { name: /^すべて/ }).click();
   await expect(page.locator('.project:visible')).toHaveCount(5);
-  await page.getByRole('button', { name: '動きを停止', exact: true }).click();
+  // The label stays fixed; only the pressed state changes.
+  const motion = page.getByRole('button', { name: '動きを停止', exact: true });
+  await expect(motion).toHaveAttribute('aria-pressed', 'false');
+  await motion.click();
   await expect(page.locator('body')).toHaveClass(/motion-paused/);
-  await page.getByRole('button', { name: '動きを再開' }).click();
+  await expect(motion).toHaveAttribute('aria-pressed', 'true');
+  await motion.click();
   await expect(page.locator('body')).not.toHaveClass(/motion-paused/);
+  await expect(motion).toHaveAttribute('aria-pressed', 'false');
   expect(errors).toEqual([]);
 });
 

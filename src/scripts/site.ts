@@ -7,16 +7,13 @@ let manualPause = false;
 const syncMotion = () => {
   const paused = manualPause || motionQuery.matches;
   document.body.classList.toggle('motion-paused', paused);
-  motionToggle?.setAttribute('aria-pressed', String(paused));
-  motionToggle?.setAttribute(
-    'aria-label',
-    paused
-      ? motionQuery.matches
-        ? '端末設定により動きを停止中'
-        : '動きを再開'
-      : '動きを停止',
-  );
-  if (motionToggle) motionToggle.disabled = motionQuery.matches;
+  if (!motionToggle) return;
+  // The label stays the same; aria-pressed alone tells whether motion is off.
+  motionToggle.setAttribute('aria-pressed', String(paused));
+  motionToggle.disabled = motionQuery.matches;
+  motionToggle.title = motionQuery.matches
+    ? '端末の設定により停止中'
+    : 'アニメーションの停止・再開';
 };
 motionToggle?.addEventListener('click', () => {
   manualPause = !manualPause;

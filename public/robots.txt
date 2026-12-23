@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://handism.github.io/sitemap-index.xml

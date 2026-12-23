@@ -8,6 +8,7 @@ handism の Astro 製ポートフォリオ（https://handism.github.io/）。外
 - デザインテーマは「サウナポップ」（2026-12-10 に全面刷新）。クリーム地にこげ茶の太い輪郭線とずらした影、ピル型ボタン・ステッカー風の部品を使う。配色はサウナ室の木・ストーブの熱（オレンジ）・水風呂（ブルー）・外気浴（ミント）で、ヒーロー（サウナ室）→ 作品 → 自己紹介（水風呂）→ フッター（外気浴）の流れに対応させている
 - 色・線・影は `base.css` の `:root` の変数（`--hot` `--water` `--line` `--shadow` など）で管理する。作品カードの色は `projects.ts` の `tone` で作品ごとに指定する
 - canonical と OGP（`public/og.png`）、人物の構造化データ（JSON-LD の `Person`。`index.astro` から `Base.astro` の `head` スロットに入れる）を設定
+- sitemap は `@astrojs/sitemap` で生成し、noindex の 404 は除外する。`public/robots.txt` が `sitemap-index.xml` を指す
 - フッターは `<main>` の外に置く（`<main>` の中だとスクリーンリーダーがフッターのランドマークとして扱わない）
 - アイコンは `public/favicon.svg`（オレンジのステッカーに湯気の立つ小文字の「h」。輪郭線とずらした影はサイトの部品と同じ）と、iOS のホーム画面用の `public/apple-touch-icon.png`（180×180。iOS が角を丸めるので、外枠なしで背景を端まで塗る）
 - フッターの著作権表示の年はビルド時の年が入る
@@ -73,8 +74,8 @@ npm run format:check
 
 ## 既知の課題
 
-- `npm audit`（2026-12-22、Astro 7.5.1 / Vite 8.4.3）で moderate 4件。修正版なし。high（vite・undici・zod など）は Dependabot のセキュリティ更新（PR #3）で解消済み。`semver` の ReDoS（2026-12-22 に `npm update semver` で 7.8.6 へ更新済み）も解消済み
-  - 内容は `css-what` の3件（セレクターの区切り文字をそのまま通す／深い入れ子でスタックあふれ）。`astro` → `svgo` → `css-select` → `css-what` の経路で、依存元の4パッケージが件数に数えられている
+- `npm audit`（2026-12-23、Astro 7.5.1 / Vite 8.4.3）で 5件（moderate 3件・high 2件）。修正版なし。high（vite・undici・zod など）は Dependabot のセキュリティ更新（PR #3）で解消済み。`semver` の ReDoS（2026-12-22 に `npm update semver` で 7.8.6 へ更新済み）も解消済み
+  - 内容は `css-what` の3件（セレクターの区切り文字をそのまま通す／深い入れ子でスタックあふれ）と `domutils` の2件（深い入れ子でスタックあふれ／計算量の爆発）。どちらも `astro` → `svgo` → `css-select` の経路で、依存元の4パッケージが件数に数えられている
   - `svgo` は Astro が SVG ファイルを import したときの最適化で使う。このサイトは SVG を `Icon.astro` に直接書いていて import していない。また、扱うのは自分で書いた CSS だけで外部からの入力はないため、実害はない
   - 公開サイトは静的ファイルのみで、これらの依存は閲覧者に届かない
   - vite の dev サーバーには外部から接続されると問題になる脆弱性が続いて見つかっているので、`dev` / `preview` の `--host 127.0.0.1` は外さない（LAN 公開しない）

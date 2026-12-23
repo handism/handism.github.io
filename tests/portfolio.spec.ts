@@ -193,6 +193,36 @@ test('a malformed URL hash does not break the page', async ({ page }) => {
   expect(errors).toEqual([]);
 });
 
+test('the "more" shortcut is a mouse-only span, not a focusable control', async ({
+  page,
+}) => {
+  await page.goto('/');
+  const more = page.locator('.project-more').first();
+  await expect(more).toHaveJSProperty('tagName', 'SPAN');
+  await expect(more).toHaveAttribute('aria-hidden', 'true');
+  await more.click();
+  await expect(page.getByRole('dialog')).toContainText('Sauna Simulator');
+});
+
+test('the sitemap lists the top page only and robots points to it', async ({
+  request,
+}) => {
+  const robots = await request.get('/robots.txt');
+  expect(robots.status()).toBe(200);
+  expect(await robots.text()).toContain(
+    'Sitemap: https://handism.github.io/sitemap-index.xml',
+  );
+  const index = await request.get('/sitemap-index.xml');
+  expect(index.status()).toBe(200);
+  const sitemapUrl = (await index.text()).match(/<loc>([^<]+)<\/loc>/)?.[1];
+  expect(sitemapUrl).toBeTruthy();
+  const sitemap = await request.get(new URL(sitemapUrl!).pathname);
+  expect(sitemap.status()).toBe(200);
+  const body = await sitemap.text();
+  expect(body).toContain('<loc>https://handism.github.io/</loc>');
+  expect(body).not.toContain('/404/');
+});
+
 test('the 404 page leads back to the top page', async ({ page }) => {
   await page.goto('/no-such-page/');
   await expect(

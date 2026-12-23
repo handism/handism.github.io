@@ -6,6 +6,8 @@ import saunaIttaShot from '../assets/projects/sauna-itta.png';
 
 interface ProjectData {
   id: string;
+  /** GitHub repository name; may differ from `id` if the repo is renamed. */
+  repo: string;
   action: {
     label: string;
     href: string;
@@ -27,6 +29,7 @@ interface ProjectData {
 const projectData = [
   {
     id: 'sauna-simulator',
+    repo: 'sauna-simulator',
     action: {
       label: 'ブラウザで試す',
       href: 'https://handism.github.io/sauna-simulator/',
@@ -46,6 +49,7 @@ const projectData = [
   },
   {
     id: 'sauna-itta',
+    repo: 'sauna-itta',
     action: {
       label: 'デモを試す',
       href: 'https://handism.github.io/sauna-itta/',
@@ -65,6 +69,7 @@ const projectData = [
   },
   {
     id: 'mini-brain',
+    repo: 'mini-brain',
     action: {
       label: '最新版を入手（APK）',
       href: 'https://github.com/handism/mini-brain/releases/latest',
@@ -83,6 +88,7 @@ const projectData = [
   },
   {
     id: 'memo-explorer',
+    repo: 'memo-explorer',
     action: {
       label: '最新版を入手（VSIX）',
       href: 'https://github.com/handism/memo-explorer/releases/latest',
@@ -101,6 +107,7 @@ const projectData = [
   },
   {
     id: 'apple-fm-chatui',
+    repo: 'apple-fm-chatui',
     action: {
       label: '最新版を入手（VSIX）',
       href: 'https://github.com/handism/apple-fm-chatui/releases/latest',

@@ -39,15 +39,10 @@ const { project } = Astro.props;
       ))}
     </div>
     <div class="project-links">
-      <button
-        class="project-more"
-        type="button"
-        data-project={project.id}
-        tabindex="-1"
-        aria-hidden="true"
-      >
+      {/* Mouse shortcut only; the visual button above is the keyboard entry point. */}
+      <span class="project-more" data-project={project.id} aria-hidden="true">
         詳しく見る <Icon name="plus" />
-      </button>
+      </span>
       {project.action && (
         <a
           class="project-action"

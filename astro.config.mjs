@@ -1,5 +1,24 @@
+import { readdirSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import sitemap from '@astrojs/sitemap';
 import { defineConfig, fontProviders } from 'astro/config';
+
+// Every character that appears in the source files, plus printable ASCII. All
+// page text is written in src, so the fonts only need these characters.
+const usedGlyphs = () => {
+  const src = fileURLToPath(new URL('./src', import.meta.url));
+  const ascii = String.fromCharCode(
+    ...Array.from({ length: 95 }, (_, i) => i + 32),
+  );
+  const text = readdirSync(src, { recursive: true })
+    .filter((file) => /\.(astro|ts|css)$/.test(file))
+    .map((file) => readFileSync(join(src, file), 'utf8'))
+    .join('');
+  return [...new Set(ascii + text)]
+    .filter((char) => !/\p{C}/u.test(char))
+    .sort();
+};
 
 export default defineConfig({
   site: 'https://handism.github.io',
@@ -20,6 +39,7 @@ export default defineConfig({
       styles: ['normal'],
       subsets: ['japanese', 'latin'],
       fallbacks: ['sans-serif'],
+      options: { experimental: { glyphs: usedGlyphs() } },
     },
   ],
 });

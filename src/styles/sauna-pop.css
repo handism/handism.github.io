@@ -390,6 +390,8 @@
 }
 .all-projects {
   display: flex;
+  align-items: center;
+  gap: 6px;
   width: fit-content;
   margin: 64px auto 0;
   padding: 12px 24px;

@@ -38,7 +38,9 @@ handism の Astro 製ポートフォリオ（https://handism.github.io/）。外
 - 本人の情報：企業所属の SRE。名乗りは handism、顔写真は載せない。自分が使うものだけを必要になったら作り、サーバー費用や攻撃対策を避けてローカルで動くものを好む。サウナ好き
 - ヒーローのイラストはサウナストーブ（`Art.astro` の `stove`）。12分計の針・蒸気・ステッカーが動く
 - 作品ビジュアルは、公開デモがある作品（Sauna Simulator・Sauna Itta）は実際の画面のスクリーンショット（`src/assets/projects/<id>.png`、`projects.ts` の `screenshot`）、それ以外はCSSのコンセプトイラスト。画像生成・他者の画像は使わない。イラストの作品名は Work 見出し横の注記に自動で列挙される
-- フォントは LINE Seed JP。Astro のフォント機能（`astro.config.mjs` の `fonts`）でビルド時に Google Fonts から取得し、このサイトから配信する（閲覧時に外部へ通信しない）。CSS では `var(--font-line-seed)` で使い、`Base.astro` の `<Font>` が `@font-face` を出力する。Google と同じく文字範囲ごとに分割したファイル（`unicode-range`）なので、ページで使う文字の分だけ読み込まれる。`@font-face` の定義がページ内に入るため HTML は大きい（gzip 後で約100KB）
+- フォントは LINE Seed JP。Astro のフォント機能（`astro.config.mjs` の `fonts`）でビルド時に Google Fonts から取得し、このサイトから配信する（閲覧時に外部へ通信しない）。CSS では `var(--font-line-seed)` で使い、`Base.astro` の `<Font>` が `@font-face` を出力する。フォントは `src` 内の `.astro`・`.ts`・`.css` に出てくる文字と ASCII だけに絞っている（`astro.config.mjs` の `usedGlyphs`。3ファイル・計約315KB。2026-12-24 までは全文字を363ファイルに分割して配信し、トップページで約880KB読み込んでいた）。文字はビルド時に自動で集めるので、文章を変えても手作業は不要
+  - `src` の外や実行時に外部から取得した文字を表示すると、その文字だけ別のフォントになる。表示する文章は `src` に書く
+  - `npm run dev` の起動中に新しい文字を書き足したときは、再起動するとフォントに入る
   - ビルドはフォント取得のために一時的にローカルの HTTP サーバーを開く。ポートの待ち受けを禁じたサンドボックスでは失敗する
 
 ## 開発コマンド
@@ -57,7 +59,7 @@ npm run format:check
 
 - `npm run test:browser`：Playwright が 4322 ポートで本番ビルドのプレビューを起動してテストする。ビルドはしないので、変更後は先に `npm run build` を実行する。ローカルではインストール済み Google Chrome、CI（`CI` 環境変数あり）では同梱 Chromium を使う
 - 公開サイトに対して実行：`PLAYWRIGHT_BASE_URL=https://handism.github.io npm run test:browser`
-- テスト範囲：トップページのフィルター・ダイアログ（URLハッシュでの開閉と「戻る」「進む」での開閉を含む）・キーボード・モーション設定（停止/再開とモーション低減設定への追従）・スマホ幅（320〜430px）での横はみ出し、フッターの「ページ上部へ」でヘッダーまで戻ること、削除した旧デザイン案のURLが404になること、フォントを含め外部へのリクエストがないこととフッターのランドマーク。実機スマートフォンや Safari は対象外
+- テスト範囲：トップページのフィルター・ダイアログ（URLハッシュでの開閉と「戻る」「進む」での開閉を含む）・キーボード・モーション設定（停止/再開とモーション低減設定への追従）・スマホ幅（320〜430px）での横はみ出し、フッターの「ページ上部へ」でヘッダーまで戻ること、削除した旧デザイン案のURLが404になること、トップページ（ダイアログ内を含む）と404ページの全文字がサイトのフォントで表示されること（作品イラスト内は対象外）、フォントを含め外部へのリクエストがないこととフッターのランドマーク。実機スマートフォンや Safari は対象外
 - `npm run capture`：4321 ポートの dev/preview サーバー（`BASE_URL` で変更可）からトップページのPC・スマホの画像を撮影し、OSの一時ディレクトリの `handism-portfolio-previews/` に保存（`CAPTURE_DIR` で変更可）
 - `npm run project-shots`：公開デモ（handism.github.io 上の各リポジトリ）を 1440×1000 で撮影して `src/assets/projects/` を更新。デモの見た目が変わったら実行する。ビルド時に WebP へ変換される
 - `npm run og-image`：トップページを 1200×630 で撮影して `public/og.png` を更新
@@ -66,7 +68,7 @@ npm run format:check
 
 ## デプロイ
 
-`.github/workflows/deploy.yml`：`main` への push で Node.js 24 を使い、依存インストール → 整形チェック → 型チェック → ビルド → Playwright テストを実行し（ビルド時に Google から取得するフォント363ファイルは1件の取得失敗でビルドが落ちるので、ビルドを最大3回再試行し、`node_modules/.astro/fonts` を actions/cache で次回以降に再利用する）、成功した成果物を GitHub Pages へデプロイ。PRでは検証のみ。Actions画面から手動再デプロイ可。Settings → Pages → Source は GitHub Actions。
+`.github/workflows/deploy.yml`：`main` への push で Node.js 24 を使い、依存インストール → 整形チェック → 型チェック → ビルド → Playwright テストを実行し（ビルド時に Google から取得するフォントは1件の取得失敗でビルドが落ちるので、ビルドを最大3回再試行する。取得したフォントは `node_modules/.astro/fonts` を actions/cache に保存し、`src` と設定が同じなら再利用する）、成功した成果物を GitHub Pages へデプロイ。PRでは検証のみ。Actions画面から手動再デプロイ可。Settings → Pages → Source は GitHub Actions。
 
 ## 依存の更新
 

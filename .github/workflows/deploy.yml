@@ -25,14 +25,13 @@ jobs:
       - run: npm ci
       - run: npm run format:check
       - run: npm run check
-      # Astro downloads 363 font files from Google at build time, and one
-      # failed download fails the build. Each file is cached as it arrives, so
-      # a retry fetches only the rest; the cache is reused by later runs.
+      # Astro downloads the fonts from Google at build time, and one failed
+      # download fails the build, so the build is retried. The files hold only
+      # the characters used in src, so the cache is keyed by src as well.
       - uses: actions/cache@v6
         with:
           path: node_modules/.astro/fonts
-          key: astro-fonts-${{ hashFiles('astro.config.mjs', 'package-lock.json') }}
-          restore-keys: astro-fonts-
+          key: astro-fonts-${{ hashFiles('astro.config.mjs', 'package-lock.json', 'src/**') }}
       - name: Build (retried for font downloads)
         run: |
           for attempt in 1 2 3; do

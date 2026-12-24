@@ -51,6 +51,44 @@ test('fonts come from this site and the footer is a landmark', async ({
   await expect(page.getByRole('contentinfo')).toContainText('handism');
 });
 
+test('every character is drawn with the site font', async ({ page }) => {
+  // The fonts hold only the characters used in src; a missing one would
+  // silently fall back to a system font.
+  const cdp = await page.context().newCDPSession(page);
+  await cdp.send('DOM.enable');
+  await cdp.send('CSS.enable');
+  for (const path of ['/', '/no-such-page/']) {
+    await page.goto(path);
+    // Lay out the closed dialogs too, and leave out the drawn app screens,
+    // which use a monospace font on purpose.
+    await page.evaluate(() => {
+      document
+        .querySelectorAll('dialog')
+        .forEach((dialog) => dialog.setAttribute('open', ''));
+      document
+        .querySelectorAll('.art:not(.art-hero)')
+        .forEach((art) => art.remove());
+    });
+    await page.evaluate(() => document.fonts.ready);
+    const { root } = await cdp.send('DOM.getDocument');
+    const { nodeIds } = await cdp.send('DOM.querySelectorAll', {
+      nodeId: root.nodeId,
+      selector: 'body *',
+    });
+    const fonts = new Set<string>();
+    for (const nodeId of nodeIds) {
+      const used = await cdp.send('CSS.getPlatformFontsForNode', { nodeId });
+      used.fonts.forEach((font) => fonts.add(font.familyName));
+    }
+    // Chrome names the heaviest weight "LINE Seed JP ExtraBold".
+    expect(fonts.size, path).toBeGreaterThan(0);
+    expect(
+      [...fonts].filter((name) => !name.startsWith('LINE Seed JP')),
+      path,
+    ).toEqual([]);
+  }
+});
+
 test('project dialogs open from and clear the URL hash', async ({ page }) => {
   await page.goto('/#memo-explorer');
   await expect(page.getByRole('dialog')).toContainText('Memo Explorer');

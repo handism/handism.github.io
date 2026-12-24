@@ -20,7 +20,8 @@ Astro / TypeScript / Playwright。Node.js 22.12 以上が必要です（`package
 npm ci
 npm run dev            # http://127.0.0.1:4321/
 npm run check          # 型チェック
-npm run test:browser   # ブラウザテスト
+npx playwright install webkit   # 初回のみ。Safari 系のテスト用
+npm run test:browser   # ブラウザテスト（Chrome と WebKit）
 ```
 
 `main` への push で GitHub Actions がチェックとテストを実行し、GitHub Pages へデプロイします。

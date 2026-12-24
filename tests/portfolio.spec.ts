@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import process from 'node:process';
 
 test('homepage loads with the motion toggle', async ({ page }) => {
   const errors: string[] = [];
@@ -51,7 +52,14 @@ test('fonts come from this site and the footer is a landmark', async ({
   await expect(page.getByRole('contentinfo')).toContainText('handism');
 });
 
-test('every character is drawn with the site font', async ({ page }) => {
+test('every character is drawn with the site font', async ({
+  page,
+  browserName,
+}) => {
+  test.skip(
+    browserName !== 'chromium',
+    'Only Chromium can report which font drew each character',
+  );
   // The fonts hold only the characters used in src; a missing one would
   // silently fall back to a system font.
   const cdp = await page.context().newCDPSession(page);
@@ -206,6 +214,7 @@ test('narrow viewport and reduced motion', async ({ page }) => {
 
 test('the footer link returns to the very top with the header', async ({
   page,
+  browserName,
 }) => {
   await page.goto('/');
   const footerLink = page.getByRole('link', { name: 'ページ上部へ' });
@@ -214,7 +223,9 @@ test('the footer link returns to the very top with the header', async ({
   await expect.poll(() => page.evaluate(() => scrollY)).toBe(0);
   await expect(page.locator('.site-header')).toBeInViewport();
   // The next Tab starts from the header, so the wordmark comes first.
-  await page.keyboard.press('Tab');
+  // On macOS, Safari moves to links with Option+Tab unless set otherwise.
+  const safariOnMac = browserName === 'webkit' && process.platform === 'darwin';
+  await page.keyboard.press(safariOnMac ? 'Alt+Tab' : 'Tab');
   await expect(page.locator('.wordmark')).toBeFocused();
 });
 

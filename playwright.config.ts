@@ -6,10 +6,19 @@ export default defineConfig({
   fullyParallel: true,
   use: {
     baseURL: process.env.PLAYWRIGHT_BASE_URL || 'http://127.0.0.1:4322',
-    browserName: 'chromium',
-    // Use the installed Google Chrome locally; CI installs Playwright's bundled Chromium.
-    channel: process.env.CI ? undefined : 'chrome',
   },
+  projects: [
+    {
+      name: 'chromium',
+      use: {
+        browserName: 'chromium',
+        // Use the installed Google Chrome locally; CI installs Playwright's bundled Chromium.
+        channel: process.env.CI ? undefined : 'chrome',
+      },
+    },
+    // Safari's engine. Needs `npx playwright install webkit` once locally.
+    { name: 'webkit', use: { browserName: 'webkit' } },
+  ],
   webServer: process.env.PLAYWRIGHT_BASE_URL
     ? undefined
     : {

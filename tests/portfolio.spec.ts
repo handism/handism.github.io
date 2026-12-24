@@ -13,7 +13,7 @@ test('homepage loads with the motion toggle', async ({ page }) => {
   await expect(page.locator('.motion-toggle .icon-pause')).toBeHidden();
   await expect(
     page.getByRole('button', { name: 'Web', exact: true }),
-  ).toContainText('02');
+  ).toContainText('03');
   await page.getByRole('button', { name: '開発ツール', exact: true }).click();
   await expect(page.locator('.project:visible')).toHaveCount(1);
   await page.getByRole('button', { name: 'Memo Explorerの詳細を見る' }).click();
@@ -167,7 +167,7 @@ test('filters, details and keyboard focus', async ({ page }) => {
   await expect(page.getByRole('dialog')).toHaveCount(0);
   await expect(open).toBeFocused();
   await page.getByRole('button', { name: /^すべて/ }).click();
-  await expect(page.locator('.project:visible')).toHaveCount(5);
+  await expect(page.locator('.project:visible')).toHaveCount(6);
   // The label stays fixed; only the pressed state changes.
   const motion = page.getByRole('button', { name: '動きを停止', exact: true });
   await expect(motion).toHaveAttribute('aria-pressed', 'false');

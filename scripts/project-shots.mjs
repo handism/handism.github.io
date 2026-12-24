@@ -11,6 +11,7 @@ const demos = [
     url: 'https://handism.github.io/sauna-simulator/',
   },
   { id: 'sauna-itta', url: 'https://handism.github.io/sauna-itta/' },
+  { id: 'ouchi-sauna', url: 'https://handism.github.io/ouchi-sauna/' },
 ];
 
 await mkdir(outDir, { recursive: true });

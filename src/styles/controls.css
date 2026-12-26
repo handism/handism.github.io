@@ -11,7 +11,14 @@
   border-radius: 50%;
   background: var(--yellow);
   color: var(--ink);
-  box-shadow: var(--shadow-sm);
+  box-shadow: var(--shadow-sticker);
+}
+/* These two sit on top of images and any section color. */
+.motion-toggle:focus-visible,
+.dialog-close:focus-visible {
+  outline-color: var(--ink);
+  outline-offset: 3px;
+  box-shadow: var(--shadow-focus);
 }
 .motion-toggle:hover:not(:disabled) {
   background: var(--hot);
@@ -66,7 +73,7 @@
   border: var(--line);
   border-radius: 50%;
   background: var(--hot);
-  box-shadow: var(--shadow-sm);
+  box-shadow: var(--shadow-sticker);
   font-size: 20px;
 }
 .dialog-copy {

@@ -7,6 +7,8 @@ handism の Astro 製ポートフォリオ（https://handism.github.io/）。外
 - `/` のみの1ページ構成（`src/pages/index.astro`）と、サウナポップの見た目の 404 ページ（`src/pages/404.astro`、`noindex`）。旧デザイン案（The Edit・Midnight Lab・Elsewhere）と比較ページは削除済み
 - デザインテーマは「サウナポップ」（2026-12-10 に全面刷新）。クリーム地にこげ茶の太い輪郭線とずらした影、ピル型ボタン・ステッカー風の部品を使う。配色はサウナ室の木・ストーブの熱（オレンジ）・水風呂（ブルー）・外気浴（ミント）で、ヒーロー（サウナ室）→ 作品 → 自己紹介（水風呂）→ フッター（外気浴）の流れに対応させている
 - 色・線・影は `base.css` の `:root` の変数（`--hot` `--water` `--line` `--shadow` など）で管理する。作品カードの色は `projects.ts` の `tone` で作品ごとに指定する
+- 画像の上に載る丸いボタン（カードの＋・ダイアログの×・モーション停止）は `--shadow-sticker` で白い縁を付ける。こげ茶の線と影だけだと暗いスクリーンショットに溶けて見えない
+- フォーカス枠は、クリームと白の上では青（`--water-deep`）、木目とミントの上ではこげ茶、画像の上ではこげ茶を白で挟んだ二重の枠にする。青は木目の上で 2.0:1、ミントの上で 2.6:1 しかない
 - canonical と OGP（`public/og.png`）、人物の構造化データ（JSON-LD の `Person`。`index.astro` から `Base.astro` の `head` スロットに入れる）を設定
 - sitemap は `@astrojs/sitemap` で生成し、noindex の 404 は除外する。`public/robots.txt` が `sitemap-index.xml` を指す
 - フッターは `<main>` の外に置く（`<main>` の中だとスクリーンリーダーがフッターのランドマークとして扱わない）

@@ -268,8 +268,22 @@
 .project-visual:focus-visible .art {
   transform: scale(1.04);
 }
+/* An ink ring between two paper rings shows on both dark and light images. It is
+   drawn on top of the image because the card clips anything outside it. */
 .project-visual:focus-visible {
-  outline-offset: -8px;
+  outline: none;
+}
+.project-visual:focus-visible::after {
+  content: '';
+  position: absolute;
+  inset: 6px;
+  z-index: 3;
+  border: var(--line);
+  border-radius: 18px;
+  box-shadow:
+    0 0 0 3px var(--paper),
+    inset 0 0 0 3px var(--paper);
+  pointer-events: none;
 }
 .visual-index {
   position: absolute;
@@ -295,7 +309,7 @@
   border: var(--line);
   border-radius: 50%;
   background: var(--tone);
-  box-shadow: var(--shadow-sm);
+  box-shadow: var(--shadow-sticker);
   font-size: 22px;
   transition: transform 0.3s;
 }

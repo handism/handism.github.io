@@ -255,7 +255,7 @@ test('the "more" shortcut is a mouse-only span, not a focusable control', async 
   await expect(more).toHaveJSProperty('tagName', 'SPAN');
   await expect(more).toHaveAttribute('aria-hidden', 'true');
   await more.click();
-  await expect(page.getByRole('dialog')).toContainText('Sauna Simulator');
+  await expect(page.getByRole('dialog')).toContainText('Ouchi Sauna');
 });
 
 test('the sitemap lists the top page only and robots points to it', async ({

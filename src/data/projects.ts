@@ -29,24 +29,31 @@ interface ProjectData {
 
 const projectData = [
   {
-    id: 'sauna-simulator',
-    repo: 'sauna-simulator',
+    id: 'ouchi-sauna',
+    repo: 'ouchi-sauna',
     action: {
       label: 'ブラウザで試す',
-      href: 'https://handism.github.io/sauna-simulator/',
+      href: 'https://handism.github.io/ouchi-sauna/',
     },
-    title: 'Sauna Simulator',
-    ja: '家でサウナに行った気分を味わうWebアプリ',
+    title: 'Ouchi Sauna',
+    ja: '写真のような3DCGのサウナを、自宅で楽しめるWebアプリ',
     category: 'Webアプリ',
     filter: 'Web',
     tone: 'hot',
     art: 'sauna',
-    screenshot: saunaSimulatorShot,
+    screenshot: ouchiSaunaShot,
     description:
-      '近所にサウナがないので、家でも手軽に「行った感」を味わいたくて作りました。サウナから水風呂、外気浴までの流れを、環境音とアニメーションで再現します。',
+      '「サウナに行きたい、でも寒くて外に出たくない」から生まれた「おうちサウナ」。サウナ室・水風呂・外気浴を360度見渡しながら、ロウリュや薪の音を楽しめます。景色は夕暮れの海と冬の森の2種類です。',
     detail:
-      'ステージごとの環境音はWeb Audio APIでクロスフェードさせ、呼吸ガイドも付けています。Blenderで作った3Dモデルを組み込んだところ、読み込みが遅くMacBook Airも悲鳴をあげるようになりました。いまは軽い2Dを標準にして、3Dは設定から切り替えられる試験版として調整を続けています。',
-    stack: ['React', 'TypeScript', 'Vite', 'Web Audio API', 'Three.js'],
+      '寒い日に、家から出ずにサウナに入った気分を味わいたくて作りました。最初はイラスト版でしたが、「本当に中にいる感じ」を求めて、写実的な3DCGで作り直しました。きれいさと軽さを両立するため、時間のかかる光の計算はBlenderで先に済ませ、席ごとに360度の画像として書き出しています。ブラウザでは、その画像に湯気・炎・波・雪などの動きをWebGL2で重ねます。外部ライブラリは使わず、音もすべてWeb Audio APIでその場で作っています。一番難しかったのは、静止画の植物を自然に揺らすことです。最初は画像をゆがめて動かしたため、蜃気楼のように見えてしまいました。そこで、鉢植えは葉を1枚ずつ動かした96コマの画像に、冬の森は木ごとに根元から傾く動きに作り直しました。GitHub Pagesで公開中です。開発に使ったMacのChromeでは、毎秒60コマで動作しています。制作はClaude Codeと対話しながら進めました。今後は、サウナ→水風呂→外気浴を案内するセット機能の追加を検討しています。',
+    stack: [
+      'JavaScript',
+      'WebGL2 (GLSL)',
+      'Web Audio API',
+      'Blender',
+      'Python',
+      'GitHub Pages',
+    ],
   },
   {
     id: 'sauna-itta',
@@ -126,31 +133,24 @@ const projectData = [
     stack: ['TypeScript', 'Swift', 'VS Code API', 'Foundation Models'],
   },
   {
-    id: 'ouchi-sauna',
-    repo: 'ouchi-sauna',
+    id: 'sauna-simulator',
+    repo: 'sauna-simulator',
     action: {
       label: 'ブラウザで試す',
-      href: 'https://handism.github.io/ouchi-sauna/',
+      href: 'https://handism.github.io/sauna-simulator/',
     },
-    title: 'Ouchi Sauna',
-    ja: '写真のような3DCGのサウナを、自宅で楽しめるWebアプリ',
+    title: 'Sauna Simulator',
+    ja: '家でサウナに行った気分を味わうWebアプリ',
     category: 'Webアプリ',
     filter: 'Web',
     tone: 'hot',
     art: 'sauna',
-    screenshot: ouchiSaunaShot,
+    screenshot: saunaSimulatorShot,
     description:
-      '「サウナに行きたい、でも寒くて外に出たくない」から生まれた「おうちサウナ」。サウナ室・水風呂・外気浴を360度見渡しながら、ロウリュや薪の音を楽しめます。景色は夕暮れの海と冬の森の2種類です。',
+      '近所にサウナがないので、家でも手軽に「行った感」を味わいたくて作りました。サウナから水風呂、外気浴までの流れを、環境音とアニメーションで再現します。',
     detail:
-      '寒い日に、家から出ずにサウナに入った気分を味わいたくて作りました。最初はイラスト版でしたが、「本当に中にいる感じ」を求めて、写実的な3DCGで作り直しました。きれいさと軽さを両立するため、時間のかかる光の計算はBlenderで先に済ませ、席ごとに360度の画像として書き出しています。ブラウザでは、その画像に湯気・炎・波・雪などの動きをWebGL2で重ねます。外部ライブラリは使わず、音もすべてWeb Audio APIでその場で作っています。一番難しかったのは、静止画の植物を自然に揺らすことです。最初は画像をゆがめて動かしたため、蜃気楼のように見えてしまいました。そこで、鉢植えは葉を1枚ずつ動かした96コマの画像に、冬の森は木ごとに根元から傾く動きに作り直しました。GitHub Pagesで公開中です。開発に使ったMacのChromeでは、毎秒60コマで動作しています。制作はClaude Codeと対話しながら進めました。今後は、サウナ→水風呂→外気浴を案内するセット機能の追加を検討しています。',
-    stack: [
-      'JavaScript',
-      'WebGL2 (GLSL)',
-      'Web Audio API',
-      'Blender',
-      'Python',
-      'GitHub Pages',
-    ],
+      'ステージごとの環境音はWeb Audio APIでクロスフェードさせ、呼吸ガイドも付けています。Blenderで作った3Dモデルを組み込んだところ、読み込みが遅くMacBook Airも悲鳴をあげるようになりました。いまは軽い2Dを標準にして、3Dは設定から切り替えられる試験版として調整を続けています。',
+    stack: ['React', 'TypeScript', 'Vite', 'Web Audio API', 'Three.js'],
   },
 ] as const satisfies readonly ProjectData[];
 

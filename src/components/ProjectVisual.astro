@@ -4,8 +4,14 @@ import Art from './Art.astro';
 import type { Project } from '../data/projects';
 interface Props {
   project: Project;
+  /** Dialogs are at most 720px wide, so they need fewer, smaller variants. */
+  dialog?: boolean;
 }
-const { project } = Astro.props;
+const { project, dialog = false } = Astro.props;
+const widths = dialog ? [480, 720] : [720, 1080, 1440];
+const sizes = dialog
+  ? '(max-width: 700px) calc(100vw - 32px), 720px'
+  : '(max-width: 700px) 90vw, 50vw';
 ---
 
 {project.screenshot ? (
@@ -13,8 +19,8 @@ const { project } = Astro.props;
     class="art art-shot"
     src={project.screenshot}
     alt=""
-    widths={[720, 1080, 1440]}
-    sizes="(max-width: 700px) 90vw, 50vw"
+    widths={widths}
+    sizes={sizes}
   />
 ) : (
   <Art type={project.art} />

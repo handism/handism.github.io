@@ -38,7 +38,7 @@ handism の Astro 製ポートフォリオ（https://handism.github.io/）。外
 - 本人の情報：企業所属の SRE。名乗りは handism、顔写真は載せない。自分が使うものだけを必要になったら作り、サーバー費用や攻撃対策を避けてローカルで動くものを好む。サウナ好き
 - ヒーローのイラストはサウナストーブ（`Art.astro` の `stove`）。12分計の針・蒸気・ステッカーが動く
 - 作品ビジュアルは、公開デモがある作品（Ouchi Sauna・Sauna Itta・Sauna Simulator）は実際の画面のスクリーンショット（`src/assets/projects/<id>.png`、`projects.ts` の `screenshot`）、それ以外はCSSのコンセプトイラスト。画像生成・他者の画像は使わない。イラストの作品名は Work 見出し横の注記に自動で列挙される
-- フォントは LINE Seed JP。Astro のフォント機能（`astro.config.mjs` の `fonts`）でビルド時に Google Fonts から取得し、このサイトから配信する（閲覧時に外部へ通信しない）。CSS では `var(--font-line-seed)` で使い、`Base.astro` の `<Font>` が `@font-face` を出力する。フォントは `src` 内の `.astro`・`.ts`・`.css` に出てくる文字と ASCII だけに絞っている（`astro.config.mjs` の `usedGlyphs`。3ファイル・計約315KB。2026-12-24 までは全文字を363ファイルに分割して配信し、トップページで約880KB読み込んでいた）。文字はビルド時に自動で集めるので、文章を変えても手作業は不要
+- フォントは LINE Seed JP。Astro のフォント機能（`astro.config.mjs` の `fonts`）でビルド時に Google Fonts から取得し、このサイトから配信する（閲覧時に外部へ通信しない）。CSS では `var(--font-line-seed)` で使い、`Base.astro` の `<Font>` が `@font-face` を出力する。フォントは `src` 内の `.astro`・`.ts`・`.css` に出てくる文字と ASCII だけに絞っている（`astro.config.mjs` の `usedGlyphs`。3ファイル・計約363KB。2026-12-24 までは全文字を363ファイルに分割して配信し、トップページで約880KB読み込んでいた）。文字はビルド時に自動で集めるので、文章を変えても手作業は不要
   - `src` の外や実行時に外部から取得した文字を表示すると、その文字だけ別のフォントになる。表示する文章は `src` に書く
   - `npm run dev` の起動中に新しい文字を書き足したときは、再起動するとフォントに入る
   - ビルドはフォント取得のために一時的にローカルの HTTP サーバーを開く。ポートの待ち受けを禁じたサンドボックスでは失敗する
@@ -77,8 +77,8 @@ npm run format:check
 
 ## 既知の課題
 
-- `npm audit`（2026-12-23、Astro 7.5.1 / Vite 8.4.3）で 5件（moderate 3件・high 2件）。修正版なし。high（vite・undici・zod など）は Dependabot のセキュリティ更新（PR #3）で解消済み。`semver` の ReDoS（2026-12-22 に `npm update semver` で 7.8.6 へ更新済み）も解消済み
-  - 内容は `css-what` の3件（セレクターの区切り文字をそのまま通す／深い入れ子でスタックあふれ）と `domutils` の2件（深い入れ子でスタックあふれ／計算量の爆発）。どちらも `astro` → `svgo` → `css-select` の経路で、依存元の4パッケージが件数に数えられている
+- `npm audit`（2026-12-26、Astro 7.5.1 / Vite 8.4.3）でパッケージ単位で5件（moderate 3件・high 2件）。修正版なし。high（vite・undici・zod など）は Dependabot のセキュリティ更新（PR #3）で解消済み。`semver` の ReDoS（2026-12-22 に `npm update semver` で 7.8.6 へ更新済み）も解消済み
+  - 内容は `css-what` の3件（セレクターの区切り文字をそのまま通す／深い入れ子でスタックあふれ）と `domutils` の6件（high 2件：`removeSubsets()` の計算量爆発と `getFeed()` の増殖、moderate 4件：深い入れ子でスタックあふれ／計算量の爆発）。どちらも `astro` → `svgo` → `css-select` の経路で、依存元の4パッケージが件数に数えられている
   - `svgo` は Astro が SVG ファイルを import したときの最適化で使う。このサイトは SVG を `Icon.astro` に直接書いていて import していない。また、扱うのは自分で書いた CSS だけで外部からの入力はないため、実害はない
   - 公開サイトは静的ファイルのみで、これらの依存は閲覧者に届かない
   - vite の dev サーバーには外部から接続されると問題になる脆弱性が続いて見つかっているので、`dev` / `preview` の `--host 127.0.0.1` は外さない（LAN 公開しない）

@@ -31,13 +31,13 @@ handism の Astro 製ポートフォリオ（https://handism.github.io/）。外
 ## コンテンツの方針
 
 - 作品情報は公開リポジトリのREADMEをもとに `src/data/projects.ts` で手動管理（GitHubの自動同期・活動履歴の取得は未実装）。最終確認は 2026-12-12
-- 詳細ダイアログのリンク：Sauna Simulator・Sauna Itta は公開デモ、Memo Explorer・Local FM Chat（VSIX）・Mini Brain（APK）は GitHub の最新リリースページ（`/releases/latest`）。バージョン更新時にこちらの修正は不要
+- 詳細ダイアログのリンク：Ouchi Sauna・Sauna Itta・Sauna Simulator は公開デモ、Memo Explorer・Local FM Chat（VSIX）・Mini Brain（APK）は GitHub の最新リリースページ（`/releases/latest`）。バージョン更新時にこちらの修正は不要
 - 技術紹介で習熟度や業務経験は推定しない
 - 英単語と日本語の間に半角スペースを入れない（例：「SREをしています」「VS Code拡張」）。スペースがあるとスマホで「す。」だけが次の行に送られるなど、不自然な改行になるため。英単語どうしの間（`VS Code` など）と、数字の前は対象外。整形で JSX のテキストが英単語の後ろで折り返されると、改行がスペースになるので注意
 - キャッチコピー・自己紹介・作品説明は本人へのインタビュー（2026-12-10）をもとにした文章。です・ます調で、抽象的なスローガンや「〜を、〜に。」型の体言止めは使わず、作った理由・苦労・現状を具体的に書く
 - 本人の情報：企業所属の SRE。名乗りは handism、顔写真は載せない。自分が使うものだけを必要になったら作り、サーバー費用や攻撃対策を避けてローカルで動くものを好む。サウナ好き
 - ヒーローのイラストはサウナストーブ（`Art.astro` の `stove`）。12分計の針・蒸気・ステッカーが動く
-- 作品ビジュアルは、公開デモがある作品（Sauna Simulator・Sauna Itta）は実際の画面のスクリーンショット（`src/assets/projects/<id>.png`、`projects.ts` の `screenshot`）、それ以外はCSSのコンセプトイラスト。画像生成・他者の画像は使わない。イラストの作品名は Work 見出し横の注記に自動で列挙される
+- 作品ビジュアルは、公開デモがある作品（Ouchi Sauna・Sauna Itta・Sauna Simulator）は実際の画面のスクリーンショット（`src/assets/projects/<id>.png`、`projects.ts` の `screenshot`）、それ以外はCSSのコンセプトイラスト。画像生成・他者の画像は使わない。イラストの作品名は Work 見出し横の注記に自動で列挙される
 - フォントは LINE Seed JP。Astro のフォント機能（`astro.config.mjs` の `fonts`）でビルド時に Google Fonts から取得し、このサイトから配信する（閲覧時に外部へ通信しない）。CSS では `var(--font-line-seed)` で使い、`Base.astro` の `<Font>` が `@font-face` を出力する。フォントは `src` 内の `.astro`・`.ts`・`.css` に出てくる文字と ASCII だけに絞っている（`astro.config.mjs` の `usedGlyphs`。3ファイル・計約315KB。2026-12-24 までは全文字を363ファイルに分割して配信し、トップページで約880KB読み込んでいた）。文字はビルド時に自動で集めるので、文章を変えても手作業は不要
   - `src` の外や実行時に外部から取得した文字を表示すると、その文字だけ別のフォントになる。表示する文章は `src` に書く
   - `npm run dev` の起動中に新しい文字を書き足したときは、再起動するとフォントに入る

@@ -17,6 +17,12 @@
   --line: 3px solid var(--ink);
   --shadow: 6px 6px 0 var(--ink);
   --shadow-sm: 3px 3px 0 var(--ink);
+  /* Small shadow with a paper edge around line and shadow, like a die-cut
+     sticker. Keeps round buttons visible on top of dark screenshots. */
+  --shadow-sticker:
+    var(--shadow-sm), 0 0 0 3px var(--paper), 3px 3px 0 3px var(--paper);
+  /* Paper on both sides of the focus outline, for controls over images. */
+  --shadow-focus: var(--shadow-sm), 0 0 0 9px var(--paper);
   --display: var(--font-line-seed);
   font-family: var(--font-line-seed);
 }
@@ -55,6 +61,11 @@ button:focus-visible,
 a:focus-visible {
   outline: 3px solid var(--water-deep);
   outline-offset: 4px;
+}
+/* The blue outline is too faint on the wood and mint backgrounds. */
+.hero a:focus-visible,
+.site-footer a:focus-visible {
+  outline-color: var(--ink);
 }
 h1,
 h2,

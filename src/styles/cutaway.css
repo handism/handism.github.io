@@ -212,6 +212,8 @@ nav {
   width: 440px;
 }
 h1 {
+  /* Wider than the text below it; the roof of the hut starts lower down. */
+  width: max-content;
   font-size: 46px;
   line-height: 1.4;
 }
@@ -569,7 +571,7 @@ body:has(dialog[open]) {
     width: 38%;
   }
   h1 {
-    font-size: min(46px, 4.4vw);
+    font-size: min(46px, 4vw);
   }
   .say p {
     font-size: 17px;
@@ -669,7 +671,7 @@ body:has(dialog[open]) {
     font-size: 15px;
   }
   h1 {
-    font-size: 32px;
+    font-size: min(32px, 7.4vw);
   }
   .say p {
     font-size: min(17px, 5.2vw);

@@ -7,7 +7,7 @@ interface Props {
 const { project } = Astro.props;
 ---
 
-<article class="project" data-category={project.filter}>
+<article class="project" data-categories={project.filters.join(' ')}>
   <ProjectVisual project={project} />
   <div>
     <p class="category">{project.category}</p>

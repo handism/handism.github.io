@@ -1,0 +1,42 @@
+---
+// Local FM Chat as a building: the outer wall has no opening, because nothing
+// has to leave the Mac. Black marks the model, as in the project's subtitle.
+---
+
+<svg
+  viewBox="0 0 540 390"
+  role="img"
+  aria-label="Macを3つの部屋に分けた断面図。VS Codeからヘルパーを通ってモデルへ質問が届き、同じ道で答えが戻る。外の壁に穴はない"
+>
+  <rect class="earth" x="-500" y="336" width="1540" height="54"></rect>
+  <path class="cut" d="M40 50H500V336H40Z"></path>
+  <path
+    class="in"
+    d="M54 64H200V322H54ZM208 64H334V322H208ZM342 64H486V322H342Z"
+  ></path>
+  <!-- Openings between the rooms -->
+  <path class="in" d="M199 184H209V276H199ZM333 184H343V276H333Z"></path>
+
+  <path class="part" d="M70 138H172V306H70ZM70 160H172"></path>
+  <path class="part" d="M236 138H306V306H236Z"></path>
+  <path class="key" d="M402 138H470V306H402Z"></path>
+
+  <!-- Question to the model, and the answer back -->
+  <path class="flow" d="M172 208H378"></path>
+  <path class="key" d="M400 208 376 195V221Z"></path>
+  <path class="flow-back" d="M402 252H194"></path>
+  <path class="flow-back inner" d="M403 252H192"></path>
+  <path class="back-end" d="M174 252 197 239V265Z"></path>
+
+  <g class="name">
+    <text x="64" y="104">
+      VS Code
+    </text>
+    <text x="218" y="104">
+      ヘルパー
+    </text>
+    <text x="352" y="104">
+      モデル
+    </text>
+  </g>
+</svg>

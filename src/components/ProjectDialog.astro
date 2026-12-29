@@ -1,6 +1,5 @@
 ---
 import ProjectVisual from './ProjectVisual.astro';
-import Icon from './Icon.astro';
 import { repositoryUrl } from '../data/links';
 import type { Project } from '../data/projects';
 interface Props {
@@ -14,41 +13,36 @@ const { project } = Astro.props;
   class="project-dialog"
   aria-labelledby={`title-${project.id}`}
 >
-  <div class="dialog-inner">
-    <button type="button" class="dialog-close" aria-label="詳細を閉じる">
-      <Icon name="close" />
+  <div class="dialog-head">
+    <p class="category">{project.category}</p>
+    <button
+      type="button"
+      class="text-button dialog-close"
+      aria-label="詳細を閉じる"
+    >
+      閉じる
     </button>
-    <ProjectVisual project={project} dialog />
-    <div class="dialog-copy">
-      <p class="eyebrow">{project.category}</p>
-      <h2 id={`title-${project.id}`}>{project.title}</h2>
-      <p class="dialog-ja">{project.ja}</p>
-      <p>{project.detail}</p>
-      <div class="project-stack">
-        {project.stack.map((tech) => (
-          <span>{tech}</span>
-        ))}
-      </div>
-      <div class="dialog-actions">
-        {project.action && (
-          <a
-            class="dialog-action"
-            href={project.action.href}
-            target="_blank"
-            rel="noreferrer"
-          >
-            {project.action.label} <Icon name="external" />
-          </a>
-        )}
+  </div>
+  <ProjectVisual project={project} dialog />
+  <div class="dialog-copy">
+    <h2 id={`title-${project.id}`}>{project.title}</h2>
+    <p class="project-ja">{project.ja}</p>
+    <p>{project.detail}</p>
+    <p class="stack">使った技術：{project.stack.join('、')}</p>
+    <div class="actions">
+      {project.action && (
         <a
-          class="dialog-link"
-          href={repositoryUrl(project.repo)}
+          class="button"
+          href={project.action.href}
           target="_blank"
           rel="noreferrer"
         >
-          GitHubでプロジェクトを見る <Icon name="external" />
+          {project.action.label}
         </a>
-      </div>
+      )}
+      <a href={repositoryUrl(project.repo)} target="_blank" rel="noreferrer">
+        GitHubで見る
+      </a>
     </div>
   </div>
 </dialog>

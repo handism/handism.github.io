@@ -33,9 +33,9 @@ export default defineConfig({
   fonts: [
     {
       provider: fontProviders.google(),
-      name: 'LINE Seed JP',
-      cssVariable: '--font-line-seed',
-      weights: [400, 700, 800],
+      name: 'Murecho',
+      cssVariable: '--font-murecho',
+      weights: [400, 500, 700],
       styles: ['normal'],
       subsets: ['japanese', 'latin'],
       fallbacks: ['sans-serif'],

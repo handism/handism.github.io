@@ -1,27 +1,57 @@
 ---
 import { Image } from 'astro:assets';
-import Art from './Art.astro';
-import type { Project } from '../data/projects';
+import LocalModelSection from './cutaway/LocalModelSection.astro';
+import MemoSidebar from './cutaway/MemoSidebar.astro';
+import MiniBrainSection from './cutaway/MiniBrainSection.astro';
+import type { Project, ProjectId } from '../data/projects';
 interface Props {
   project: Project;
-  /** Dialogs are at most 720px wide, so they need fewer, smaller variants. */
+  /** Dialogs are at most 720px wide and crop the picture. */
   dialog?: boolean;
 }
 const { project, dialog = false } = Astro.props;
-const widths = dialog ? [480, 720] : [720, 1080, 1440];
-const sizes = dialog
-  ? '(max-width: 700px) calc(100vw - 32px), 720px'
-  : '(max-width: 700px) 90vw, 50vw';
+// Projects without a public demo get a drawing instead of a screenshot.
+const drawings: Partial<
+  Record<ProjectId, { Drawing: typeof MemoSidebar; caption: string }>
+> = {
+  'mini-brain': {
+    Drawing: MiniBrainSection,
+    caption:
+      'スマホの中を部屋に見立てた図です。右の壁の口は、モデルをダウンロードするときだけ使います。',
+  },
+  'memo-explorer': {
+    Drawing: MemoSidebar,
+    caption: 'サイドバーにメモが並ぶ様子を、簡単に描いた図です。',
+  },
+  'apple-fm-chatui': {
+    Drawing: LocalModelSection,
+    caption:
+      'Macの中を部屋に見立てた図です。外の壁に穴がないのは、外部への通信が要らないためです。',
+  },
+};
+const drawing = drawings[project.id];
+if (!project.screenshot && !drawing) {
+  throw new Error(`${project.id} needs a screenshot or a drawing`);
+}
 ---
 
-{project.screenshot ? (
-  <Image
-    class="art art-shot"
-    src={project.screenshot}
-    alt=""
-    widths={widths}
-    sizes={sizes}
-  />
-) : (
-  <Art type={project.art} />
-)}
+<figure>
+  {/* Mouse shortcut only; the button beside it is the keyboard entry point. */}
+  <div class="picture" data-project={dialog ? undefined : project.id}>
+    {project.screenshot ? (
+      <Image
+        src={project.screenshot}
+        alt={`${project.title}の画面`}
+        widths={dialog ? [480, 720, 1440] : [360, 520, 720, 1040]}
+        sizes={
+          dialog
+            ? '(max-width: 752px) calc(100vw - 36px), 716px'
+            : '(max-width: 592px) calc(100vw - 32px), 560px'
+        }
+      />
+    ) : (
+      drawing && <drawing.Drawing />
+    )}
+  </div>
+  {!project.screenshot && <figcaption>{drawing?.caption}</figcaption>}
+</figure>

@@ -1,0 +1,50 @@
+---
+// A plain front view of the Memo Explorer sidebar. Nothing is cut here, so
+// there is no red. Black marks the notes.
+const rows = [
+  { name: 'ideas', folder: true, x: 60, y: 118 },
+  { name: 'アイデア.md', x: 84, y: 156 },
+  { name: '買い物.md', x: 84, y: 194 },
+  { name: '2026-12-29.md', x: 60, y: 232 },
+  { name: 'アイデア.md', x: 60, y: 330 },
+];
+---
+
+<svg
+  viewBox="0 0 540 390"
+  role="img"
+  aria-label="VS Codeの画面の図。左のサイドバーにフォルダとメモの一覧、その下にブックマークが並び、右に開いたメモがある"
+>
+  <path class="earth" d="M40 24H500V44H40Z"></path>
+  <path class="in" d="M40 44H500V366H40Z"></path>
+  <path class="skin" d="M288 44H290V366H288ZM40 262H288V264H40Z"></path>
+  <g class="name">
+    <text x="60" y="84">
+      MEMO EXPLORER
+    </text>
+    <text x="60" y="296">
+      ブックマーク
+    </text>
+  </g>
+  {rows.map(({ name, folder, x, y }) => (
+    <>
+      {folder ? (
+        <path class="part" d={`M${x} ${y - 16}h9l3 4h10v13H${x}Z`} />
+      ) : (
+        <path class="key" d={`M${x + 3} ${y - 17}h15v19h-15Z`} />
+      )}
+      <text class="row" x={x + 32} y={y}>
+        {name}
+      </text>
+    </>
+  ))}
+  <g class="name">
+    <text x="314" y="84">
+      アイデア
+    </text>
+  </g>
+  <path
+    class="earth"
+    d="M314 112H476V120H314ZM314 138H456V146H314ZM314 164H470V172H314ZM314 206H440V214H314ZM314 232H464V240H314Z"
+  ></path>
+</svg>

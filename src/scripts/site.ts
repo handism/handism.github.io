@@ -1,45 +1,5 @@
 import { formatProjectCount } from '../utils/format';
 
-const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
-const motionToggle =
-  document.querySelector<HTMLButtonElement>('.motion-toggle');
-let manualPause = false;
-const syncMotion = () => {
-  const paused = manualPause || motionQuery.matches;
-  document.body.classList.toggle('motion-paused', paused);
-  if (!motionToggle) return;
-  // The label stays the same; aria-pressed alone tells whether motion is off.
-  motionToggle.setAttribute('aria-pressed', String(paused));
-  motionToggle.disabled = motionQuery.matches;
-  motionToggle.title = motionQuery.matches
-    ? '端末の設定により停止中'
-    : 'アニメーションの停止・再開';
-};
-motionToggle?.addEventListener('click', () => {
-  manualPause = !manualPause;
-  syncMotion();
-});
-motionQuery.addEventListener('change', syncMotion);
-syncMotion();
-
-if ('IntersectionObserver' in window) {
-  document.body.classList.add('js-motion');
-  const observer = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
-          observer.unobserve(entry.target);
-        }
-      });
-    },
-    { threshold: 0.08 },
-  );
-  document
-    .querySelectorAll('.reveal')
-    .forEach((element) => observer.observe(element));
-}
-
 const projects = [...document.querySelectorAll<HTMLElement>('.project')];
 const filters = [
   ...document.querySelectorAll<HTMLButtonElement>('[data-filter]'),
@@ -55,10 +15,7 @@ filters.forEach((button) =>
         button.dataset.filter === 'All' ||
         project.dataset.category === button.dataset.filter;
       project.hidden = !show;
-      if (show) {
-        count++;
-        project.classList.add('visible');
-      }
+      if (show) count++;
     });
     const result = document.querySelector('.result-count');
     if (result) result.textContent = formatProjectCount(count);
@@ -112,14 +69,11 @@ const openProject = (
 };
 document.querySelectorAll<HTMLElement>('[data-project]').forEach((trigger) => {
   trigger.addEventListener('click', () => {
-    // Title and "Explore" are mouse shortcuts; focus returns to the card's visual button.
-    const focusTarget =
-      trigger instanceof HTMLButtonElement && trigger.tabIndex >= 0
-        ? trigger
-        : trigger
-            .closest('.project')
-            ?.querySelector<HTMLElement>('.project-visual');
-    openProject(trigger.dataset.project, focusTarget ?? null, true);
+    // The picture and the title are mouse shortcuts; focus returns to the button.
+    const button = trigger
+      .closest('.project')
+      ?.querySelector<HTMLElement>('button[data-project]');
+    openProject(trigger.dataset.project, button ?? trigger, true);
   });
 });
 document

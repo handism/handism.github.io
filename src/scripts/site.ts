@@ -85,8 +85,14 @@ document
     dialog
       .querySelector('.dialog-close')
       ?.addEventListener('click', () => dialog.close());
+    // Selecting text and letting go outside also ends in a click on the dialog,
+    // so the press must have started on the backdrop too.
+    let pressedBackdrop = false;
+    dialog.addEventListener('mousedown', (event) => {
+      pressedBackdrop = event.target === dialog;
+    });
     dialog.addEventListener('click', (event) => {
-      if (event.target === dialog) dialog.close();
+      if (pressedBackdrop && event.target === dialog) dialog.close();
     });
     dialog.addEventListener('close', () => {
       // Closed in the page while its hash is still showing: undo the hash.

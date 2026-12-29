@@ -12,7 +12,7 @@ handism の Astro 製ポートフォリオ（https://handism.github.io/）。外
   - 断面図は1ページ3つまで（ヒーローの小屋・Mini Brain・Local FM Chat で上限）。作品を足すときは実際の画面のスクリーンショットにする
   - 壁の穴には意味がある。Local FM Chat の外壁に穴がないのは外部への通信が要らないため、Mini Brain の外壁の穴はモデルのダウンロードだけに使うため。仕様が変わったら図も直す
   - 動きは最初の「切る」と「蒸気が流れる」の1回だけで、約3秒で終わる。動き続けるものがないので停止ボタンは置いていない。繰り返す動きを足すなら停止ボタンも要る
-- 色は `cutaway.css` の `:root` の変数で管理する
+- 色は `cutaway.css` の `:root` の変数で管理する。Windows などのハイコントラスト表示（`forced-colors`）では塗りが消えるので、ボタンの枠線と選択中のフィルターの色を別に指定している
 - 部品の名前は、幅 1168px 以上では図の中に直接書き、それより狭いと番号と一覧に切り替わる。900px 以下では文章を図の上に移し、図の左側を画面の外へ出して大きく見せる
 - canonical と OGP（`public/og.png`）、人物の構造化データ（JSON-LD の `Person`。`index.astro` から `Base.astro` の `head` スロットに入れる）を設定
 - sitemap は `@astrojs/sitemap` で生成し、noindex の 404 は除外する。`public/robots.txt` が `sitemap-index.xml` を指す
@@ -31,7 +31,7 @@ handism の Astro 製ポートフォリオ（https://handism.github.io/）。外
   - 詳細ダイアログは開くとURLに `#<作品id>` が付く。ページ内から開くと履歴を1つ追加するので、ブラウザ・スマホの「戻る」で閉じられる。閉じるボタンや Esc で閉じたときは `history.back()` でその履歴を戻す。共有リンク（`/#<作品id>`）から開いた場合は履歴を追加しないので、「戻る」でサイトを離れる（`src/scripts/site.ts`）
 - `src/components/cutaway/`：図の SVG。`SaunaSection.astro`（ヒーローの小屋。1m＝100単位。`empty` を付けると 404 用の空の小屋）、`MiniBrainSection.astro`、`LocalModelSection.astro`、`MemoSidebar.astro`（断面ではなく画面の略図）
 - `src/components/Phrases.astro` / `Prose.astro`：文章の改行。折ってはいけないまとまりの決め方は `src/utils/lines.ts`
-- `src/scripts/cut.ts`：ヒーローのつまみで小屋を切る位置を動かす。部品の名前は、外壁に隠れる位置（`data-edge`）まで来たら消す
+- `src/scripts/cut.ts`：ヒーローのつまみで小屋を切る位置を動かす。部品の名前は、外壁に隠れる位置（`data-edge`）まで来たら消す。スクリーンリーダーには座標ではなく「サウナ室、18%」のように場所の名前で伝える（`aria-valuetext`）。小屋の間取りを変えたら `places` も直す
 - `src/styles/cutaway.css`：サイト全体の CSS
 
 ## コンテンツの方針
@@ -48,7 +48,7 @@ handism の Astro 製ポートフォリオ（https://handism.github.io/）。外
 - ヒーローの断面図はサウナ小屋。見出し「近所にサウナがないので、ブラウザに作りました。」とつなげている。小屋は架空のものだと図の近くに書く
 - 「作った6個のうち、3個がサウナ関連です」の数は `projects.ts` から計算する（作品名に「Sauna」を含むものを数える）
 - 作品ビジュアルは、公開デモがある作品（Ouchi Sauna・Sauna Itta・Sauna Simulator）は実際の画面のスクリーンショット（`src/assets/projects/<id>.png`、`projects.ts` の `screenshot`）、それ以外は図。図は公開リポジトリの README で確かめた事実だけを描き、図であることを下の説明文に書く。画像生成・他者の画像は使わない
-- フォントは Murecho（400・500・700）。Astro のフォント機能（`astro.config.mjs` の `fonts`）でビルド時に Google Fonts から取得し、このサイトから配信する（閲覧時に外部へ通信しない）。CSS では `var(--font-murecho)` で使い、`Base.astro` の `<Font>` が `@font-face` を出力する。フォントは `src` 内の `.astro`・`.ts`・`.css` に出てくる文字と ASCII だけに絞っている（`astro.config.mjs` の `usedGlyphs`。全ウェイト入りの可変フォント1ファイル・約102KB）。文字はビルド時に自動で集めるので、文章を変えても手作業は不要
+- フォントは Murecho（400・500・700）。Astro のフォント機能（`astro.config.mjs` の `fonts`）でビルド時に Google Fonts から取得し、このサイトから配信する（閲覧時に外部へ通信しない）。CSS では `var(--font-murecho)` で使い、`Base.astro` の `<Font>` が `@font-face` と先読み（`preload`）を出力する。フォントは `src` 内の `.astro`・`.ts`・`.css` に出てくる文字と ASCII だけに絞っている（`astro.config.mjs` の `usedGlyphs`。全ウェイト入りの可変フォント1ファイル・約102KB）。文字はビルド時に自動で集めるので、文章を変えても手作業は不要
   - `src` の外や実行時に外部から取得した文字を表示すると、その文字だけ別のフォントになる。表示する文章は `src` に書く
   - Murecho に入っていない漢字もある（例：「蜃」）。テスト「every character is drawn with the site font」が落ちたら、かな書きや別の言葉にする
   - `npm run dev` の起動中に新しい文字を書き足したときは、再起動するとフォントに入る
@@ -71,7 +71,7 @@ npm run format:check
 - `npm run test:browser`：Playwright が 4322 ポートで本番ビルドのプレビューを起動してテストする。ビルドはしないので、変更後は先に `npm run build` を実行する。Chrome 系（`chromium`）と Safari 系（`webkit`）の両方で実行する。Chrome 系は、ローカルではインストール済み Google Chrome、CI（`CI` 環境変数あり）では同梱 Chromium を使う
   - WebKit はローカルでは初回と Playwright の更新後に `npx playwright install webkit` が必要。片方だけ実行するときは `npm run test:browser -- --project=chromium`
 - 公開サイトに対して実行：`PLAYWRIGHT_BASE_URL=https://handism.github.io npm run test:browser`
-- テスト範囲：トップページのフィルター・ダイアログ（URLハッシュでの開閉と「戻る」「進む」での開閉を含む）・キーボード・小屋を切る位置のつまみ・モーション低減設定への追従・スマホ幅（320〜430px）での横はみ出し、短い文や名前が途中で折れないこと、フッターの「ページ上部へ」でヘッダーまで戻ること、削除した旧デザイン案と試作のURLが404になること、トップページ（ダイアログ内を含む）と404ページの全文字がサイトのフォントで表示されること（図の中を含む。Chrome 系のみ）、フォントを含め外部へのリクエストがないこととフッターのランドマーク。実機スマートフォンと Safari アプリそのものは対象外（WebKit は Safari と同じ系統のエンジンだが、同一ではない）
+- テスト範囲：トップページのフィルター・ダイアログ（URLハッシュでの開閉と「戻る」「進む」での開閉を含む）・キーボード・小屋を切る位置のつまみ・文章の選択でダイアログが閉じないこと・ハイコントラスト表示（Chrome 系のみ）・モーション低減設定への追従・スマホ幅（320〜430px）での横はみ出し、短い文や名前が途中で折れないこと、フッターの「ページ上部へ」でヘッダーまで戻ること、削除した旧デザイン案と試作のURLが404になること、トップページ（ダイアログ内を含む）と404ページの全文字がサイトのフォントで表示されること（図の中を含む。Chrome 系のみ）、フォントを含め外部へのリクエストがないこととフッターのランドマーク。実機スマートフォンと Safari アプリそのものは対象外（WebKit は Safari と同じ系統のエンジンだが、同一ではない）
 - `npm run capture`：4321 ポートの dev/preview サーバー（`BASE_URL` で変更可）からトップページのPC・スマホの画像を撮影し、OSの一時ディレクトリの `handism-portfolio-previews/` に保存（`CAPTURE_DIR` で変更可）
 - `npm run project-shots`：公開デモ（handism.github.io 上の各リポジトリ）を 1440×1000 で撮影して `src/assets/projects/` を更新。デモの見た目が変わったら実行する。ビルド時に WebP へ変換される
 - `npm run og-image`：トップページのヒーローを 1200×630 で撮影して `public/og.png` を更新（ヘッダー・ボタン・つまみは隠す）
@@ -80,7 +80,7 @@ npm run format:check
 
 ## デプロイ
 
-`.github/workflows/deploy.yml`：`main` への push で Node.js 24 を使い、依存インストール → 整形チェック → 型チェック → ビルド → Playwright テストを実行し（ビルド時に Google から取得するフォントは1件の取得失敗でビルドが落ちるので、ビルドを最大3回再試行する。取得したフォントは `node_modules/.astro/fonts` を actions/cache に保存し、`src` と設定が同じなら再利用する）、成功した成果物を GitHub Pages へデプロイ。PRでは検証のみ。Actions画面から手動再デプロイ可。Settings → Pages → Source は GitHub Actions。
+`.github/workflows/deploy.yml`：`main` への push で Node.js 24 を使い、依存インストール → 整形チェック → 型チェック → ビルド → Playwright テストを実行し（ビルド時に Google から取得するフォントは1件の取得失敗でビルドが落ちるので、ビルドを最大3回再試行する。取得したフォントは `node_modules/.astro/fonts` を actions/cache に保存し、`src` と設定が同じなら再利用する）、成功した成果物を GitHub Pages へデプロイ。PRでは検証のみ。テストが失敗すると、画面と操作の記録（Playwright の trace）が Actions の成果物 `playwright-report` に残る。Actions画面から手動再デプロイ可。Settings → Pages → Source は GitHub Actions。
 
 ## 依存の更新
 
@@ -88,7 +88,7 @@ npm run format:check
 
 ## 既知の課題
 
-- `npm audit`（2026-12-26、Astro 7.5.1 / Vite 8.4.3）でパッケージ単位で5件（moderate 3件・high 2件）。修正版なし。high（vite・undici・zod など）は Dependabot のセキュリティ更新（PR #3）で解消済み。`semver` の ReDoS（2026-12-22 に `npm update semver` で 7.8.6 へ更新済み）も解消済み
+- `npm audit`（2026-12-29、Astro 7.5.3 / Vite 8.4.3）でパッケージ単位で5件（moderate 3件・high 2件）。修正版なし。high（vite・undici・zod など）は Dependabot のセキュリティ更新（PR #3）で解消済み。`semver` の ReDoS（2026-12-22 に `npm update semver` で 7.8.6 へ更新済み）も解消済み
   - 内容は `css-what` の3件（セレクターの区切り文字をそのまま通す／深い入れ子でスタックあふれ）と `domutils` の6件（high 2件：`removeSubsets()` の計算量爆発と `getFeed()` の増殖、moderate 4件：深い入れ子でスタックあふれ／計算量の爆発）。どちらも `astro` → `svgo` → `css-select` の経路で、依存元の4パッケージが件数に数えられている
   - `svgo` は Astro が SVG ファイルを import したときの最適化で使う。このサイトは SVG を `.astro` ファイルに直接書いていて import していない。また、扱うのは自分で書いた CSS だけで外部からの入力はないため、実害はない
   - 公開サイトは静的ファイルのみで、これらの依存は閲覧者に届かない

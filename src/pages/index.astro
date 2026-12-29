@@ -2,6 +2,8 @@
 import Base from '../layouts/Base.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import ProjectDialog from '../components/ProjectDialog.astro';
+import Phrases from '../components/Phrases.astro';
+import Prose from '../components/Prose.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import SaunaSection from '../components/cutaway/SaunaSection.astro';
 import {
@@ -67,9 +69,9 @@ const parts = [
             自分で作る。
           </h1>
           <p>
-            <span>handismです。会社ではSREをしています。</span>
-            <span>仕事の外では、自分で使うものだけを作っています。</span>
-            <span>近所にサウナがないので、サウナ関連のものが多めです。</span>
+            <Phrases text="handismです。会社ではSREをしています。" />
+            <Phrases text="仕事の外では、自分で使うものだけを作っています。" />
+            <Phrases text="近所にサウナがないので、サウナ関連のものが多めです。" />
           </p>
           <a class="button" href="#work">
             作ったものを見る
@@ -103,7 +105,9 @@ const parts = [
     </div>
     <section id="work" class="wrap work">
       <h2>
-        作った{projectCount}個のうち、{saunaCount}個がサウナ関連です
+        <Phrases
+          text={`作った${projectCount}個のうち、${saunaCount}個がサウナ関連です`}
+        />
       </h2>
       <div class="filter-row">
         <div class="filters" role="group" aria-label="作品のカテゴリー">
@@ -129,12 +133,14 @@ const parts = [
     </section>
     <section id="about" class="wrap about">
       <div>
-        <h2>できるだけ、サーバーは立てたくない</h2>
+        <h2>
+          <Phrases text="できるだけ、サーバーは立てたくない" />
+        </h2>
         <p>
-          Obsidianのメモを自然言語で探したい、行ったサウナを地図で眺めたい、といった自分の不便が出発点です。
+          <Prose text="Obsidianのメモを自然言語で探したい、行ったサウナを地図で眺めたい、といった自分の不便が出発点です。" />
         </p>
         <p>
-          サーバーを立てると攻撃への備えや費用が気になるので、できるだけローカルで動く形を選んでいます。
+          <Prose text="サーバーを立てると攻撃への備えや費用が気になるので、できるだけローカルで動く形を選んでいます。" />
         </p>
       </div>
       <div>
@@ -145,7 +151,9 @@ const parts = [
               <b>{item.title}</b>
               <div>
                 <p class="stack">{item.stack}</p>
-                <p>{item.description}</p>
+                <p>
+                  <Phrases text={item.description} />
+                </p>
                 <button
                   class="text-button"
                   type="button"

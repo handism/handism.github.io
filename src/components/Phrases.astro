@@ -1,0 +1,18 @@
+---
+import { splitPhrases } from '../utils/lines';
+// Headings, summaries and captions: lines break only after punctuation and at
+// each "|" in `text`, never inside a phrase. Works the same in every browser.
+interface Props {
+  text: string;
+}
+const phrases = splitPhrases(Astro.props.text);
+---
+
+<span class="phrases">
+  {phrases.map((phrase, i) => (
+    <Fragment>
+      {i > 0 && <wbr />}
+      <span class="keep">{phrase}</span>
+    </Fragment>
+  ))}
+</span>

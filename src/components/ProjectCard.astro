@@ -1,5 +1,7 @@
 ---
+import Phrases from './Phrases.astro';
 import ProjectVisual from './ProjectVisual.astro';
+import Prose from './Prose.astro';
 import type { Project } from '../data/projects';
 interface Props {
   project: Project;
@@ -15,8 +17,12 @@ const { project } = Astro.props;
     <h3>
       <span data-project={project.id}>{project.title}</span>
     </h3>
-    <p class="project-ja">{project.ja}</p>
-    <p>{project.description}</p>
+    <p class="project-ja">
+      <Phrases text={project.ja} />
+    </p>
+    <p>
+      <Prose text={project.description} />
+    </p>
     <div class="actions">
       {project.action && (
         <a

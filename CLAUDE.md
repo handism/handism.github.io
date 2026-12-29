@@ -30,6 +30,7 @@ handism の Astro 製ポートフォリオ（https://handism.github.io/）。外
   - 一覧の画像と作品名はマウス用の近道で、キーボードでは「詳細を見る」ボタンから開く。閉じるとフォーカスはこのボタンに戻る
   - 詳細ダイアログは開くとURLに `#<作品id>` が付く。ページ内から開くと履歴を1つ追加するので、ブラウザ・スマホの「戻る」で閉じられる。閉じるボタンや Esc で閉じたときは `history.back()` でその履歴を戻す。共有リンク（`/#<作品id>`）から開いた場合は履歴を追加しないので、「戻る」でサイトを離れる（`src/scripts/site.ts`）
 - `src/components/cutaway/`：図の SVG。`SaunaSection.astro`（ヒーローの小屋。1m＝100単位。`empty` を付けると 404 用の空の小屋）、`MiniBrainSection.astro`、`LocalModelSection.astro`、`MemoSidebar.astro`（断面ではなく画面の略図）
+- `src/components/Phrases.astro` / `Prose.astro`：文章の改行。折ってはいけないまとまりの決め方は `src/utils/lines.ts`
 - `src/scripts/cut.ts`：ヒーローのつまみで小屋を切る位置を動かす。部品の名前は、外壁に隠れる位置（`data-edge`）まで来たら消す
 - `src/styles/cutaway.css`：サイト全体の CSS
 
@@ -39,6 +40,9 @@ handism の Astro 製ポートフォリオ（https://handism.github.io/）。外
 - 詳細ダイアログのリンク：Ouchi Sauna・Sauna Itta・Sauna Simulator は公開デモ、Memo Explorer・Local FM Chat（VSIX）・Mini Brain（APK）は GitHub の最新リリースページ（`/releases/latest`）。バージョン更新時にこちらの修正は不要
 - 技術紹介で習熟度や業務経験は推定しない
 - 英単語と日本語の間に半角スペースを入れない（例：「SREをしています」「VS Code拡張」）。スペースがあるとスマホで「す。」だけが次の行に送られるなど、不自然な改行になるため。英単語どうしの間（`VS Code` など）と、数字の前は対象外。整形で JSX のテキストが英単語の後ろで折り返されると、改行がスペースになるので注意
+- 改行は文章の種類で分ける。CSS の `word-break: auto-phrase` は Safari で効かず、本文では行の長さが大きくばらつくので使わない
+  - 見出し・一言説明（`ja`）・図の説明文・ヒーローの文など短い文は `Phrases.astro`。「、」「。」の後と、文章に書いた `|` の位置だけで折る。1つのまとまりは幅 320px の1行に収める（本文の大きさで17文字まで）
+  - 作品の説明などの本文は `Prose.astro`。行の長さがそろうように普通に折り、名前（`VS Code` など）・5文字までのカタカナ語・段落の最後の数文字だけは途中で折らない。割れると困る言葉は `lines.ts` の `names` に足す
 - キャッチコピー・自己紹介・作品説明は本人へのインタビュー（2026-12-10）をもとにした文章。です・ます調で、抽象的なスローガンや「〜を、〜に。」型の体言止めは使わず、作った理由・苦労・現状を具体的に書く
 - 本人の情報：企業所属の SRE。名乗りは handism、顔写真は載せない。自分が使うものだけを必要になったら作り、サーバー費用や攻撃対策を避けてローカルで動くものを好む。サウナ好き
 - ヒーローの断面図はサウナ小屋。近所にサウナがないこと、サウナ関連の作品が多いことをヒーローの文章に書いて、図とつなげている。小屋は架空のものだと図の近くに書く
@@ -67,7 +71,7 @@ npm run format:check
 - `npm run test:browser`：Playwright が 4322 ポートで本番ビルドのプレビューを起動してテストする。ビルドはしないので、変更後は先に `npm run build` を実行する。Chrome 系（`chromium`）と Safari 系（`webkit`）の両方で実行する。Chrome 系は、ローカルではインストール済み Google Chrome、CI（`CI` 環境変数あり）では同梱 Chromium を使う
   - WebKit はローカルでは初回と Playwright の更新後に `npx playwright install webkit` が必要。片方だけ実行するときは `npm run test:browser -- --project=chromium`
 - 公開サイトに対して実行：`PLAYWRIGHT_BASE_URL=https://handism.github.io npm run test:browser`
-- テスト範囲：トップページのフィルター・ダイアログ（URLハッシュでの開閉と「戻る」「進む」での開閉を含む）・キーボード・小屋を切る位置のつまみ・モーション低減設定への追従・スマホ幅（320〜430px）での横はみ出し、フッターの「ページ上部へ」でヘッダーまで戻ること、削除した旧デザイン案と試作のURLが404になること、トップページ（ダイアログ内を含む）と404ページの全文字がサイトのフォントで表示されること（図の中を含む。Chrome 系のみ）、フォントを含め外部へのリクエストがないこととフッターのランドマーク。実機スマートフォンと Safari アプリそのものは対象外（WebKit は Safari と同じ系統のエンジンだが、同一ではない）
+- テスト範囲：トップページのフィルター・ダイアログ（URLハッシュでの開閉と「戻る」「進む」での開閉を含む）・キーボード・小屋を切る位置のつまみ・モーション低減設定への追従・スマホ幅（320〜430px）での横はみ出し、短い文や名前が途中で折れないこと、フッターの「ページ上部へ」でヘッダーまで戻ること、削除した旧デザイン案と試作のURLが404になること、トップページ（ダイアログ内を含む）と404ページの全文字がサイトのフォントで表示されること（図の中を含む。Chrome 系のみ）、フォントを含め外部へのリクエストがないこととフッターのランドマーク。実機スマートフォンと Safari アプリそのものは対象外（WebKit は Safari と同じ系統のエンジンだが、同一ではない）
 - `npm run capture`：4321 ポートの dev/preview サーバー（`BASE_URL` で変更可）からトップページのPC・スマホの画像を撮影し、OSの一時ディレクトリの `handism-portfolio-previews/` に保存（`CAPTURE_DIR` で変更可）
 - `npm run project-shots`：公開デモ（handism.github.io 上の各リポジトリ）を 1440×1000 で撮影して `src/assets/projects/` を更新。デモの見た目が変わったら実行する。ビルド時に WebP へ変換される
 - `npm run og-image`：トップページのヒーローを 1200×630 で撮影して `public/og.png` を更新（ヘッダー・ボタン・つまみは隠す）

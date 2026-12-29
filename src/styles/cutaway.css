@@ -37,9 +37,12 @@ h3,
 p,
 li,
 figcaption {
-  word-break: auto-phrase;
+  line-break: strict;
   overflow-wrap: anywhere;
-  text-wrap: pretty;
+}
+/* Phrases.astro and Prose.astro mark the text that must stay on one line. */
+.keep {
+  white-space: nowrap;
 }
 h1,
 h2,
@@ -206,7 +209,7 @@ nav {
   top: 24px;
   left: var(--margin);
   z-index: 1;
-  width: 420px;
+  width: 440px;
 }
 h1 {
   font-size: 46px;
@@ -214,10 +217,11 @@ h1 {
 }
 .say p {
   margin: 12px 0 24px;
-  font-size: 19px;
+  /* One sentence of 24 characters fits on a line. */
+  font-size: 18px;
   line-height: 1.8;
 }
-.say span {
+.say .phrases {
   display: block;
 }
 .room text {
@@ -667,6 +671,9 @@ body:has(dialog[open]) {
   h1 {
     font-size: 32px;
   }
+  .say p {
+    font-size: min(17px, 5.2vw);
+  }
   /* 560 units remain: the sauna room, the bath and the deck. */
   .sauna {
     width: calc((100% + 2 * var(--margin)) * 2);
@@ -688,6 +695,9 @@ body:has(dialog[open]) {
   }
   h3 {
     font-size: 24px;
+  }
+  .project-ja {
+    font-size: 18px;
   }
   .name text {
     font-size: 27px;

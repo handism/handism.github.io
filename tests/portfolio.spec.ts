@@ -176,6 +176,41 @@ test('no horizontal scrolling at common phone widths', async ({ page }) => {
   }
 });
 
+test('phrases and names stay on one line', async ({ page }) => {
+  for (const path of ['/', '/no-such-page/']) {
+    await page.goto(path);
+    await page.evaluate(() => document.fonts.ready);
+    // Lay out the closed dialogs too.
+    await page.evaluate(() =>
+      document
+        .querySelectorAll('dialog')
+        .forEach((dialog) => dialog.setAttribute('open', '')),
+    );
+    for (const width of [320, 375, 768, 1024, 1440]) {
+      await page.setViewportSize({ width, height: 812 });
+      const { count, broken } = await page.evaluate(() => {
+        const pieces = [...document.querySelectorAll('.keep')];
+        return {
+          count: pieces.length,
+          // Split over lines, or wider than the block it is in.
+          broken: pieces
+            .filter((piece) => {
+              const block = piece.closest('p, h2, figcaption')!;
+              return (
+                piece.getClientRects().length > 1 ||
+                piece.getBoundingClientRect().right >
+                  block.getBoundingClientRect().right + 1
+              );
+            })
+            .map((piece) => piece.textContent),
+        };
+      });
+      expect(count).toBeGreaterThan(0);
+      expect(broken, `${path} at ${width}px`).toEqual([]);
+    }
+  }
+});
+
 test('narrow viewport and reduced motion', async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 812 });
   await page.emulateMedia({ reducedMotion: 'reduce' });

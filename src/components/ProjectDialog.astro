@@ -1,5 +1,7 @@
 ---
+import Phrases from './Phrases.astro';
 import ProjectVisual from './ProjectVisual.astro';
+import Prose from './Prose.astro';
 import { repositoryUrl } from '../data/links';
 import type { Project } from '../data/projects';
 interface Props {
@@ -26,9 +28,15 @@ const { project } = Astro.props;
   <ProjectVisual project={project} dialog />
   <div class="dialog-copy">
     <h2 id={`title-${project.id}`}>{project.title}</h2>
-    <p class="project-ja">{project.ja}</p>
-    <p>{project.detail}</p>
-    <p class="stack">使った技術：{project.stack.join('、')}</p>
+    <p class="project-ja">
+      <Phrases text={project.ja} />
+    </p>
+    <p>
+      <Prose text={project.detail} />
+    </p>
+    <p class="stack">
+      <Phrases text={`使った技術：${project.stack.join('、')}`} />
+    </p>
     <div class="actions">
       {project.action && (
         <a

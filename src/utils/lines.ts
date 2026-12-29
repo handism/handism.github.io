@@ -5,7 +5,7 @@ const names = [
   'GitHub Actions',
   'Claude Code',
   'MacBook Air',
-  'おうちサウナ',
+  '水風呂',
 ];
 /** Katakana words up to five characters; longer ones would leave uneven lines. */
 const shortKatakana = '(?<![ァ-ヶー])[ァ-ヶー]{2,5}(?![ァ-ヶー])';

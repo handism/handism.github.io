@@ -14,7 +14,8 @@ interface ProjectData {
   title: string;
   ja: string;
   category: string;
-  filter: 'Web' | 'AI' | 'Tools';
+  /** Every filter button that shows this project. */
+  filters: readonly ('Web' | 'AI' | 'Tools')[];
   /** Screenshot of the public demo. Without one, ProjectVisual.astro needs a drawing. */
   screenshot?: ImageMetadata;
   description: string;
@@ -33,7 +34,7 @@ const projectData = [
     title: 'Ouchi Sauna',
     ja: '写真のような3DCGのサウナを、自宅で楽しめるWebアプリ',
     category: 'Webアプリ',
-    filter: 'Web',
+    filters: ['Web'],
     screenshot: ouchiSaunaShot,
     description:
       '「サウナに行きたい、でも寒くて外に出たくない」から生まれた「おうちサウナ」。サウナ室・水風呂・外気浴を360度見渡しながら、ロウリュや薪の音を楽しめます。景色は夕暮れの海と冬の森の2種類です。',
@@ -58,7 +59,7 @@ const projectData = [
     title: 'Sauna Itta',
     ja: '行ったサウナを日本地図で振り返る記録アプリ',
     category: 'Webアプリ',
-    filter: 'Web',
+    filters: ['Web'],
     screenshot: saunaIttaShot,
     description:
       '行ったサウナの記録は前からつけていたのですが、日本地図の上に並べて眺めたくなって作りました。行きたい場所も登録できます。',
@@ -76,7 +77,7 @@ const projectData = [
     title: 'Mini Brain',
     ja: 'Obsidianのメモに自然言語で質問できるAndroidアプリ',
     category: 'Androidアプリ',
-    filter: 'AI',
+    filters: ['AI'],
     description:
       '普段のメモはObsidianに書いています。その中身を自然言語で探したかったのと、APIにお金をかけたくなかったので、端末内のローカルLLMで動くスマホアプリにしました。',
     detail:
@@ -93,7 +94,7 @@ const projectData = [
     title: 'Memo Explorer',
     ja: 'VS CodeでMarkdownのメモを取るための拡張機能',
     category: 'VS Code拡張',
-    filter: 'Tools',
+    filters: ['Tools'],
     description:
       'エディタを離れずにMarkdownでメモを取りたくて、拡張機能を自作しました。VS CodeとCursorで使え、ObsidianのVaultも保存先にできます。',
     detail:
@@ -110,7 +111,7 @@ const projectData = [
     title: 'Local FM Chat',
     ja: 'Mac内蔵のローカルLLMとVS Codeで会話する拡張機能',
     category: 'VS Code拡張',
-    filter: 'AI',
+    filters: ['AI', 'Tools'],
     description:
       'macOSにApple公式のオンデバイスモデル（Foundation Models）が入ったので、チャット形式で使いたくて作りました。APIキーも外部への通信も要りません。',
     detail:
@@ -127,7 +128,7 @@ const projectData = [
     title: 'Sauna Simulator',
     ja: '家でサウナに行った気分を味わうWebアプリ',
     category: 'Webアプリ',
-    filter: 'Web',
+    filters: ['Web'],
     screenshot: saunaSimulatorShot,
     description:
       '近所にサウナがないので、家でも手軽に「行った感」を味わいたくて作りました。サウナから水風呂、外気浴までの流れを、環境音とアニメーションで再現します。',
@@ -144,10 +145,10 @@ export const projectCount = projects.length;
 export const saunaCount = projects.filter((project) =>
   project.title.includes('Sauna'),
 ).length;
-export type ProjectFilter = 'All' | ProjectData['filter'];
+export type ProjectFilter = 'All' | ProjectData['filters'][number];
 export const projectFilters: readonly ProjectFilter[] = [
   'All',
-  ...new Set(projects.map((project) => project.filter)),
+  ...new Set(projects.flatMap((project) => project.filters)),
 ];
 /** Japanese labels for the filter buttons; the keys stay as data-filter values. */
 export const filterLabels: Record<ProjectFilter, string> = {
@@ -159,4 +160,4 @@ export const filterLabels: Record<ProjectFilter, string> = {
 export const filterCount = (filter: ProjectFilter) =>
   filter === 'All'
     ? projectCount
-    : projects.filter((project) => project.filter === filter).length;
+    : projects.filter((project) => project.filters.includes(filter)).length;

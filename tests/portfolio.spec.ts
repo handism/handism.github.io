@@ -11,7 +11,11 @@ test('homepage loads with a working filter and dialog', async ({ page }) => {
     page.getByRole('button', { name: 'Web', exact: true }),
   ).toContainText('3');
   await page.getByRole('button', { name: '開発ツール', exact: true }).click();
-  await expect(page.locator('.project:visible')).toHaveCount(1);
+  // Local FM Chat belongs to both AI and the developer tools.
+  await expect(page.locator('.project:visible h3')).toHaveText([
+    'Memo Explorer',
+    'Local FM Chat',
+  ]);
   await page.getByRole('button', { name: 'Memo Explorerの詳細を見る' }).click();
   await expect(page.getByRole('dialog')).toBeVisible();
   await page.keyboard.press('Escape');

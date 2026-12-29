@@ -13,7 +13,9 @@ filters.forEach((button) =>
     projects.forEach((project) => {
       const show =
         button.dataset.filter === 'All' ||
-        project.dataset.category === button.dataset.filter;
+        project.dataset.categories
+          ?.split(' ')
+          .includes(button.dataset.filter ?? '');
       project.hidden = !show;
       if (show) count++;
     });

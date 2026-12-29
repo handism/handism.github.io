@@ -17,7 +17,7 @@ handism の Astro 製ポートフォリオ（https://handism.github.io/）。外
 - canonical と OGP（`public/og.png`）、人物の構造化データ（JSON-LD の `Person`。`index.astro` から `Base.astro` の `head` スロットに入れる）を設定
 - sitemap は `@astrojs/sitemap` で生成し、noindex の 404 は除外する。`public/robots.txt` が `sitemap-index.xml` を指す
 - フッターは `<main>` の外に置く（`<main>` の中だとスクリーンリーダーがフッターのランドマークとして扱わない）
-- アイコンは `public/favicon.svg`（半分だけ切った小屋）と、iOS のホーム画面用の `public/apple-touch-icon.png`（180×180。iOS が角を丸めるので背景を端まで塗る）
+- アイコンは `public/favicon.svg`（紅のかたまりを「h」の形に掘った部屋の断面。縦棒が煙突、足元の墨がストーブ。16px でにじまないよう、座標は4の倍数にそろえる）と、iOS のホーム画面用の `public/apple-touch-icon.png`（180×180。iOS が角を丸めるので背景を端まで塗る）
 - フッターの著作権表示の年はビルド時の年が入る
 
 ## コードの配置

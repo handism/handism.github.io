@@ -1,6 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import LocalModelSection from './cutaway/LocalModelSection.astro';
+import Phrases from './Phrases.astro';
 import MemoSidebar from './cutaway/MemoSidebar.astro';
 import MiniBrainSection from './cutaway/MiniBrainSection.astro';
 import type { Project, ProjectId } from '../data/projects';
@@ -17,7 +18,7 @@ const drawings: Partial<
   'mini-brain': {
     Drawing: MiniBrainSection,
     caption:
-      'スマホの中を部屋に見立てた図です。右の壁の口は、モデルをダウンロードするときだけ使います。',
+      'スマホの中を部屋に見立てた図です。右の壁の口は、モデルを|ダウンロードするときだけ使います。',
   },
   'memo-explorer': {
     Drawing: MemoSidebar,
@@ -53,5 +54,9 @@ if (!project.screenshot && !drawing) {
       drawing && <drawing.Drawing />
     )}
   </div>
-  {!project.screenshot && <figcaption>{drawing?.caption}</figcaption>}
+  {!project.screenshot && drawing && (
+    <figcaption>
+      <Phrases text={drawing.caption} />
+    </figcaption>
+  )}
 </figure>

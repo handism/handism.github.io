@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import Phrases from '../components/Phrases.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import SaunaSection from '../components/cutaway/SaunaSection.astro';
 ---
@@ -26,8 +27,8 @@ import SaunaSection from '../components/cutaway/SaunaSection.astro';
             見つかりません。
           </h1>
           <p>
-            <span>404エラーです。小屋の中も空でした。</span>
-            <span>URLが間違っているか、ページを削除した可能性があります。</span>
+            <Phrases text="404エラーです。小屋の中も空でした。" />
+            <Phrases text="URLが間違っているか、ページを削除した可能性があります。" />
           </p>
           <a class="button" href="/">
             トップページへ戻る

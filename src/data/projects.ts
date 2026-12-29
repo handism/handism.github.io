@@ -12,6 +12,7 @@ interface ProjectData {
     href: string;
   } | null;
   title: string;
+  /** One-line summary. "|" marks where the line may break; see Phrases.astro. */
   ja: string;
   category: string;
   /** Every filter button that shows this project. */
@@ -32,7 +33,7 @@ const projectData = [
       href: 'https://handism.github.io/ouchi-sauna/',
     },
     title: 'Ouchi Sauna',
-    ja: '写真のような3DCGのサウナを、自宅で楽しめるWebアプリ',
+    ja: '写真のような|3DCGのサウナを、自宅で楽しめるWebアプリ',
     category: 'Webアプリ',
     filters: ['Web'],
     screenshot: ouchiSaunaShot,
@@ -57,7 +58,7 @@ const projectData = [
       href: 'https://handism.github.io/sauna-itta/',
     },
     title: 'Sauna Itta',
-    ja: '行ったサウナを日本地図で振り返る記録アプリ',
+    ja: '行ったサウナを日本地図で|振り返る記録アプリ',
     category: 'Webアプリ',
     filters: ['Web'],
     screenshot: saunaIttaShot,
@@ -75,7 +76,7 @@ const projectData = [
       href: 'https://github.com/handism/mini-brain/releases/latest',
     },
     title: 'Mini Brain',
-    ja: 'Obsidianのメモに自然言語で質問できるAndroidアプリ',
+    ja: 'Obsidianのメモに自然言語で|質問できるAndroidアプリ',
     category: 'Androidアプリ',
     filters: ['AI'],
     description:
@@ -92,7 +93,7 @@ const projectData = [
       href: 'https://github.com/handism/memo-explorer/releases/latest',
     },
     title: 'Memo Explorer',
-    ja: 'VS CodeでMarkdownのメモを取るための拡張機能',
+    ja: 'VS CodeでMarkdownの|メモを取るための拡張機能',
     category: 'VS Code拡張',
     filters: ['Tools'],
     description:
@@ -109,7 +110,7 @@ const projectData = [
       href: 'https://github.com/handism/apple-fm-chatui/releases/latest',
     },
     title: 'Local FM Chat',
-    ja: 'Mac内蔵のローカルLLMとVS Codeで会話する拡張機能',
+    ja: 'Mac内蔵のローカルLLMと|VS Codeで会話する拡張機能',
     category: 'VS Code拡張',
     filters: ['AI', 'Tools'],
     description:
@@ -126,7 +127,7 @@ const projectData = [
       href: 'https://handism.github.io/sauna-simulator/',
     },
     title: 'Sauna Simulator',
-    ja: '家でサウナに行った気分を味わうWebアプリ',
+    ja: '家でサウナに行った気分を|味わうWebアプリ',
     category: 'Webアプリ',
     filters: ['Web'],
     screenshot: saunaSimulatorShot,

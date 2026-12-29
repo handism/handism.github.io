@@ -6,7 +6,7 @@ test('homepage loads with a working filter and dialog', async ({ page }) => {
   page.on('pageerror', (error) => errors.push(error.message));
   const response = await page.goto('/');
   expect(response?.status()).toBe(200);
-  await expect(page.locator('h1')).toContainText('自分で作る');
+  await expect(page.locator('h1')).toContainText('ブラウザに作りました');
   await expect(
     page.getByRole('button', { name: 'Web', exact: true }),
   ).toContainText('3');
@@ -262,7 +262,7 @@ test('a malformed URL hash does not break the page', async ({ page }) => {
   page.on('pageerror', (error) => errors.push(error.message));
   for (const hash of ['/#%', '/#%E3%81']) {
     await page.goto(hash);
-    await expect(page.locator('h1')).toContainText('自分で作る');
+    await expect(page.locator('h1')).toContainText('ブラウザに作りました');
     await expect(page.getByRole('dialog')).toHaveCount(0);
   }
   expect(errors).toEqual([]);

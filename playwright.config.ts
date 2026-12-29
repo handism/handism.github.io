@@ -6,6 +6,9 @@ export default defineConfig({
   fullyParallel: true,
   use: {
     baseURL: process.env.PLAYWRIGHT_BASE_URL || 'http://127.0.0.1:4322',
+    // CI uploads these when a test fails.
+    trace: 'retain-on-failure',
+    screenshot: 'only-on-failure',
   },
   projects: [
     {

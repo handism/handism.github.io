@@ -719,6 +719,24 @@ body:has(dialog[open]) {
     height: 240px;
   }
 }
+/* High contrast themes replace the fills that mark buttons and the slider */
+@media (forced-colors: active) {
+  .button {
+    border: 2px solid;
+  }
+  .filters button[aria-pressed='true'] {
+    forced-color-adjust: none;
+    border-color: Highlight;
+    color: HighlightText;
+    background: Highlight;
+  }
+  /* The slider keeps its colors and brings the ground they are drawn on. */
+  input[type='range'] {
+    forced-color-adjust: none;
+    outline-offset: -3px;
+    background: var(--earth);
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

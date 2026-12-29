@@ -48,6 +48,7 @@ test('fonts come from this site and the footer is a landmark', async ({
     ),
   ).toBe(true);
   expect([...externalHosts]).toEqual([]);
+  await expect(page.locator('link[rel="preload"][as="font"]')).toHaveCount(1);
   await expect(page.getByRole('contentinfo')).toContainText('handism');
 });
 
@@ -284,6 +285,41 @@ test('the picture and title open the dialog and focus returns to the button', as
   }
 });
 
+test('selecting text past the edge keeps the dialog open', async ({ page }) => {
+  await page.goto('/#mini-brain');
+  const dialog = page.getByRole('dialog');
+  const text = dialog.locator('.dialog-copy p').nth(1);
+  await text.scrollIntoViewIfNeeded();
+  const box = (await text.boundingBox())!;
+  const y = box.y + 15;
+  await page.mouse.move(box.x + 200, y);
+  await page.mouse.down();
+  await page.mouse.move(10, y, { steps: 5 });
+  await page.mouse.up();
+  await expect(dialog).toBeVisible();
+  // A click that starts on the backdrop still closes it.
+  await page.mouse.click(10, y);
+  await expect(dialog).toHaveCount(0);
+});
+
+test('buttons and the chosen filter stand out in high contrast themes', async ({
+  page,
+  browserName,
+}) => {
+  test.skip(browserName !== 'chromium', 'WebKit has no forced colors');
+  await page.emulateMedia({ forcedColors: 'active' });
+  await page.goto('/');
+  await expect(page.locator('.button').first()).toHaveCSS(
+    'border-top-width',
+    '2px',
+  );
+  const background = (name: string) =>
+    page
+      .getByRole('button', { name, exact: true })
+      .evaluate((button) => getComputedStyle(button).backgroundColor);
+  expect(await background('すべて')).not.toBe(await background('Web'));
+});
+
 test('the slider moves the cut and hides the names behind the wall', async ({
   page,
 }) => {
@@ -291,13 +327,16 @@ test('the slider moves the cut and hides the names behind the wall', async ({
   const slider = page.getByRole('slider', { name: '小屋を切る位置を動かす' });
   const cutter = page.locator('#cutter');
   await expect(cutter).toHaveAttribute('width', '2592');
+  await expect(slider).toHaveAttribute('aria-valuetext', 'サウナ室、18%');
   await expect(page.locator('.names li').first()).toBeVisible();
   await slider.focus();
   await page.keyboard.press('End');
   await expect(cutter).toHaveAttribute('width', '3136');
+  await expect(slider).toHaveAttribute('aria-valuetext', '外のデッキ、100%');
   await expect(page.locator('.names li').first()).toBeHidden();
   await page.keyboard.press('Home');
   await expect(cutter).toHaveAttribute('width', '2470');
+  await expect(slider).toHaveAttribute('aria-valuetext', '更衣室、0%');
   await expect(page.locator('.names li').first()).toBeVisible();
 });
 

@@ -1,0 +1,150 @@
+---
+// A sauna hut cut lengthwise, at 100 units to the meter. Red is only used for
+// cut faces, black only for the stove and its steam. Thick walls insulate.
+interface Props {
+  /** The 404 page shows the same hut with nothing in it. */
+  empty?: boolean;
+}
+const { empty = false } = Astro.props;
+const label = empty
+  ? 'サウナ小屋を縦に切った図。中には何もない'
+  : 'サウナ小屋を縦に切った図。厚い壁のサウナ室に、2段のベンチと薪ストーブがある。ストーブの蒸気は天井を伝って上の段へ降りる。隣の部屋の床下に水風呂、外のデッキに外気浴の椅子がある';
+---
+
+<svg class="sauna" viewBox="0 -70 1120 700" role="img" aria-label={label}>
+  <defs>
+    <clipPath id="outside">
+      <rect id="cutter" x="-2000" y="-80" width="2592" height="800"></rect>
+    </clipPath>
+  </defs>
+  <rect class="earth" x="-3000" y="430" width="7000" height="300"></rect>
+
+  <!-- Cut faces: roof, outer walls, floor, footings and the sunken bath.
+       The right wall stops at 214, leaving a doorway to the deck. -->
+  <path
+    class="cut"
+    d="M456 112 1132 44V66L980 81.300V214H972V414H1120V456H1096V430H972V540H856V430H504V456H480V131.600L456 134Z"
+  ></path>
+  <path class="in" d="M488 130.800 972 82.100V414H488Z"></path>
+  <!-- Bath -->
+  <path class="in" d="M868 413H960V528H868Z"></path>
+  {!empty && <path class="part" d="M869 440H959V527H869Z" />}
+  <!-- Sauna room, with thicker walls -->
+  <path class="cut" d="M592 174H848V430H592Z"></path>
+  <path class="in" d="M608 190H832V414H608Z"></path>
+
+  {!empty && (
+    <>
+      {/* Changing room shelf */}
+      <path
+        class="part"
+        d="M500 304H556V414H500ZM500 340H556M500 376H556"
+      ></path>
+      {/* Two-level bench */}
+      <path
+        class="part"
+        d="M680 326H688V414H680ZM728 378H736V414H728ZM609 314H694V326H609ZM688 366H742V378H688Z"
+      ></path>
+      {/* Chair on the deck */}
+      <path
+        class="part"
+        d="M1046 392H1053V413H1046ZM1086 392H1093V413H1086ZM1002 330 1012 325 1047 382H1100V392H1040Z"
+      ></path>
+
+      {/* Stove, stones and chimney. The chimney passes through open holes. */}
+      <path class="in" d="M800 173H826V191H800ZM800 74H826V102H800Z"></path>
+      <path
+        class="key"
+        d="M764 344H824V406H818V414H810V406H778V414H770V406H764ZM806 10H820V346H806ZM800 4H826V12H800Z"
+      ></path>
+      <g class="part">
+        <circle cx="774" cy="335" r="9"></circle>
+        <circle cx="793" cy="335" r="9"></circle>
+        <circle cx="784" cy="323" r="9"></circle>
+      </g>
+      <path
+        class="flow draw"
+        pathLength="1"
+        d="M784 306V226A12 12 0 0 0 772 214H658A12 12 0 0 0 646 226V268"
+      ></path>
+      <path class="key show flow-end" d="M646 292 633 266H659Z"></path>
+
+      <g class="room wide-only">
+        <text x="496" y="166">
+          更衣室
+        </text>
+        <text x="694" y="248">
+          蒸気
+        </text>
+      </g>
+    </>
+  )}
+
+  <!-- The part that is not cut -->
+  <g clip-path="url(#outside)">
+    <path class="earth" d="M440 430H1121V640H440Z"></path>
+    <path class="skin" d="M480 120 980 70V430H480Z"></path>
+    <path class="skin-dark" d="M456 112 1132 44V66L456 134Z"></path>
+    <path class="skin-dark" d="M980 414H1120V430H980Z"></path>
+    <path class="skin-dark" d="M506 234H566V430H506Z"></path>
+    <path class="in" d="M664 236H776V306H664ZM880 200H940V260H880Z"></path>
+  </g>
+
+  {/* Lines to the names; white where they cross red or black */}
+  {!empty && (
+    <g class="show">
+      <g data-edge="640">
+        <path class="lead" d="M650 320V414M650 430V460"></path>
+        <path class="lead on" d="M650 414V430"></path>
+        <circle class="key" cx="650" cy="320" r="5"></circle>
+      </g>
+      <g data-edge="784">
+        <path class="lead" d="M794 406V414M794 430V460"></path>
+        <path class="lead on" d="M794 376V406M794 414V430"></path>
+        <circle class="in" cx="794" cy="376" r="5"></circle>
+      </g>
+      <g data-edge="902">
+        <path class="lead" d="M914 484V528M914 540V556"></path>
+        <path class="lead on" d="M914 528V540"></path>
+        <circle class="key" cx="914" cy="484" r="5"></circle>
+      </g>
+      <g>
+        <path class="lead" d="M1070 387V414M1070 430V460"></path>
+        <path class="lead on" d="M1070 414V430"></path>
+        <circle class="key" cx="1070" cy="387" r="5"></circle>
+      </g>
+      <g class="pins narrow-only">
+        <g data-edge="640">
+          <circle cx="650" cy="478" r="16"></circle>
+          <text x="650" y="478">
+            1
+          </text>
+        </g>
+        <g data-edge="784">
+          <circle cx="794" cy="478" r="16"></circle>
+          <text x="794" y="478">
+            2
+          </text>
+        </g>
+        <g data-edge="902">
+          <circle cx="914" cy="574" r="16"></circle>
+          <text x="914" y="574">
+            3
+          </text>
+        </g>
+        <g>
+          <circle cx="1070" cy="478" r="16"></circle>
+          <text x="1070" y="478">
+            4
+          </text>
+        </g>
+        <g data-edge="690">
+          <circle cx="716" cy="256" r="16"></circle>
+          <text x="716" y="256">
+            5
+          </text>
+        </g>
+      </g>
+    </g>
+  )}
+</svg>

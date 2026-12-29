@@ -1,6 +1,6 @@
 ---
 import { Font } from 'astro:assets';
-import '../styles/global.css';
+import '../styles/cutaway.css';
 interface Props {
   title: string;
   description?: string;
@@ -15,7 +15,7 @@ const {
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const ogImage = new URL('/og.png', Astro.site);
 const ogImageAlt =
-  'サウナストーブのイラストと「必要になったら、自分で作る。」の文字が入ったhandismのトップページ';
+  'サウナ小屋の断面図と「必要になったら、自分で作る。」の文字が入ったhandismのトップページ';
 ---
 
 <!doctype html>
@@ -24,7 +24,7 @@ const ogImageAlt =
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#fff5e6" />
+    <meta name="theme-color" content="#e9ecee" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     {noindex ? (
@@ -43,7 +43,7 @@ const ogImageAlt =
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content={ogImageAlt} />
     <meta name="twitter:card" content="summary_large_image" />
-    <Font cssVariable="--font-line-seed" />
+    <Font cssVariable="--font-murecho" />
     <title>{title}</title>
     <slot name="head" />
   </head>

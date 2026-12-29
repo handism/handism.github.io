@@ -1,0 +1,15 @@
+---
+import { githubUrl } from '../data/links';
+// Set at build time; every deploy keeps the year current.
+const currentYear = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>© {currentYear} handism</span>
+    <a href={githubUrl} target="_blank" rel="noreferrer">
+      GitHub
+    </a>
+    <slot />
+  </div>
+</footer>

@@ -1,0 +1,50 @@
+---
+// Mini Brain as a building shaped like the phone. The question picks up the
+// matching notes in the search room before it reaches the model. The only
+// opening in the outer wall is for downloading the model.
+---
+
+<svg
+  viewBox="0 0 540 390"
+  role="img"
+  aria-label="スマホを4つの部屋に分けた断面図。チャットの質問は検索の部屋でメモと一緒になり、モデルへ届く。答えはチャットへ戻る。外の壁の口は、モデルの部屋の右に1つだけある"
+>
+  <rect class="earth" x="-500" y="350" width="1540" height="40"></rect>
+  <path class="cut" d="M105 14H435V350H105Z"></path>
+  <path
+    class="in"
+    d="M118 27H422V110H118ZM118 118H256V228H118ZM118 236H256V337H118ZM264 118H422V337H264Z"
+  ></path>
+  <!-- Openings: question down, notes up, on to the model, answer up, download -->
+  <path
+    class="in"
+    d="M224 109H252V119H224ZM196 227H224V237H196ZM255 174H265V210H255ZM344 109H386V119H344ZM421 274H436V318H421Z"
+  ></path>
+
+  <path class="part" d="M326 190H404V337H326Z"></path>
+  <path
+    class="key"
+    d="M134 321H240V337H134ZM134 301H240V317H134ZM134 281H240V297H134Z"
+  ></path>
+
+  <path class="flow" d="M238 72V192H302M210 282V192H302"></path>
+  <path class="key" d="M324 192 300 179V205Z"></path>
+  <path class="flow-back" d="M365 190V82"></path>
+  <path class="flow-back inner" d="M365 189V80"></path>
+  <path class="back-end" d="M365 60 352 83H378Z"></path>
+
+  <g class="name">
+    <text x="128" y="62">
+      チャット
+    </text>
+    <text x="128" y="153">
+      検索
+    </text>
+    <text x="128" y="268">
+      メモ
+    </text>
+    <text x="274" y="153">
+      モデル
+    </text>
+  </g>
+</svg>

@@ -15,14 +15,15 @@ await withBrowser(async (browser) => {
   });
   await page.goto(`${baseUrl}/`);
   await page.evaluate(() => document.fonts.ready);
-  await page.waitForTimeout(700);
+  // Wait for the cut and the steam to finish.
+  await page.waitForTimeout(3300);
   await page.screenshot({ path: join(output, 'home-desktop.png') });
   await page.locator('#work').scrollIntoViewIfNeeded();
   await page.waitForTimeout(800);
   await page.screenshot({ path: join(output, 'home-work.png') });
   await page.setViewportSize({ width: 375, height: 812 });
   await page.goto(`${baseUrl}/`);
-  await page.waitForTimeout(700);
+  await page.waitForTimeout(3300);
   await page.screenshot({ path: join(output, 'home-mobile.png') });
   console.log(`Screenshots saved to ${output}`);
 });

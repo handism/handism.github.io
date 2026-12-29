@@ -1,6 +1,4 @@
 import type { ImageMetadata } from 'astro';
-import type { ArtType } from './art';
-import { formatIndex } from '../utils/format';
 import saunaSimulatorShot from '../assets/projects/sauna-simulator.png';
 import saunaIttaShot from '../assets/projects/sauna-itta.png';
 import ouchiSaunaShot from '../assets/projects/ouchi-sauna.png';
@@ -17,10 +15,7 @@ interface ProjectData {
   ja: string;
   category: string;
   filter: 'Web' | 'AI' | 'Tools';
-  /** Card accent, chosen per project rather than by position in the list. */
-  tone: 'hot' | 'water' | 'pink' | 'yellow' | 'mint';
-  art: ArtType;
-  /** Screenshot of the public demo. Without one, the concept illustration is shown. */
+  /** Screenshot of the public demo. Without one, ProjectVisual.astro needs a drawing. */
   screenshot?: ImageMetadata;
   description: string;
   detail: string;
@@ -39,13 +34,11 @@ const projectData = [
     ja: '写真のような3DCGのサウナを、自宅で楽しめるWebアプリ',
     category: 'Webアプリ',
     filter: 'Web',
-    tone: 'hot',
-    art: 'sauna',
     screenshot: ouchiSaunaShot,
     description:
       '「サウナに行きたい、でも寒くて外に出たくない」から生まれた「おうちサウナ」。サウナ室・水風呂・外気浴を360度見渡しながら、ロウリュや薪の音を楽しめます。景色は夕暮れの海と冬の森の2種類です。',
     detail:
-      '寒い日に、家から出ずにサウナに入った気分を味わいたくて作りました。最初はイラスト版でしたが、「本当に中にいる感じ」を求めて、写実的な3DCGで作り直しました。きれいさと軽さを両立するため、時間のかかる光の計算はBlenderで先に済ませ、席ごとに360度の画像として書き出しています。ブラウザでは、その画像に湯気・炎・波・雪などの動きをWebGL2で重ねます。外部ライブラリは使わず、音もすべてWeb Audio APIでその場で作っています。一番難しかったのは、静止画の植物を自然に揺らすことです。最初は画像をゆがめて動かしたため、蜃気楼のように見えてしまいました。そこで、鉢植えは葉を1枚ずつ動かした96コマの画像に、冬の森は木ごとに根元から傾く動きに作り直しました。GitHub Pagesで公開中です。開発に使ったMacのChromeでは、毎秒60コマで動作しています。制作はClaude Codeと対話しながら進めました。今後は、サウナ→水風呂→外気浴を案内するセット機能の追加を検討しています。',
+      '寒い日に、家から出ずにサウナに入った気分を味わいたくて作りました。最初はイラスト版でしたが、「本当に中にいる感じ」を求めて、写実的な3DCGで作り直しました。きれいさと軽さを両立するため、時間のかかる光の計算はBlenderで先に済ませ、席ごとに360度の画像として書き出しています。ブラウザでは、その画像に湯気・炎・波・雪などの動きをWebGL2で重ねます。外部ライブラリは使わず、音もすべてWeb Audio APIでその場で作っています。一番難しかったのは、静止画の植物を自然に揺らすことです。最初は画像をゆがめて動かしたため、しんきろうのように見えてしまいました。そこで、鉢植えは葉を1枚ずつ動かした96コマの画像に、冬の森は木ごとに根元から傾く動きに作り直しました。GitHub Pagesで公開中です。開発に使ったMacのChromeでは、毎秒60コマで動作しています。制作はClaude Codeと対話しながら進めました。今後は、サウナ→水風呂→外気浴を案内するセット機能の追加を検討しています。',
     stack: [
       'JavaScript',
       'WebGL2 (GLSL)',
@@ -66,8 +59,6 @@ const projectData = [
     ja: '行ったサウナを日本地図で振り返る記録アプリ',
     category: 'Webアプリ',
     filter: 'Web',
-    tone: 'water',
-    art: 'map',
     screenshot: saunaIttaShot,
     description:
       '行ったサウナの記録は前からつけていたのですが、日本地図の上に並べて眺めたくなって作りました。行きたい場所も登録できます。',
@@ -86,8 +77,6 @@ const projectData = [
     ja: 'Obsidianのメモに自然言語で質問できるAndroidアプリ',
     category: 'Androidアプリ',
     filter: 'AI',
-    tone: 'pink',
-    art: 'brain',
     description:
       '普段のメモはObsidianに書いています。その中身を自然言語で探したかったのと、APIにお金をかけたくなかったので、端末内のローカルLLMで動くスマホアプリにしました。',
     detail:
@@ -105,8 +94,6 @@ const projectData = [
     ja: 'VS CodeでMarkdownのメモを取るための拡張機能',
     category: 'VS Code拡張',
     filter: 'Tools',
-    tone: 'yellow',
-    art: 'memo',
     description:
       'エディタを離れずにMarkdownでメモを取りたくて、拡張機能を自作しました。VS CodeとCursorで使え、ObsidianのVaultも保存先にできます。',
     detail:
@@ -124,8 +111,6 @@ const projectData = [
     ja: 'Mac内蔵のローカルLLMとVS Codeで会話する拡張機能',
     category: 'VS Code拡張',
     filter: 'AI',
-    tone: 'mint',
-    art: 'chat',
     description:
       'macOSにApple公式のオンデバイスモデル（Foundation Models）が入ったので、チャット形式で使いたくて作りました。APIキーも外部への通信も要りません。',
     detail:
@@ -143,8 +128,6 @@ const projectData = [
     ja: '家でサウナに行った気分を味わうWebアプリ',
     category: 'Webアプリ',
     filter: 'Web',
-    tone: 'hot',
-    art: 'sauna',
     screenshot: saunaSimulatorShot,
     description:
       '近所にサウナがないので、家でも手軽に「行った感」を味わいたくて作りました。サウナから水風呂、外気浴までの流れを、環境音とアニメーションで再現します。',
@@ -155,17 +138,12 @@ const projectData = [
 ] as const satisfies readonly ProjectData[];
 
 export type ProjectId = (typeof projectData)[number]['id'];
-export type Project = ProjectData & {
-  id: ProjectId;
-  /** Display number ("01"), taken from the order in the list. */
-  number: string;
-};
-export const projects: readonly Project[] = projectData.map((project, i) => ({
-  ...project,
-  number: formatIndex(i + 1),
-}));
+export type Project = ProjectData & { id: ProjectId };
+export const projects: readonly Project[] = projectData;
 export const projectCount = projects.length;
-export const projectCountLabel = formatIndex(projectCount);
+export const saunaCount = projects.filter((project) =>
+  project.title.includes('Sauna'),
+).length;
 export type ProjectFilter = 'All' | ProjectData['filter'];
 export const projectFilters: readonly ProjectFilter[] = [
   'All',
@@ -178,9 +156,7 @@ export const filterLabels: Record<ProjectFilter, string> = {
   AI: 'AI',
   Tools: '開発ツール',
 };
-export const filterCountLabel = (filter: ProjectFilter) =>
-  formatIndex(
-    filter === 'All'
-      ? projectCount
-      : projects.filter((project) => project.filter === filter).length,
-  );
+export const filterCount = (filter: ProjectFilter) =>
+  filter === 'All'
+    ? projectCount
+    : projects.filter((project) => project.filter === filter).length;

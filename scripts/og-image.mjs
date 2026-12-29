@@ -5,13 +5,18 @@ const baseUrl = process.env.BASE_URL ?? 'http://127.0.0.1:4321';
 const output = fromRoot('public/og.png');
 await withBrowser(async (browser) => {
   const page = await browser.newPage({
-    viewport: { width: 1200, height: 630 },
-    deviceScaleFactor: 1,
+    // The whole hero fits in 1360x714, which is scaled down to 1200x630.
+    viewport: { width: 1360, height: 714 },
+    deviceScaleFactor: 1200 / 1360,
     reducedMotion: 'reduce',
   });
   await page.goto(`${baseUrl}/`);
   await page.evaluate(() => document.fonts.ready);
-  await page.locator('.motion-toggle').evaluate((el) => el.remove());
+  // Leave out what only makes sense on the page itself.
+  await page.addStyleTag({
+    content:
+      '.site-header, .say .button, .move { display: none } main > .top { padding-top: 14px }',
+  });
   await page.screenshot({ path: output });
   console.log(`OG image saved to ${output}`);
 });

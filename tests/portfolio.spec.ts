@@ -1,19 +1,15 @@
 import { test, expect } from '@playwright/test';
 import process from 'node:process';
 
-test('homepage loads with the motion toggle', async ({ page }) => {
+test('homepage loads with a working filter and dialog', async ({ page }) => {
   const errors: string[] = [];
   page.on('pageerror', (error) => errors.push(error.message));
   const response = await page.goto('/');
   expect(response?.status()).toBe(200);
   await expect(page.locator('h1')).toContainText('自分で作る');
-  await page.getByRole('button', { name: '動きを停止', exact: true }).click();
-  await expect(page.locator('body')).toHaveClass(/motion-paused/);
-  await expect(page.locator('.motion-toggle .icon-play')).toBeVisible();
-  await expect(page.locator('.motion-toggle .icon-pause')).toBeHidden();
   await expect(
     page.getByRole('button', { name: 'Web', exact: true }),
-  ).toContainText('03');
+  ).toContainText('3');
   await page.getByRole('button', { name: '開発ツール', exact: true }).click();
   await expect(page.locator('.project:visible')).toHaveCount(1);
   await page.getByRole('button', { name: 'Memo Explorerの詳細を見る' }).click();
@@ -43,8 +39,7 @@ test('fonts come from this site and the footer is a landmark', async ({
   expect(
     await page.evaluate(() =>
       [...document.fonts].some(
-        (font) =>
-          font.family.includes('LINE Seed JP') && font.status === 'loaded',
+        (font) => font.family.includes('Murecho') && font.status === 'loaded',
       ),
     ),
   ).toBe(true);
@@ -67,15 +62,11 @@ test('every character is drawn with the site font', async ({
   await cdp.send('CSS.enable');
   for (const path of ['/', '/no-such-page/']) {
     await page.goto(path);
-    // Lay out the closed dialogs too, and leave out the drawn app screens,
-    // which use a monospace font on purpose.
+    // Lay out the closed dialogs too.
     await page.evaluate(() => {
       document
         .querySelectorAll('dialog')
         .forEach((dialog) => dialog.setAttribute('open', ''));
-      document
-        .querySelectorAll('.art:not(.art-hero)')
-        .forEach((art) => art.remove());
     });
     await page.evaluate(() => document.fonts.ready);
     const { root } = await cdp.send('DOM.getDocument');
@@ -88,10 +79,9 @@ test('every character is drawn with the site font', async ({
       const used = await cdp.send('CSS.getPlatformFontsForNode', { nodeId });
       used.fonts.forEach((font) => fonts.add(font.familyName));
     }
-    // Chrome names the heaviest weight "LINE Seed JP ExtraBold".
     expect(fonts.size, path).toBeGreaterThan(0);
     expect(
-      [...fonts].filter((name) => !name.startsWith('LINE Seed JP')),
+      [...fonts].filter((name) => !name.startsWith('Murecho')),
       path,
     ).toEqual([]);
   }
@@ -103,9 +93,7 @@ test('project dialogs open from and clear the URL hash', async ({ page }) => {
   await page.keyboard.press('Escape');
   await expect(page.getByRole('dialog')).toHaveCount(0);
   await expect(page).toHaveURL(/\/$/);
-  await page
-    .getByRole('button', { name: '関連作品「Mini Brain」を見る' })
-    .click();
+  await page.getByRole('button', { name: 'Mini Brainを見る' }).click();
   await expect(page.getByRole('dialog')).toContainText('Mini Brain');
   await expect(page).toHaveURL(/\/#mini-brain$/);
   await page.goto('/#apple-fm-chatui');
@@ -168,15 +156,6 @@ test('filters, details and keyboard focus', async ({ page }) => {
   await expect(open).toBeFocused();
   await page.getByRole('button', { name: /^すべて/ }).click();
   await expect(page.locator('.project:visible')).toHaveCount(6);
-  // The label stays fixed; only the pressed state changes.
-  const motion = page.getByRole('button', { name: '動きを停止', exact: true });
-  await expect(motion).toHaveAttribute('aria-pressed', 'false');
-  await motion.click();
-  await expect(page.locator('body')).toHaveClass(/motion-paused/);
-  await expect(motion).toHaveAttribute('aria-pressed', 'true');
-  await motion.click();
-  await expect(page.locator('body')).not.toHaveClass(/motion-paused/);
-  await expect(motion).toHaveAttribute('aria-pressed', 'false');
   expect(errors).toEqual([]);
 });
 
@@ -197,19 +176,15 @@ test('narrow viewport and reduced motion', async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 812 });
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/');
-  await expect(page.locator('.motion-toggle')).toBeDisabled();
-  await expect(page.locator('body')).toHaveClass(/motion-paused/);
-  await expect(page.locator('.hero .clock-hand')).toHaveCSS(
-    'animation-name',
-    'none',
-  );
+  for (const selector of ['#cutter', '.draw', '.names']) {
+    await expect(page.locator(selector)).toHaveCSS('animation-name', 'none');
+  }
   await page
     .getByRole('button', { name: 'Sauna Simulatorの詳細を見る' })
     .click();
   await expect(page.getByRole('dialog')).toBeVisible();
   await page.getByRole('button', { name: '詳細を閉じる' }).click();
   await expect(page.getByRole('dialog')).toHaveCount(0);
-  await expect(page.locator('.motion-toggle')).toBeInViewport();
 });
 
 test('the footer link returns to the very top with the header', async ({
@@ -230,7 +205,14 @@ test('the footer link returns to the very top with the header', async ({
 });
 
 test('removed design studies are not published', async ({ page }) => {
-  for (const path of ['/concepts/', '/lab/', '/editorial/', '/gallery/']) {
+  for (const path of [
+    '/concepts/',
+    '/lab/',
+    '/editorial/',
+    '/gallery/',
+    '/cutaway/',
+    '/orange-cut/',
+  ]) {
     const response = await page.goto(path);
     expect(response?.status()).toBe(404);
   }
@@ -247,15 +229,37 @@ test('a malformed URL hash does not break the page', async ({ page }) => {
   expect(errors).toEqual([]);
 });
 
-test('the "more" shortcut is a mouse-only span, not a focusable control', async ({
+test('the picture and title open the dialog and focus returns to the button', async ({
   page,
 }) => {
   await page.goto('/');
-  const more = page.locator('.project-more').first();
-  await expect(more).toHaveJSProperty('tagName', 'SPAN');
-  await expect(more).toHaveAttribute('aria-hidden', 'true');
-  await more.click();
-  await expect(page.getByRole('dialog')).toContainText('Ouchi Sauna');
+  const project = page.locator('.project').first();
+  for (const shortcut of ['.picture', 'h3 span']) {
+    await project.locator(shortcut).click();
+    await expect(page.getByRole('dialog')).toContainText('Ouchi Sauna');
+    await page.keyboard.press('Escape');
+    await expect(page.getByRole('dialog')).toHaveCount(0);
+    await expect(
+      page.getByRole('button', { name: 'Ouchi Saunaの詳細を見る' }),
+    ).toBeFocused();
+  }
+});
+
+test('the slider moves the cut and hides the names behind the wall', async ({
+  page,
+}) => {
+  await page.goto('/');
+  const slider = page.getByRole('slider', { name: '小屋を切る位置を動かす' });
+  const cutter = page.locator('#cutter');
+  await expect(cutter).toHaveAttribute('width', '2592');
+  await expect(page.locator('.names li').first()).toBeVisible();
+  await slider.focus();
+  await page.keyboard.press('End');
+  await expect(cutter).toHaveAttribute('width', '3136');
+  await expect(page.locator('.names li').first()).toBeHidden();
+  await page.keyboard.press('Home');
+  await expect(cutter).toHaveAttribute('width', '2470');
+  await expect(page.locator('.names li').first()).toBeVisible();
 });
 
 test('the sitemap lists the top page only and robots points to it', async ({

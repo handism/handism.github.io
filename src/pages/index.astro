@@ -1,26 +1,23 @@
 ---
 import Base from '../layouts/Base.astro';
-import Art from '../components/Art.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import ProjectDialog from '../components/ProjectDialog.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import SaunaSection from '../components/cutaway/SaunaSection.astro';
 import {
   projects,
   projectCount,
-  projectCountLabel,
   projectFilters,
-  filterCountLabel,
+  filterCount,
   filterLabels,
+  saunaCount,
   type ProjectId,
 } from '../data/projects';
 import { expertise } from '../data/expertise';
 import { githubRepositoriesUrl, githubUrl } from '../data/links';
-import { formatIndex, formatProjectCount } from '../utils/format';
-import ProjectCard from '../components/ProjectCard.astro';
-import ProjectDialog from '../components/ProjectDialog.astro';
-import MotionToggle from '../components/MotionToggle.astro';
-import Icon from '../components/Icon.astro';
+import { formatProjectCount } from '../utils/format';
 const projectTitle = (id: ProjectId) =>
   projects.find((project) => project.id === id)?.title;
-// Set at build time; every deploy keeps the footer year current.
-const currentYear = new Date().getFullYear();
 // Structured data so search engines can tie the page to its author and GitHub.
 const personJsonLd = {
   '@context': 'https://schema.org',
@@ -30,9 +27,14 @@ const personJsonLd = {
   url: Astro.site?.href,
   sameAs: [githubUrl],
 };
-const illustratedTitles = projects
-  .filter((project) => !project.screenshot)
-  .map((project) => project.title);
+// Names of the numbered parts. x and y are positions in the hero drawing;
+// `edge` is where the outer wall starts to cover the part.
+const parts = [
+  { name: '上の段', note: '90℃でいちばん熱い', x: 594, y: 468, edge: 640 },
+  { name: 'ストーブ', note: '石を熱くする', x: 752, y: 468, edge: 784 },
+  { name: '水風呂', note: '17℃、深さ90cm', x: 880, y: 564, edge: 902 },
+  { name: '外気浴', note: '椅子で休む', x: 1020, y: 468 },
+];
 ---
 
 <Base title="handism｜SREが自分用に作ったアプリとツール">
@@ -41,135 +43,130 @@ const illustratedTitles = projects
     type="application/ld+json"
     set:html={JSON.stringify(personJsonLd)}
   />
-  <header id="top" class="site-header">
-    <a class="wordmark" href="/">
-      <span class="wordmark-mark" aria-hidden="true">
-        <Icon name="onsen" />
-      </span>
-      handism
-    </a>
-    <nav aria-label="メインナビゲーション">
-      <a href="#work">
-        作ったもの <sup>{projectCountLabel}</sup>
+  <div id="top" class="top">
+    <header class="wrap site-header">
+      <a class="wordmark" href="/">
+        handism
       </a>
-      <a href="#about">自己紹介</a>
-      <a href={githubUrl} target="_blank" rel="noreferrer">
-        GitHub <Icon name="external" />
-      </a>
-    </nav>
-  </header>
-  <main id="main">
-    <section class="hero">
-      <div class="hero-copy">
-        <h1>
-          必要になったら、
-          <br />
-          <span class="hl">自分で作る。</span>
-        </h1>
-        <p class="hero-jp">
-          <span>handismです。</span>
-          <span>会社ではSREをしています。</span>
-        </p>
-        <p class="hero-description">
-          仕事の外では、自分で使うものだけを作っています。
-          <br class="desktop-only" />
-          なるべく手元のマシンで完結するものが好きです。
-        </p>
-        <a class="hero-cta pill" href="#work">
-          作ったものを見る
-          <Icon name="down" />
+      <nav aria-label="メインナビゲーション">
+        <a href="#work">作ったもの</a>
+        <a href="#about">自己紹介</a>
+        <a href={githubUrl} target="_blank" rel="noreferrer">
+          GitHub
         </a>
-      </div>
-      <Art type="stove" hero />
-    </section>
-    <section id="work" class="work section-wrap">
-      <div class="section-heading reveal">
-        <div>
-          <h2>作ったもの</h2>
+      </nav>
+    </header>
+  </div>
+  <main id="main">
+    <div class="top">
+      <div class="wrap hero">
+        <div class="say">
+          <h1>
+            必要になったら、
+            <br />
+            自分で作る。
+          </h1>
+          <p>
+            <span>handismです。会社ではSREをしています。</span>
+            <span>仕事の外では、自分で使うものだけを作っています。</span>
+            <span>近所にサウナがないので、サウナ関連のものが多めです。</span>
+          </p>
+          <a class="button" href="#work">
+            作ったものを見る
+          </a>
         </div>
-        <p>
-          <span class="visual-note">
-            ※ {illustratedTitles.join('・')}
-            の画像は、内容をイメージしたイラストです。
-          </span>
-        </p>
+        <SaunaSection />
+        <ol class="names">
+          {parts.map(({ name, note, x, y, edge }) => (
+            <li style={`--x:${x};--y:${y}`} data-edge={edge}>
+              <b>{name}</b>
+              {note}
+            </li>
+          ))}
+          <li class="narrow-only">
+            <b>蒸気</b>
+            天井から降りてくる
+          </li>
+        </ol>
+        <div class="move">
+          <label for="cut-position">小屋を切る位置を動かす</label>
+          <input
+            id="cut-position"
+            type="range"
+            min="470"
+            max="1136"
+            value="592"
+          />
+          <p>図の小屋は架空のもので、温度は目安です。</p>
+        </div>
       </div>
-      <div class="filter-row reveal">
+    </div>
+    <section id="work" class="wrap work">
+      <h2>
+        作った{projectCount}個のうち、{saunaCount}個がサウナ関連です
+      </h2>
+      <div class="filter-row">
         <div class="filters" role="group" aria-label="作品のカテゴリー">
           {projectFilters.map((filter, i) => (
             <button type="button" data-filter={filter} aria-pressed={i === 0}>
               {filterLabels[filter]}
-              <sup aria-hidden="true">{filterCountLabel(filter)}</sup>
+              <span aria-hidden="true">{filterCount(filter)}</span>
             </button>
           ))}
         </div>
-        <span class="mono result-count" aria-live="polite">
+        <span class="result-count" aria-live="polite">
           {formatProjectCount(projectCount)}
         </span>
       </div>
-      <div class="project-grid">
-        {projects.map((project) => (
-          <ProjectCard project={project} />
-        ))}
-      </div>
-      <a
-        class="all-projects"
-        href={githubRepositoriesUrl}
-        target="_blank"
-        rel="noreferrer"
-      >
-        すべてのリポジトリをGitHubで見る <Icon name="external" />
-      </a>
+      {projects.map((project) => (
+        <ProjectCard project={project} />
+      ))}
+      <p class="all-projects">
+        <a href={githubRepositoriesUrl} target="_blank" rel="noreferrer">
+          すべてのリポジトリをGitHubで見る
+        </a>
+      </p>
     </section>
-    <section id="about" class="about section-wrap">
-      <div class="about-intro reveal">
-        <h2>handismについて</h2>
-        <p class="about-lead">できるだけ、サーバーは立てたくない</p>
+    <section id="about" class="wrap about">
+      <div>
+        <h2>できるだけ、サーバーは立てたくない</h2>
         <p>
           Obsidianのメモを自然言語で探したい、行ったサウナを地図で眺めたい、といった自分の不便が出発点です。
         </p>
         <p>
-          サーバーを立てると攻撃への備えや費用が気になるので、できるだけローカルで動く形を選んでいます。近所にサウナがないので、サウナ関連のものが多めです。
+          サーバーを立てると攻撃への備えや費用が気になるので、できるだけローカルで動く形を選んでいます。
         </p>
-        <a class="pill" href={githubUrl} target="_blank" rel="noreferrer">
-          GitHub <Icon name="external" />
-        </a>
       </div>
-      <div class="expertise reveal">
-        <p class="eyebrow">使っている技術</p>
-        {expertise.map((item, i) => (
-          <div class="expertise-row">
-            <span class="mono">{formatIndex(i + 1)}</span>
-            <div>
-              <h3>{item.title}</h3>
-              <p>{item.stack}</p>
-              <small>{item.description}</small>
-            </div>
-            <button
-              type="button"
-              data-project={item.projectId}
-              aria-label={`関連作品「${projectTitle(item.projectId)}」を見る`}
-            >
-              <Icon name="right" />
-            </button>
-          </div>
-        ))}
+      <div>
+        <h3>使っている技術</h3>
+        <ul class="expertise">
+          {expertise.map((item) => (
+            <li>
+              <b>{item.title}</b>
+              <div>
+                <p class="stack">{item.stack}</p>
+                <p>{item.description}</p>
+                <button
+                  class="text-button"
+                  type="button"
+                  data-project={item.projectId}
+                >
+                  {projectTitle(item.projectId)}を見る
+                </button>
+              </div>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   </main>
-  <footer class="site-footer section-wrap">
-    <div class="footer-bottom">
-      <span>© {currentYear} handism</span>
-      <a href={githubUrl} target="_blank" rel="noreferrer">
-        GitHub <Icon name="external" />
-      </a>
-      <a href="#top">
-        ページ上部へ <Icon name="up" />
-      </a>
-    </div>
-  </footer>
-  <MotionToggle />
+  <SiteFooter>
+    <a href="#top">ページ上部へ</a>
+  </SiteFooter>
   {projects.map((project) => (
     <ProjectDialog project={project} />
   ))}
 </Base>
+<script>
+  import '../scripts/cut';
+</script>

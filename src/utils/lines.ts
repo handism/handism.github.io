@@ -4,6 +4,9 @@ const names = [
   'GitHub Pages',
   'GitHub Actions',
   'Claude Code',
+  'Google Cloud',
+  'Cloud Run',
+  'Cloud SQL',
   'MacBook Air',
   '水風呂',
 ];

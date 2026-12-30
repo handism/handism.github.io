@@ -65,8 +65,16 @@ const projectData = [
     description:
       '行ったサウナの記録は前からつけていたのですが、日本地図の上に並べて眺めたくなって作りました。行きたい場所も登録できます。',
     detail:
-      '最初はブラウザのローカルストレージに保存するだけのつもりでしたが、本業に活かせるかと思い、RailsとPostgreSQLのバックエンドを後から追加しました。GitHub Pagesのデモはオフラインで動き、APIを使うクラウド版と同じフロントエンドから生成しています。',
-    stack: ['Next.js', 'TypeScript', 'Rails', 'PostgreSQL', 'Leaflet'],
+      '最初はブラウザのローカルストレージに保存するだけのつもりでしたが、本業に活かせるかと思い、RailsとPostgreSQLのバックエンドを後から追加しました。GitHub Pagesのデモはオフラインで動き、APIを使うクラウド版と同じフロントエンドから生成しています。クラウド版は、Google CloudのCloud RunとCloud SQLで動かす構成をTerraformで書きました。Cloud Runは、アクセスがない間は0台まで減る設定です。GitHub Actionsからのデプロイでは、長期間使える鍵を置かず、データベースの変更が成功したときだけ新しい版に切り替えます。停止やエラーをメールで知らせる監視も、Terraformに含めています。',
+    stack: [
+      'Next.js',
+      'TypeScript',
+      'Rails',
+      'PostgreSQL',
+      'Leaflet',
+      'Google Cloud',
+      'Terraform',
+    ],
   },
   {
     id: 'mini-brain',

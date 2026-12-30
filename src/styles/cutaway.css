@@ -544,7 +544,7 @@ body:has(dialog[open]) {
 .dialog-copy {
   padding: 24px 32px 32px;
 }
-.dialog-copy .stack {
+.dialog-copy p + p {
   margin-top: 16px;
 }
 

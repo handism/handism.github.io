@@ -31,9 +31,11 @@ const { project } = Astro.props;
     <p class="project-ja">
       <Phrases text={project.ja} />
     </p>
-    <p>
-      <Prose text={project.detail} />
-    </p>
+    {project.detail.map((paragraph) => (
+      <p>
+        <Prose text={paragraph} />
+      </p>
+    ))}
     <p class="stack">
       <Phrases text={`使った技術：${project.stack.join('、')}`} />
     </p>

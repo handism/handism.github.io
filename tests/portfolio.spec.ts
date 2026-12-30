@@ -1,5 +1,6 @@
 import { test, expect } from '@playwright/test';
 import process from 'node:process';
+import { splitProse } from '../src/utils/lines';
 
 test('homepage loads with a working filter and dialog', async ({ page }) => {
   const errors: string[] = [];
@@ -175,6 +176,30 @@ test('no horizontal scrolling at common phone widths', async ({ page }) => {
       `${width}px wide`,
     ).toBe(true);
   }
+});
+
+test('body text marks the pieces that must not be split', () => {
+  // The browser test below only sees pieces that are already marked, so it
+  // would still pass if a name were no longer marked at all.
+  const kept = (text: string) => {
+    const pieces = splitProse(text);
+    expect(pieces.join('')).toBe(text);
+    return pieces.filter((_, i) => i % 2);
+  };
+  // Names with a space, and the last few words of the paragraph.
+  expect(kept('VS Codeで書き、GitHub Actionsで確認しています。')).toEqual([
+    'VS Code',
+    'GitHub Actions',
+    '確認しています。',
+  ]);
+  // Katakana words up to five characters; longer ones may be split.
+  expect(kept('サウナのアプリケーションとブラウザを、水風呂の後に')).toEqual([
+    'サウナ',
+    'ブラウザ',
+    '水風呂',
+  ]);
+  // Without a good place to start, the last five characters stay together.
+  expect(kept('とてもおもしろいです。')).toEqual(['しろいです。']);
 });
 
 test('phrases and names stay on one line', async ({ page }) => {

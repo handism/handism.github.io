@@ -2,7 +2,7 @@
 // A sauna hut cut lengthwise, at 100 units to the meter. Red is only used for
 // cut faces, black only for the stove and its steam. Thick walls insulate.
 // When a room or a part moves here, update src/data/sauna.ts as well.
-import { cut, parts, wallLeft, wallWidth } from '../../data/sauna';
+import { cut, openingLeft, parts, wallLeft, wallWidth } from '../../data/sauna';
 interface Props {
   /** The 404 page shows the same hut with nothing in it. */
   empty?: boolean;
@@ -24,22 +24,41 @@ const label = empty
         height="800"
       ></rect>
     </clipPath>
+    <!-- The rest. Without it, thin red lines show along the outer wall. -->
+    <clipPath id="inside">
+      <rect
+        id="opening"
+        x={openingLeft(cut.start)}
+        y="-80"
+        width="3000"
+        height="800"
+      ></rect>
+    </clipPath>
   </defs>
   <rect class="earth" x="-3000" y="430" width="7000" height="300"></rect>
 
   <!-- Cut faces: roof, outer walls, floor, footings and the sunken bath.
        The right wall stops at 214, leaving a doorway to the deck. -->
-  <path
-    class="cut"
-    d="M456 112 1132 44V66L980 81.300V214H972V414H1120V456H1096V430H972V540H856V430H504V456H480V131.600L456 134Z"
-  ></path>
-  <path class="in" d="M488 130.800 972 82.100V414H488Z"></path>
-  <!-- Bath -->
-  <path class="in" d="M868 413H960V528H868Z"></path>
-  {!empty && <path class="part" d="M869 440H959V527H869Z" />}
-  <!-- Sauna room, with thicker walls -->
-  <path class="cut" d="M592 174H848V430H592Z"></path>
-  <path class="in" d="M608 190H832V414H608Z"></path>
+  <g clip-path="url(#inside)">
+    <path
+      class="cut"
+      d="M456 112 1132 44V66L980 81.300V214H972V414H1120V456H1096V430H972V540H856V430H504V456H480V131.600L456 134Z"
+    ></path>
+    <path class="in" d="M488 130.800 972 82.100V414H488Z"></path>
+    <!-- Bath -->
+    <path class="in" d="M868 413H960V528H868Z"></path>
+    {!empty && <path class="part" d="M869 440H959V527H869Z" />}
+    <!-- Sauna room, with thicker walls -->
+    <path class="cut" d="M592 174H848V430H592Z"></path>
+    <path class="in" d="M608 190H832V414H608Z"></path>
+    <!-- Holes for the chimney; the upper one ends at the slope of the roof. -->
+    {!empty && (
+      <path
+        class="in"
+        d="M800 173H826V191H800ZM800 77.400 826 74.800V102H800Z"
+      />
+    )}
+  </g>
 
   {!empty && (
     <>
@@ -59,8 +78,7 @@ const label = empty
         d="M1046 392H1053V413H1046ZM1086 392H1093V413H1086ZM1002 330 1012 325 1047 382H1100V392H1040Z"
       ></path>
 
-      {/* Stove, stones and chimney. The chimney passes through open holes. */}
-      <path class="in" d="M800 173H826V191H800ZM800 74H826V102H800Z"></path>
+      {/* Stove, stones and chimney */}
       <path
         class="key"
         d="M764 344H824V406H818V414H810V406H778V414H770V406H764ZM806 10H820V346H806ZM800 4H826V12H800Z"

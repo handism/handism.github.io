@@ -240,7 +240,7 @@ test('narrow viewport and reduced motion', async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 812 });
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/');
-  for (const selector of ['#cutter', '.draw', '.names']) {
+  for (const selector of ['#cutter', '#opening', '.draw', '.names']) {
     await expect(page.locator(selector)).toHaveCSS('animation-name', 'none');
   }
   await page
@@ -349,18 +349,43 @@ test('the slider moves the cut and hides the names behind the wall', async ({
   await page.goto('/');
   const slider = page.getByRole('slider', { name: '小屋を切る位置を動かす' });
   const cutter = page.locator('#cutter');
+  const opening = page.locator('#opening');
   await expect(cutter).toHaveAttribute('width', '2592');
+  await expect(opening).toHaveAttribute('x', '591');
   await expect(slider).toHaveAttribute('aria-valuetext', 'サウナ室、18%');
   await expect(page.locator('.names li').first()).toBeVisible();
   await slider.focus();
   await page.keyboard.press('End');
   await expect(cutter).toHaveAttribute('width', '3136');
+  await expect(opening).toHaveAttribute('x', '1135');
   await expect(slider).toHaveAttribute('aria-valuetext', '外のデッキ、100%');
   await expect(page.locator('.names li').first()).toBeHidden();
   await page.keyboard.press('Home');
   await expect(cutter).toHaveAttribute('width', '2470');
   await expect(slider).toHaveAttribute('aria-valuetext', '更衣室、0%');
   await expect(page.locator('.names li').first()).toBeVisible();
+});
+
+test('phones keep the filters and the actions of a project in one row', async ({
+  page,
+}) => {
+  await page.goto('/');
+  for (const width of [360, 375, 430]) {
+    await page.setViewportSize({ width, height: 812 });
+    const rows = await page.evaluate(() =>
+      [...document.querySelectorAll('.filters, .project .actions')].map(
+        (row) => {
+          const centers = [...row.children].map((item) => {
+            const { top, height } = item.getBoundingClientRect();
+            return top + height / 2;
+          });
+          return Math.max(...centers) - Math.min(...centers);
+        },
+      ),
+    );
+    expect(rows.length).toBeGreaterThan(1);
+    expect(Math.max(...rows), `${width}px`).toBeLessThan(2);
+  }
 });
 
 test('the sitemap lists the top page only and robots points to it', async ({

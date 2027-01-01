@@ -8,6 +8,8 @@ export const cut = { min: 470, max: 1136, start: 592 };
 export const wallLeft = -2000;
 /** The outer wall is visible from there up to the cut position. */
 export const wallWidth = (position: number) => position - wallLeft;
+/** The cut faces start just behind the edge of the wall, to leave no gap. */
+export const openingLeft = (position: number) => position - 1;
 
 /** Where each place ends, from left to right. */
 export const places = [

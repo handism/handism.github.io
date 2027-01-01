@@ -57,8 +57,8 @@ const personJsonLd = {
         <div class="say">
           <p>
             <Phrases text="handismです。会社ではSREをしています。" />
-            <Phrases text="仕事の外では、自分で使うものだけを作っています。" />
-            <Phrases text="サウナやメモのアプリ、|VS Code拡張などです。" />
+            <Phrases text="仕事の外で作っているのは、自分で使うものだけです。" />
+            <Phrases text="サウナやメモのアプリ、|VS Code拡張などがあります。" />
           </p>
           <a class="button" href="#work">
             作ったものを見る
@@ -103,6 +103,7 @@ const personJsonLd = {
             </button>
           ))}
         </div>
+        <!-- Only read aloud: the buttons already show the numbers. -->
         <span class="result-count" aria-live="polite">
           {formatProjectCount(projectCount)}
         </span>

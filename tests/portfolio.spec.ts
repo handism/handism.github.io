@@ -250,7 +250,7 @@ test('body text marks the pieces that must not be split', () => {
     expect(pieces.join('')).toBe(text);
     return pieces.filter((_, i) => i % 2);
   };
-  // Names with a space, and the last few words of the paragraph.
+  // Names with a space, and the last few words of the sentence.
   expect(kept('VS Codeで書き、GitHub Actionsで確認しています。')).toEqual([
     'VS Code',
     'GitHub Actions',
@@ -264,6 +264,10 @@ test('body text marks the pieces that must not be split', () => {
   ]);
   // Without a good place to start, the last five characters stay together.
   expect(kept('とてもおもしろいです。')).toEqual(['しろいです。']);
+  // Every sentence of a paragraph, not only the last one.
+  expect(
+    kept('寒い日のためのサウナです。別の拡張機能にしました。次も作ります。'),
+  ).toEqual(['サウナです。', 'にしました。', '次も作ります。']);
 });
 
 test('phrases and names stay on one line', async ({ page }) => {
@@ -426,6 +430,52 @@ test('the slider moves the cut and hides the names behind the wall', async ({
   await expect(page.locator('.names li').first()).toBeVisible();
 });
 
+test('the hut is cut right below the slider', async ({ page }) => {
+  await page.goto('/');
+  const slider = page.locator('#cut-position');
+  for (const width of [901, 1024, 1168, 1440]) {
+    await page.setViewportSize({ width, height: 800 });
+    for (const position of [470, 592, 800, 1136]) {
+      await slider.fill(String(position));
+      const { thumb, line, cut } = await slider.evaluate((element) => {
+        const input = element as HTMLInputElement;
+        const { left, width } = input.getBoundingClientRect();
+        const [value, min, max] = [input.value, input.min, input.max].map(
+          Number,
+        );
+        const svg = document.querySelector('.sauna')!.getBoundingClientRect();
+        const guide = document.querySelector<SVGPathElement>('#guide')!;
+        return {
+          // The thumb is 16px wide and stays inside the slider.
+          thumb: left + 8 + ((value - min) / (max - min)) * (width - 16),
+          line: guide.getBoundingClientRect().left,
+          cut: svg.left + (value * svg.width) / 1120,
+        };
+      });
+      expect(Math.abs(thumb - cut), `${position}, ${width}px`).toBeLessThan(1);
+      expect(Math.abs(line - cut), `${position}, ${width}px`).toBeLessThan(2);
+    }
+    expect(await fitsWidth(page), `${width}px`).toBe(true);
+  }
+});
+
+test('the slider on phones skips the part outside the screen', async ({
+  page,
+}) => {
+  await page.goto('/');
+  const slider = page.locator('#cut-position');
+  await slider.fill('470');
+  await page.setViewportSize({ width: 390, height: 844 });
+  await expect(slider).toHaveAttribute('min', '560');
+  await expect(slider).toHaveValue('560');
+  await expect(page.locator('#cutter')).toHaveAttribute('width', '2560');
+  // The line has no width, which toBeVisible() would take for hidden.
+  await expect(page.locator('#guide')).toHaveCSS('display', 'none');
+  await page.setViewportSize({ width: 1024, height: 768 });
+  await expect(slider).toHaveAttribute('min', '470');
+  await expect(page.locator('#guide')).not.toHaveCSS('display', 'none');
+});
+
 test('phones keep the filters and the actions of a project in one row', async ({
   page,
 }) => {
@@ -493,7 +543,7 @@ test('phones show the hut and slider without the part names', async ({
   await expect(page.locator('.names')).toBeHidden();
   await expect(page.locator('.leads')).toBeHidden();
   await expect(page.locator('.temperature-note')).toBeHidden();
-  expect(await page.locator('.move p').innerText()).toBe(
+  expect(await page.locator('.hut-note').innerText()).toBe(
     '図の小屋は架空のものです。',
   );
   await page.setViewportSize({ width: 768, height: 1024 });

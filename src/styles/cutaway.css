@@ -12,6 +12,7 @@
   --skin-dark: #7c888f;
   --part: #d5dbdf;
   --margin: 24px;
+  --track: 2px;
 }
 * {
   box-sizing: border-box;
@@ -263,17 +264,25 @@ nav {
 .names .narrow-only {
   display: none;
 }
+/* Right above the hut. The middle of the 16px thumb runs from --min to --max of
+   the drawing, so the hut is always cut right below it. */
 .move {
+  --unit: calc((100% - 2 * var(--margin)) / 1120);
   position: absolute;
-  bottom: 24px;
-  left: var(--margin);
-  width: 340px;
+  top: 0;
+  left: calc(var(--margin) + var(--unit) * var(--min) - 8px);
+  width: calc(var(--unit) * (var(--max) - var(--min)) + 16px);
   font-size: 15px;
 }
 .move label {
   font-weight: 500;
 }
-.move p {
+/* In the ground below the text, which starts 500 units down. */
+.hut-note {
+  position: absolute;
+  top: 0;
+  left: var(--margin);
+  margin-top: calc((100% - 2 * var(--margin)) * 500 / 1120 + 36px);
   color: var(--sub);
   font-size: 14px;
 }
@@ -281,24 +290,23 @@ input[type='range'] {
   display: block;
   width: 100%;
   height: 44px;
-  margin-block: 4px;
   outline-offset: 0;
   appearance: none;
   background: none;
   cursor: ew-resize;
 }
 input::-webkit-slider-runnable-track {
-  height: 3px;
+  height: var(--track);
   background: var(--ink);
 }
 input::-moz-range-track {
-  height: 3px;
+  height: var(--track);
   background: var(--ink);
 }
 input::-webkit-slider-thumb {
   width: 16px;
   height: 36px;
-  margin-top: -17px;
+  margin-top: calc((var(--track) - 36px) / 2);
   border-radius: 2px;
   appearance: none;
   background: var(--ink);
@@ -447,7 +455,8 @@ figcaption {
 .project-ja {
   margin: 4px 0 16px;
   font-size: 20px;
-  font-weight: 700;
+  /* Lighter than the project name right above it. */
+  font-weight: 500;
   line-height: 1.6;
 }
 .actions {
@@ -579,6 +588,8 @@ body:has(dialog[open]) {
 }
 .dialog-copy .project-ja {
   margin-top: 4px;
+  /* The heading of the text: the name is in the bar at the top. */
+  font-weight: 700;
 }
 
 /* The names no longer fit beside the drawing: use numbers and a list */
@@ -650,16 +661,6 @@ body:has(dialog[open]) {
   .names .covered {
     visibility: visible;
   }
-  .move {
-    position: static;
-    width: auto;
-    margin-inline: calc(-1 * var(--margin));
-    padding: 16px var(--margin) 24px;
-    background: var(--earth);
-  }
-  .move input {
-    max-width: 480px;
-  }
   .project {
     gap: 40px;
   }
@@ -673,9 +674,40 @@ body:has(dialog[open]) {
     grid-template-columns: repeat(5, auto);
     column-gap: 16px;
     justify-content: space-between;
+    padding-bottom: 24px;
+  }
+}
+@media (min-width: 901px) {
+  .move label {
+    position: absolute;
+    right: calc(100% + 16px);
+    line-height: 44px;
+    white-space: nowrap;
   }
 }
 @media (max-width: 900px) {
+  :root {
+    --track: 3px;
+  }
+  /* The text is above the hut here, so the slider goes below it. */
+  #guide {
+    display: none;
+  }
+  .move,
+  .hut-note {
+    position: static;
+    width: auto;
+    margin: 0 calc(-1 * var(--margin));
+    padding: 16px var(--margin) 0;
+    background: var(--earth);
+  }
+  .move input {
+    max-width: 480px;
+    margin-top: 4px;
+  }
+  .hut-note {
+    padding-block: 4px 24px;
+  }
   .say {
     position: static;
     width: auto;

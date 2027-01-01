@@ -15,7 +15,7 @@ await withBrowser(async (browser) => {
   // Leave out what only makes sense on the page itself.
   await page.addStyleTag({
     content:
-      '.site-header, .say .button, .move { display: none } main > .top { padding-top: 14px }',
+      '.site-header, .say .button, .move, #guide, .hut-note { display: none } main > .top { padding-top: 14px }',
   });
   await page.screenshot({ path: output });
   console.log(`OG image saved to ${output}`);

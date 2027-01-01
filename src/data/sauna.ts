@@ -3,6 +3,8 @@
 
 /** Where the slider can cut the hut; it starts at the wall of the sauna room. */
 export const cut = { min: 470, max: 1136, start: 592 };
+/** Phones crop the drawing here, so cutting further left would show nothing. */
+export const phoneCutMin = 560;
 
 /** Left end of the outer wall, far outside the drawing. */
 export const wallLeft = -2000;
@@ -10,6 +12,12 @@ export const wallLeft = -2000;
 export const wallWidth = (position: number) => position - wallLeft;
 /** The cut faces start just behind the edge of the wall, to leave no gap. */
 export const openingLeft = (position: number) => position - 1;
+/** Line from the slider above the hut down to the roof where it is cut. */
+export const guidePath = (position: number) => {
+  // The roof falls 68 units from its right end at 1132 to its left end at 456.
+  const roof = 44 + ((1132 - Math.min(position, 1132)) * 68) / 676;
+  return `M${position} -30V${roof.toFixed(1)}`;
+};
 
 /** Where each place ends, from left to right. */
 export const places = [

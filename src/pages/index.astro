@@ -75,7 +75,7 @@ const personJsonLd = {
             </li>
           ))}
         </ol>
-        <div class="move">
+        <div class="move" style={`--min:${cut.min};--max:${cut.max}`}>
           <label for="cut-position">小屋を切る位置を動かす</label>
           <input
             id="cut-position"
@@ -84,10 +84,10 @@ const personJsonLd = {
             max={cut.max}
             value={cut.start}
           />
-          <!-- A line break inside this sentence would show up as a space. -->
-          <!-- prettier-ignore -->
-          <p>図の小屋は架空のもの<span class="temperature-note">で、温度は目安</span>です。</p>
         </div>
+        <!-- A line break inside this sentence would show up as a space. -->
+        <!-- prettier-ignore -->
+        <p class="hut-note">図の小屋は架空のもの<span class="temperature-note">で、温度は目安</span>です。</p>
       </div>
     </div>
     <section id="work" class="wrap work">

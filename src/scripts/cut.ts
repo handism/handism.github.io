@@ -1,9 +1,17 @@
-import { openingLeft, places, wallWidth } from '../data/sauna';
+import {
+  cut,
+  guidePath,
+  openingLeft,
+  phoneCutMin,
+  places,
+  wallWidth,
+} from '../data/sauna';
 
 // Moves the edge of the hut's outer wall with the slider in the hero.
 const input = document.querySelector<HTMLInputElement>('#cut-position');
 const cutter = document.querySelector('#cutter');
 const opening = document.querySelector('#opening');
+const guide = document.querySelector('#guide');
 const covered = document.querySelectorAll<HTMLElement | SVGElement>(
   '[data-edge]',
 );
@@ -18,6 +26,7 @@ const moveCut = () => {
   const position = Number(input.value);
   cutter.setAttribute('width', String(wallWidth(position)));
   opening.setAttribute('x', String(openingLeft(position)));
+  guide?.setAttribute('d', guidePath(position));
   input.setAttribute(
     'aria-valuetext',
     describe(position, Number(input.min), Number(input.max)),
@@ -26,5 +35,12 @@ const moveCut = () => {
     part.classList.toggle('covered', position > Number(part.dataset.edge)),
   );
 };
+// The same width as in cutaway.css, where the left of the drawing is cropped.
+const phone = window.matchMedia('(max-width: 700px)');
+const setRange = () => {
+  if (input) input.min = String(phone.matches ? phoneCutMin : cut.min);
+  moveCut();
+};
 input?.addEventListener('input', moveCut);
-moveCut();
+phone.addEventListener('change', setRange);
+setRange();

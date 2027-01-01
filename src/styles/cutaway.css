@@ -209,25 +209,31 @@ nav {
 .sauna {
   overflow: visible;
 }
+/* Stands beside the hut, 40px above the ground, which the drawing has 500 of
+   its 1120 units of width below its top. */
 .say {
   position: absolute;
-  top: 24px;
+  top: 0;
   left: var(--margin);
   z-index: 1;
   width: 440px;
+  margin-top: calc((100% - 2 * var(--margin)) * 500 / 1120 - 40px);
+  transform: translateY(-100%);
 }
 /* The heading of the 404 page; the top page has none in the hero. */
 .say h1 {
-  /* Wider than the text below it; the roof of the hut starts lower down. */
-  width: max-content;
   font-size: 46px;
   line-height: 1.4;
 }
 .say p {
-  margin: 12px 0 24px;
-  /* One sentence of 24 characters fits on a line. */
+  margin-bottom: 28px;
+  /* With the button, as tall as the hut from the eaves to the ground. */
+  font-size: 22px;
+  line-height: 1.7;
+}
+.say h1 + p {
+  margin-top: 12px;
   font-size: 18px;
-  line-height: 1.8;
 }
 .say .phrases {
   display: block;
@@ -580,6 +586,9 @@ body:has(dialog[open]) {
     font-size: min(46px, 4vw);
   }
   .say p {
+    font-size: min(22px, 2.1vw);
+  }
+  .say h1 + p {
     font-size: 17px;
   }
   .names {
@@ -643,10 +652,17 @@ body:has(dialog[open]) {
     position: static;
     width: auto;
     max-width: 560px;
+    margin-top: 0;
     padding-top: 8px;
+    transform: none;
   }
   .say h1 {
     font-size: 40px;
+  }
+  .say p {
+    margin: 12px 0 24px;
+    font-size: 17px;
+    line-height: 1.8;
   }
   /* Crop the empty left side of the drawing: 800 of its 1120 units remain. */
   .sauna {
@@ -679,7 +695,8 @@ body:has(dialog[open]) {
   .say h1 {
     font-size: min(32px, 7.4vw);
   }
-  .say p {
+  .say p,
+  .say h1 + p {
     font-size: min(17px, 5.2vw);
   }
   /* 560 units remain: the sauna room, the bath and the deck. */

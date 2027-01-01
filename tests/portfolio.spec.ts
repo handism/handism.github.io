@@ -1,10 +1,28 @@
-import { test, expect } from '@playwright/test';
+import { test, expect, type Page } from '@playwright/test';
 import process from 'node:process';
 import { splitProse } from '../src/utils/lines';
 
-test('homepage loads with a working filter and dialog', async ({ page }) => {
+/** Messages of the script errors on the page from now on. */
+const collectErrors = (page: Page) => {
   const errors: string[] = [];
   page.on('pageerror', (error) => errors.push(error.message));
+  return errors;
+};
+
+/** Shows every dialog at once, so that closed ones are laid out too. */
+const layOutDialogs = (page: Page) =>
+  page.evaluate(() =>
+    document
+      .querySelectorAll('dialog')
+      .forEach((dialog) => dialog.setAttribute('open', '')),
+  );
+
+/** Whether the page is no wider than the screen. */
+const fitsWidth = (page: Page) =>
+  page.evaluate(() => document.documentElement.scrollWidth <= innerWidth);
+
+test('homepage loads with a working filter and dialog', async ({ page }) => {
+  const errors = collectErrors(page);
   const response = await page.goto('/');
   expect(response?.status()).toBe(200);
   await expect(page.locator('h1')).toHaveText('handism');
@@ -22,11 +40,7 @@ test('homepage loads with a working filter and dialog', async ({ page }) => {
   await expect(page.getByRole('dialog')).toBeVisible();
   await page.keyboard.press('Escape');
   await page.setViewportSize({ width: 375, height: 812 });
-  expect(
-    await page.evaluate(
-      () => document.documentElement.scrollWidth <= innerWidth,
-    ),
-  ).toBe(true);
+  expect(await fitsWidth(page)).toBe(true);
   expect(errors).toEqual([]);
 });
 
@@ -69,12 +83,7 @@ test('every character is drawn with the site font', async ({
   await cdp.send('CSS.enable');
   for (const path of ['/', '/no-such-page/']) {
     await page.goto(path);
-    // Lay out the closed dialogs too.
-    await page.evaluate(() => {
-      document
-        .querySelectorAll('dialog')
-        .forEach((dialog) => dialog.setAttribute('open', ''));
-    });
+    await layOutDialogs(page);
     await page.evaluate(() => document.fonts.ready);
     const { root } = await cdp.send('DOM.getDocument');
     const { nodeIds } = await cdp.send('DOM.querySelectorAll', {
@@ -140,8 +149,7 @@ test('the back button closes a dialog opened from the page', async ({
 });
 
 test('filters, details and keyboard focus', async ({ page }) => {
-  const errors: string[] = [];
-  page.on('pageerror', (error) => errors.push(error.message));
+  const errors = collectErrors(page);
   await page.goto('/');
   await page.getByRole('button', { name: 'AI', exact: true }).click();
   await expect(page.locator('.project:visible')).toHaveCount(2);
@@ -170,12 +178,7 @@ test('no horizontal scrolling at common phone widths', async ({ page }) => {
   await page.goto('/');
   for (const width of [320, 360, 375, 390, 414, 430]) {
     await page.setViewportSize({ width, height: 812 });
-    expect(
-      await page.evaluate(
-        () => document.documentElement.scrollWidth <= innerWidth,
-      ),
-      `${width}px wide`,
-    ).toBe(true);
+    expect(await fitsWidth(page), `${width}px wide`).toBe(true);
   }
 });
 
@@ -207,12 +210,7 @@ test('phrases and names stay on one line', async ({ page }) => {
   for (const path of ['/', '/no-such-page/']) {
     await page.goto(path);
     await page.evaluate(() => document.fonts.ready);
-    // Lay out the closed dialogs too.
-    await page.evaluate(() =>
-      document
-        .querySelectorAll('dialog')
-        .forEach((dialog) => dialog.setAttribute('open', '')),
-    );
+    await layOutDialogs(page);
     for (const width of [320, 375, 768, 1024, 1440]) {
       await page.setViewportSize({ width, height: 812 });
       const { count, broken } = await page.evaluate(() => {
@@ -285,8 +283,7 @@ test('removed design studies are not published', async ({ page }) => {
 });
 
 test('a malformed URL hash does not break the page', async ({ page }) => {
-  const errors: string[] = [];
-  page.on('pageerror', (error) => errors.push(error.message));
+  const errors = collectErrors(page);
   for (const hash of ['/#%', '/#%E3%81']) {
     await page.goto(hash);
     await expect(page.locator('h1')).toHaveText('handism');

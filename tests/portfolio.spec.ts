@@ -250,7 +250,7 @@ test('body text marks the pieces that must not be split', () => {
     expect(pieces.join('')).toBe(text);
     return pieces.filter((_, i) => i % 2);
   };
-  // Names with a space, and the last few words of the paragraph.
+  // Names with a space, and the last few words of the sentence.
   expect(kept('VS Codeで書き、GitHub Actionsで確認しています。')).toEqual([
     'VS Code',
     'GitHub Actions',
@@ -264,6 +264,10 @@ test('body text marks the pieces that must not be split', () => {
   ]);
   // Without a good place to start, the last five characters stay together.
   expect(kept('とてもおもしろいです。')).toEqual(['しろいです。']);
+  // Every sentence of a paragraph, not only the last one.
+  expect(
+    kept('寒い日のためのサウナです。別の拡張機能にしました。次も作ります。'),
+  ).toEqual(['サウナです。', 'にしました。', '次も作ります。']);
 });
 
 test('phrases and names stay on one line', async ({ page }) => {

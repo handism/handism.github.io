@@ -447,7 +447,8 @@ figcaption {
 .project-ja {
   margin: 4px 0 16px;
   font-size: 20px;
-  font-weight: 700;
+  /* Lighter than the project name right above it. */
+  font-weight: 500;
   line-height: 1.6;
 }
 .actions {
@@ -579,6 +580,8 @@ body:has(dialog[open]) {
 }
 .dialog-copy .project-ja {
   margin-top: 4px;
+  /* The heading of the text: the name is in the bar at the top. */
+  font-weight: 700;
 }
 
 /* The names no longer fit beside the drawing: use numbers and a list */

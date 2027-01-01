@@ -12,9 +12,9 @@ const names = [
 ];
 /** Katakana words up to five characters; longer ones would leave uneven lines. */
 const shortKatakana = '(?<![ァ-ヶー])[ァ-ヶー]{2,5}(?![ァ-ヶー])';
-/** The last few words, so that a paragraph never ends with only "です。". */
+/** The last few words of each sentence, so that no line starts with "す。". */
 const ending =
-  '(?<=[ぁ-ん、。])[^ぁ-ん、。「」（）][^、。「」（）]{4,7}。$|.{5}。$';
+  '(?<=[ぁ-ん、。])[^ぁ-ん、。「」（）][^、。「」（）]{4,7}。|[^、。]{1,5}。';
 const unbreakable = new RegExp(
   `(${[ending, ...names, shortKatakana].join('|')})`,
 );

@@ -193,6 +193,7 @@ svg {
 /* The site name is the h1 of the top page. */
 .wordmark a {
   display: block;
+  line-height: 1.4;
 }
 nav a {
   white-space: nowrap;
@@ -215,7 +216,8 @@ nav {
   z-index: 1;
   width: 440px;
 }
-h1 {
+/* The heading of the 404 page; the top page has none in the hero. */
+.say h1 {
   /* Wider than the text below it; the roof of the hut starts lower down. */
   width: max-content;
   font-size: 46px;
@@ -574,7 +576,7 @@ body:has(dialog[open]) {
   .say {
     width: 38%;
   }
-  h1 {
+  .say h1 {
     font-size: min(46px, 4vw);
   }
   .say p {
@@ -643,7 +645,7 @@ body:has(dialog[open]) {
     max-width: 560px;
     padding-top: 8px;
   }
-  h1 {
+  .say h1 {
     font-size: 40px;
   }
   /* Crop the empty left side of the drawing: 800 of its 1120 units remain. */
@@ -674,7 +676,7 @@ body:has(dialog[open]) {
     gap: 16px;
     font-size: 15px;
   }
-  h1 {
+  .say h1 {
     font-size: min(32px, 7.4vw);
   }
   .say p {

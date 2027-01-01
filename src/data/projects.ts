@@ -58,7 +58,7 @@ const projectData = [
     id: 'sauna-itta',
     repo: 'sauna-itta',
     action: {
-      label: 'デモを試す',
+      label: 'ブラウザで試す',
       href: 'https://handism.github.io/sauna-itta/',
     },
     title: 'Sauna Itta',

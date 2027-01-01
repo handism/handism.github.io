@@ -1,8 +1,9 @@
-import { places, wallWidth } from '../data/sauna';
+import { openingLeft, places, wallWidth } from '../data/sauna';
 
 // Moves the edge of the hut's outer wall with the slider in the hero.
 const input = document.querySelector<HTMLInputElement>('#cut-position');
 const cutter = document.querySelector('#cutter');
+const opening = document.querySelector('#opening');
 const covered = document.querySelectorAll<HTMLElement | SVGElement>(
   '[data-edge]',
 );
@@ -13,9 +14,10 @@ const describe = (position: number, min: number, max: number) => {
   return `${place}、${percent}%`;
 };
 const moveCut = () => {
-  if (!input || !cutter) return;
+  if (!input || !cutter || !opening) return;
   const position = Number(input.value);
   cutter.setAttribute('width', String(wallWidth(position)));
+  opening.setAttribute('x', String(openingLeft(position)));
   input.setAttribute(
     'aria-valuetext',
     describe(position, Number(input.min), Number(input.max)),

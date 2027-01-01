@@ -312,7 +312,8 @@ input::-moz-range-thumb {
 }
 
 /* On load: show the outside, cut it, name the parts, then let the steam flow */
-#cutter {
+#cutter,
+#opening {
   animation: cut 0.9s cubic-bezier(0.3, 0, 0.2, 1) 0.6s backwards;
 }
 .show,
@@ -348,7 +349,8 @@ input::-moz-range-thumb {
 
 /* Work */
 .work {
-  padding-top: 104px;
+  /* The heading shows at the bottom of a 1440x900 screen. */
+  padding-top: 56px;
 }
 h2 {
   font-size: 34px;
@@ -364,7 +366,6 @@ h3 {
   gap: 8px;
 }
 .filter-row {
-  gap: 8px 24px;
   margin-top: 24px;
 }
 .filters button {
@@ -387,9 +388,14 @@ h3 {
 .filters span {
   margin-left: 4px;
 }
+/* For screen readers only */
 .result-count {
-  color: var(--sub);
-  font-size: 15px;
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 .project {
   display: grid;
@@ -455,10 +461,10 @@ figcaption {
   margin-top: 72px;
 }
 
-/* About */
+/* About, with the same columns as the projects */
 .about {
   display: grid;
-  grid-template-columns: minmax(0, 440px) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 520px) minmax(0, 1fr);
   gap: 40px 72px;
   padding-top: 104px;
 }
@@ -712,9 +718,25 @@ body:has(dialog[open]) {
   .temperature-note {
     display: none;
   }
-  .work,
+  .work {
+    padding-top: 48px;
+  }
   .about {
     padding-top: 72px;
+  }
+  /* All filters in one row, and both actions of a project, from 360px up. */
+  .filters {
+    gap: 6px;
+  }
+  .filters button {
+    padding-inline: 9px;
+    font-size: 15px;
+  }
+  .project .button {
+    padding-inline: 20px;
+  }
+  .project .actions {
+    column-gap: 20px;
   }
   h2 {
     font-size: 26px;

@@ -1,5 +1,6 @@
 ---
 import Phrases from './Phrases.astro';
+import ProjectAction from './ProjectAction.astro';
 import ProjectVisual from './ProjectVisual.astro';
 import Prose from './Prose.astro';
 import { repositoryUrl } from '../data/links';
@@ -40,16 +41,7 @@ const { project } = Astro.props;
       <Phrases text={`使った技術：${project.stack.join('、')}`} />
     </p>
     <div class="actions">
-      {project.action && (
-        <a
-          class="button"
-          href={project.action.href}
-          target="_blank"
-          rel="noreferrer"
-        >
-          {project.action.label}
-        </a>
-      )}
+      <ProjectAction action={project.action} />
       <a href={repositoryUrl(project.repo)} target="_blank" rel="noreferrer">
         GitHubで見る
       </a>

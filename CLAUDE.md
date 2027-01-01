@@ -27,7 +27,7 @@ handism の Astro 製ポートフォリオ（https://handism.github.io/）。外
 - `src/data/links.ts`：GitHubのURL
 - `src/data/sauna.ts`：ヒーローの小屋の間取り（切る位置の範囲と初期値、場所の境目、部品の名前・番号・引き出し線と、外壁に隠れる位置）。図・名前の一覧・つまみで共有する。壁や家具の形は `SaunaSection.astro` に直接書いているので、動かしたら両方を直す
 - `src/utils/format.ts`：ビルド時表示と絞り込みスクリプトで共有する件数表示
-- `src/components/ProjectCard.astro` / `ProjectDialog.astro`：作品一覧と詳細。画像部分は `ProjectVisual.astro`（スクリーンショットがあれば画像、なければ図とその説明文。どちらもない作品はビルドエラーになる）
+- `src/components/ProjectCard.astro` / `ProjectDialog.astro`：作品一覧と詳細。画像部分は `ProjectVisual.astro`（スクリーンショットがあれば画像、なければ図とその説明文。どちらもない作品はビルドエラーになる）、デモ・最新版へのボタンは `ProjectAction.astro`
   - 一覧の画像と作品名はマウス用の近道で、キーボードでは「詳細を見る」ボタンから開く。閉じるとフォーカスはこのボタンに戻る
   - 詳細ダイアログは開くとURLに `#<作品id>` が付く。ページ内から開くと履歴を1つ追加するので、ブラウザ・スマホの「戻る」で閉じられる。閉じるボタンや Esc で閉じたときは `history.back()` でその履歴を戻す。共有リンク（`/#<作品id>`）から開いた場合は履歴を追加しないので、「戻る」でサイトを離れる（`src/scripts/dialog.ts`）
 - `src/components/cutaway/`：図の SVG。`SaunaSection.astro`（ヒーローの小屋。1m＝100単位。`empty` を付けると 404 用の空の小屋）、`MiniBrainSection.astro`、`LocalModelSection.astro`、`MemoSidebar.astro`（断面ではなく画面の略図）

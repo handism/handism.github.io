@@ -1,0 +1,14 @@
+---
+// The main link of a project: its public demo or the latest release.
+import type { Project } from '../data/projects';
+interface Props {
+  action: Project['action'];
+}
+const { action } = Astro.props;
+---
+
+{action && (
+  <a class="button" href={action.href} target="_blank" rel="noreferrer">
+    {action.label}
+  </a>
+)}

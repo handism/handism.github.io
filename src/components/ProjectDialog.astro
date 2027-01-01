@@ -17,7 +17,7 @@ const { project } = Astro.props;
   aria-labelledby={`title-${project.id}`}
 >
   <div class="dialog-head">
-    <p class="category">{project.category}</p>
+    <h2 id={`title-${project.id}`}>{project.title}</h2>
     <button
       type="button"
       class="text-button dialog-close"
@@ -28,7 +28,7 @@ const { project } = Astro.props;
   </div>
   <ProjectVisual project={project} dialog />
   <div class="dialog-copy">
-    <h2 id={`title-${project.id}`}>{project.title}</h2>
+    <p class="category">{project.category}</p>
     <p class="project-ja">
       <Phrases text={project.ja} />
     </p>

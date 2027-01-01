@@ -109,7 +109,7 @@ test('project dialogs open from and clear the URL hash', async ({ page }) => {
   await page.keyboard.press('Escape');
   await expect(page.getByRole('dialog')).toHaveCount(0);
   await expect(page).toHaveURL(/\/$/);
-  await page.getByRole('button', { name: 'Mini Brainを見る' }).click();
+  await page.getByRole('button', { name: 'Mini Brain', exact: true }).click();
   await expect(page.getByRole('dialog')).toContainText('Mini Brain');
   await expect(page).toHaveURL(/\/#mini-brain$/);
   await page.goto('/#apple-fm-chatui');
@@ -172,6 +172,66 @@ test('filters, details and keyboard focus', async ({ page }) => {
   await page.getByRole('button', { name: /^すべて/ }).click();
   await expect(page.locator('.project:visible')).toHaveCount(6);
   expect(errors).toEqual([]);
+});
+
+test('every project named in the skills opens its own details', async ({
+  page,
+}) => {
+  await page.goto('/');
+  const links = page.locator('.expertise button');
+  const titles = [
+    'Sauna Simulator',
+    'Sauna Itta',
+    'Mini Brain',
+    'Memo Explorer',
+    'Local FM Chat',
+    'Sauna Itta',
+  ];
+  await expect(links).toHaveText(titles);
+  for (const [i, title] of titles.entries()) {
+    await links.nth(i).click();
+    await expect(page.getByRole('dialog', { name: title })).toBeVisible();
+    await page.keyboard.press('Escape');
+    await expect(page.getByRole('dialog')).toHaveCount(0);
+    await expect(links.nth(i)).toBeFocused();
+  }
+});
+
+test('dialogs keep the title in view and show the whole screenshot', async ({
+  page,
+}) => {
+  for (const height of [700, 900]) {
+    await page.setViewportSize({ width: 1440, height });
+    await page.goto('/');
+    await page.getByRole('button', { name: 'Ouchi Saunaの詳細を見る' }).click();
+    const dialog = page.getByRole('dialog');
+    await expect(dialog.locator('img')).toHaveCSS('object-fit', 'contain');
+    // The summary is visible below the picture without scrolling.
+    await expect(dialog.locator('.project-ja')).toBeInViewport({ ratio: 1 });
+    await dialog.evaluate((element) =>
+      element.scrollTo(0, element.scrollHeight),
+    );
+    await expect(
+      dialog.getByRole('heading', { name: 'Ouchi Sauna' }),
+    ).toBeInViewport({ ratio: 1 });
+  }
+});
+
+test('the numbered part names fit in one row beside the text', async ({
+  page,
+}) => {
+  await page.goto('/');
+  for (const width of [901, 1024, 1167]) {
+    await page.setViewportSize({ width, height: 768 });
+    const tops = await page
+      .locator('.names li')
+      .evaluateAll((items) =>
+        items.map((item) => item.getBoundingClientRect().top),
+      );
+    expect(tops).toHaveLength(5);
+    expect(new Set(tops).size, `${width}px`).toBe(1);
+    expect(await fitsWidth(page), `${width}px`).toBe(true);
+  }
 });
 
 test('no horizontal scrolling at common phone widths', async ({ page }) => {
@@ -311,7 +371,7 @@ test('the picture and title open the dialog and focus returns to the button', as
 test('selecting text past the edge keeps the dialog open', async ({ page }) => {
   await page.goto('/#mini-brain');
   const dialog = page.getByRole('dialog');
-  const text = dialog.locator('.dialog-copy p').nth(1);
+  const text = dialog.locator('.dialog-copy p').nth(2);
   await text.scrollIntoViewIfNeeded();
   const box = (await text.boundingBox())!;
   const y = box.y + 15;

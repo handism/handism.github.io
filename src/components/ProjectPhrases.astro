@@ -1,0 +1,35 @@
+---
+import { projects } from '../data/projects';
+import { splitPhrases } from '../utils/lines';
+// Like Phrases.astro, but each project title in the text opens its details.
+interface Props {
+  text: string;
+}
+const phrases = splitPhrases(Astro.props.text);
+const titles = new RegExp(`(${projects.map(({ title }) => title).join('|')})`);
+const projectId = (title: string) =>
+  projects.find((project) => project.title === title)?.id;
+---
+
+<span class="phrases">
+  {phrases.map((phrase, i) => (
+    <Fragment>
+      {i > 0 && <wbr />}
+      <span class="keep">
+        {phrase.split(titles).map((piece, j) =>
+          j % 2 ? (
+            <button
+              class="text-button"
+              type="button"
+              data-project={projectId(piece)}
+            >
+              {piece}
+            </button>
+          ) : (
+            piece
+          ),
+        )}
+      </span>
+    </Fragment>
+  ))}
+</span>

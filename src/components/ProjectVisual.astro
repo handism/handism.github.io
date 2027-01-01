@@ -7,7 +7,7 @@ import MiniBrainSection from './cutaway/MiniBrainSection.astro';
 import type { Project, ProjectId } from '../data/projects';
 interface Props {
   project: Project;
-  /** Dialogs are at most 720px wide and crop the picture. */
+  /** Dialogs are at most 720px wide. */
   dialog?: boolean;
 }
 const { project, dialog = false } = Astro.props;

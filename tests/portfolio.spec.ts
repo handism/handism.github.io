@@ -7,7 +7,8 @@ test('homepage loads with a working filter and dialog', async ({ page }) => {
   page.on('pageerror', (error) => errors.push(error.message));
   const response = await page.goto('/');
   expect(response?.status()).toBe(200);
-  await expect(page.locator('h1')).toContainText('ブラウザに作りました');
+  await expect(page.locator('h1')).toHaveText('handism');
+  await expect(page.locator('#work h2')).toHaveText('作ったもの');
   await expect(
     page.getByRole('button', { name: 'Web', exact: true }),
   ).toContainText('3');
@@ -266,7 +267,7 @@ test('the footer link returns to the very top with the header', async ({
   // On macOS, Safari moves to links with Option+Tab unless set otherwise.
   const safariOnMac = browserName === 'webkit' && process.platform === 'darwin';
   await page.keyboard.press(safariOnMac ? 'Alt+Tab' : 'Tab');
-  await expect(page.locator('.wordmark')).toBeFocused();
+  await expect(page.locator('.wordmark a')).toBeFocused();
 });
 
 test('removed design studies are not published', async ({ page }) => {
@@ -288,7 +289,7 @@ test('a malformed URL hash does not break the page', async ({ page }) => {
   page.on('pageerror', (error) => errors.push(error.message));
   for (const hash of ['/#%', '/#%E3%81']) {
     await page.goto(hash);
-    await expect(page.locator('h1')).toContainText('ブラウザに作りました');
+    await expect(page.locator('h1')).toHaveText('handism');
     await expect(page.getByRole('dialog')).toHaveCount(0);
   }
   expect(errors).toEqual([]);
@@ -396,4 +397,24 @@ test('the 404 page leads back to the top page', async ({ page }) => {
   await page.getByRole('link', { name: 'トップページへ戻る' }).click();
   await expect(page).toHaveURL(/\/$/);
   await expect(page.locator('#work')).toBeVisible();
+});
+
+test('phones show the hut and slider without the part names', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/');
+  await expect(page.locator('.sauna')).toBeVisible();
+  await expect(
+    page.getByRole('slider', { name: '小屋を切る位置を動かす' }),
+  ).toBeVisible();
+  await expect(page.locator('.names')).toBeHidden();
+  await expect(page.locator('.leads')).toBeHidden();
+  await expect(page.locator('.temperature-note')).toBeHidden();
+  expect(await page.locator('.move p').innerText()).toBe(
+    '図の小屋は架空のものです。',
+  );
+  await page.setViewportSize({ width: 768, height: 1024 });
+  await expect(page.locator('.names')).toBeVisible();
+  await expect(page.locator('.leads')).toBeVisible();
 });

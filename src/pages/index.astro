@@ -16,6 +16,7 @@ import {
 } from '../data/projects';
 import { expertise } from '../data/expertise';
 import { githubRepositoriesUrl, githubUrl } from '../data/links';
+import { cut, parts } from '../data/sauna';
 import { formatProjectCount } from '../utils/format';
 const projectTitle = (id: ProjectId) =>
   projects.find((project) => project.id === id)?.title;
@@ -28,14 +29,6 @@ const personJsonLd = {
   url: Astro.site?.href,
   sameAs: [githubUrl],
 };
-// Names of the numbered parts. x and y are positions in the hero drawing;
-// `edge` is where the outer wall starts to cover the part.
-const parts = [
-  { name: '上の段', note: '90℃でいちばん熱い', x: 594, y: 468, edge: 640 },
-  { name: 'ストーブ', note: '石を熱くする', x: 752, y: 468, edge: 784 },
-  { name: '水風呂', note: '17℃、深さ90cm', x: 880, y: 564, edge: 902 },
-  { name: '外気浴', note: '椅子で休む', x: 1020, y: 468 },
-];
 ---
 
 <Base title="handism｜SREが自分用に作ったアプリとツール">
@@ -73,25 +66,25 @@ const parts = [
         </div>
         <SaunaSection />
         <ol class="names">
-          {parts.map(({ name, note, x, y, edge }) => (
-            <li style={`--x:${x};--y:${y}`} data-edge={edge}>
+          {parts.map(({ name, note, edge, label }) => (
+            <li
+              class:list={{ 'narrow-only': !label }}
+              style={label && `--x:${label.x};--y:${label.y}`}
+              data-edge={edge}
+            >
               <b>{name}</b>
               {note}
             </li>
           ))}
-          <li class="narrow-only">
-            <b>蒸気</b>
-            天井から降りてくる
-          </li>
         </ol>
         <div class="move">
           <label for="cut-position">小屋を切る位置を動かす</label>
           <input
             id="cut-position"
             type="range"
-            min="470"
-            max="1136"
-            value="592"
+            min={cut.min}
+            max={cut.max}
+            value={cut.start}
           />
           <!-- A line break inside this sentence would show up as a space. -->
           <!-- prettier-ignore -->

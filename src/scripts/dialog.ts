@@ -1,28 +1,6 @@
-import { formatProjectCount } from '../utils/format';
-
-const projects = [...document.querySelectorAll<HTMLElement>('.project')];
-const filters = [
-  ...document.querySelectorAll<HTMLButtonElement>('[data-filter]'),
-];
-filters.forEach((button) =>
-  button.addEventListener('click', () => {
-    filters.forEach((filter) =>
-      filter.setAttribute('aria-pressed', String(filter === button)),
-    );
-    let count = 0;
-    projects.forEach((project) => {
-      const show =
-        button.dataset.filter === 'All' ||
-        project.dataset.categories
-          ?.split(' ')
-          .includes(button.dataset.filter ?? '');
-      project.hidden = !show;
-      if (show) count++;
-    });
-    const result = document.querySelector('.result-count');
-    if (result) result.textContent = formatProjectCount(count);
-  }),
-);
+// Opens and closes the project details, and keeps the URL hash in step.
+// Makes this file a module, so that `opener` is not the global window.opener.
+export {};
 
 let opener: HTMLElement | null = null;
 const dialogFor = (id: string | undefined) => {

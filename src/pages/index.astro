@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import ProjectDialog from '../components/ProjectDialog.astro';
 import Phrases from '../components/Phrases.astro';
+import ProjectPhrases from '../components/ProjectPhrases.astro';
 import Prose from '../components/Prose.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import SaunaSection from '../components/cutaway/SaunaSection.astro';
@@ -12,14 +13,11 @@ import {
   projectFilters,
   filterCount,
   filterLabels,
-  type ProjectId,
 } from '../data/projects';
 import { expertise } from '../data/expertise';
 import { githubRepositoriesUrl, githubUrl } from '../data/links';
 import { cut, parts } from '../data/sauna';
 import { formatProjectCount } from '../utils/format';
-const projectTitle = (id: ProjectId) =>
-  projects.find((project) => project.id === id)?.title;
 // Structured data so search engines can tie the page to its author and GitHub.
 const personJsonLd = {
   '@context': 'https://schema.org',
@@ -118,38 +116,25 @@ const personJsonLd = {
       </p>
     </section>
     <section id="about" class="wrap about">
-      <div>
-        <h2>自己紹介</h2>
-        <p>
-          <Prose text="Obsidianのメモを自然言語で探したい、行ったサウナを地図で眺めたい、と思ったときに作っています。" />
-        </p>
-        <p>
-          <Prose text="サーバーを立てると攻撃への備えや費用が気になるので、できるだけローカルで動くようにしています。" />
-        </p>
-      </div>
-      <div>
-        <h3>使っている技術</h3>
-        <ul class="expertise">
-          {expertise.map((item) => (
-            <li>
-              <b>{item.title}</b>
-              <div>
-                <p class="stack">{item.stack}</p>
-                <p>
-                  <Phrases text={item.description} />
-                </p>
-                <button
-                  class="text-button"
-                  type="button"
-                  data-project={item.projectId}
-                >
-                  {projectTitle(item.projectId)}を見る
-                </button>
-              </div>
-            </li>
-          ))}
-        </ul>
-      </div>
+      <h2>自己紹介</h2>
+      <p>
+        <Prose text="Obsidianのメモを自然言語で探したい、行ったサウナを地図で眺めたい、と思ったときに作っています。" />
+      </p>
+      <p>
+        <Prose text="サーバーを立てると攻撃への備えや費用が気になるので、できるだけローカルで動くようにしています。" />
+      </p>
+      <h3>使っている技術</h3>
+      <ul class="expertise">
+        {expertise.map((item) => (
+          <li>
+            <b>{item.title}</b>
+            <p class="stack">{item.stack}</p>
+            <p>
+              <ProjectPhrases text={item.description} />
+            </p>
+          </li>
+        ))}
+      </ul>
     </section>
   </main>
   <SiteFooter>

@@ -12,7 +12,6 @@ import {
   projectFilters,
   filterCount,
   filterLabels,
-  saunaCount,
   type ProjectId,
 } from '../data/projects';
 import { expertise } from '../data/expertise';
@@ -47,9 +46,9 @@ const parts = [
   />
   <div id="top" class="top">
     <header class="wrap site-header">
-      <a class="wordmark" href="/">
-        handism
-      </a>
+      <h1 class="wordmark">
+        <a href="/">handism</a>
+      </h1>
       <nav aria-label="メインナビゲーション">
         <a href="#work">作ったもの</a>
         <a href="#about">自己紹介</a>
@@ -63,15 +62,10 @@ const parts = [
     <div class="top">
       <div class="wrap hero">
         <div class="say">
-          <h1>
-            近所にサウナがないので、
-            <br />
-            ブラウザに作りました。
-          </h1>
           <p>
             <Phrases text="handismです。会社ではSREをしています。" />
             <Phrases text="仕事の外では、自分で使うものだけを作っています。" />
-            <Phrases text="サウナのほかに、メモのアプリや|VS Code拡張もあります。" />
+            <Phrases text="サウナやメモのアプリ、|VS Code拡張などです。" />
           </p>
           <a class="button" href="#work">
             作ったものを見る
@@ -99,16 +93,14 @@ const parts = [
             max="1136"
             value="592"
           />
-          <p>図の小屋は架空のもので、温度は目安です。</p>
+          <!-- A line break inside this sentence would show up as a space. -->
+          <!-- prettier-ignore -->
+          <p>図の小屋は架空のもの<span class="temperature-note">で、温度は目安</span>です。</p>
         </div>
       </div>
     </div>
     <section id="work" class="wrap work">
-      <h2>
-        <Phrases
-          text={`作った${projectCount}個のうち、${saunaCount}個がサウナ関連です`}
-        />
-      </h2>
+      <h2>作ったもの</h2>
       <div class="filter-row">
         <div class="filters" role="group" aria-label="作品のカテゴリー">
           {projectFilters.map((filter, i) => (

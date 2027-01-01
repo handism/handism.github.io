@@ -190,6 +190,10 @@ svg {
   font-size: 20px;
   font-weight: 700;
 }
+/* The site name is the h1 of the top page. */
+.wordmark a {
+  display: block;
+}
 nav a {
   white-space: nowrap;
 }
@@ -680,13 +684,14 @@ body:has(dialog[open]) {
   .sauna {
     width: calc((100% + 2 * var(--margin)) * 2);
     margin-left: calc(-100% - 3 * var(--margin));
+    /* Skip 60 units of empty ground that only the numbers needed. */
+    margin-bottom: calc((100% + 2 * var(--margin)) * -0.107);
   }
-  .pins circle {
-    r: 24px;
-    stroke-width: 3;
-  }
-  .pins text {
-    font-size: 30px;
+  /* No names here, so that the projects are fewer swipes away. */
+  .leads,
+  .names,
+  .temperature-note {
+    display: none;
   }
   .work,
   .about {

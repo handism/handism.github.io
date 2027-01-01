@@ -161,9 +161,6 @@ export type ProjectId = (typeof projectData)[number]['id'];
 export type Project = ProjectData & { id: ProjectId };
 export const projects: readonly Project[] = projectData;
 export const projectCount = projects.length;
-export const saunaCount = projects.filter((project) =>
-  project.title.includes('Sauna'),
-).length;
 export type ProjectFilter = 'All' | ProjectData['filters'][number];
 export const projectFilters: readonly ProjectFilter[] = [
   'All',
